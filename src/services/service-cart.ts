@@ -58,7 +58,7 @@ const addCartItemService = async (item: CartProductRequest) => {
 const fetchCartItems = async () => {
 	const session = await serviceSession();
 	const res = await fetch(
-		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session?.user.CustomerId}`,
+		`${API_URL}/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session?.user.CustomerId}`,
 		{
 			headers: {
 				Authorization: `Bearer ${session?.user.Token}`,
@@ -74,7 +74,6 @@ const fetchCartItems = async () => {
 			message: `[${res.status}]: ${await res.text()}`,
 		};
 
-<<<<<<< Updated upstream
 	const data: Order = await res.json();
 
 	return {
@@ -82,17 +81,8 @@ const fetchCartItems = async () => {
 		data,
 		message: null,
 	};
-=======
-		if (res.OrderId)
-			cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
-		
-		return res;
-	} catch (e) {
-		console.error("Error fetching cart items:", e);
-		return undefined;
-	}
->>>>>>> Stashed changes
 };
+
 const getInstallments = async ({
 	orderId,
 	coupon,

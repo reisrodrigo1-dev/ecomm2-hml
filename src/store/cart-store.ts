@@ -1,18 +1,9 @@
 import { toastData } from "@/constants/toast-data";
 import { CartError } from "@/errors";
-import {
-	calculateDiscount,
-	getEffectivePrice,
-	processProduct,
-} from "@/lib/cart-utils";
+import { calculateDiscount, getEffectivePrice } from "@/lib/cart-utils";
 import { isPmg } from "@/lib/utils";
-import {
-	addCartItemService,
-	deleteCartItem,
-	fetchCartItems,
-} from "@/services/service-cart";
+import { addCartItemService, deleteCartItem } from "@/services/service-cart";
 import { getSingleProductBySlug } from "@/services/service-products";
-import serviceSession from "@/services/service-session";
 import { useProductTree } from "@/store/product-tree-store";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { toast } from "sonner";
@@ -32,31 +23,33 @@ const useCart = create<Cart>()((set, get) => ({
 	...defaultState,
 	setLoadingPayment: () => set({ isLoadingPayment: !get().isLoadingPayment }),
 
-	updateSubtotal: () => {
-		set((state) => {
-			const couponState = useCoupon.getState();
-			const { isPixSelected, DiscountAmount, pixDiscountPercentage } =
-				couponState;
+	updateSubtotal: (products) => {
+		const couponState = useCoupon.getState();
+		const { isPixSelected, DiscountAmount, pixDiscountPercentage } =
+			couponState;
 
-			const selectedProducts = state.products.filter((item) => !item.Selected);
+		const selectedProducts = products?.filter((item) => !item.Selected);
 
-			const newSubtotal = selectedProducts.reduce((total, product) => {
-				const effectivePrice = getEffectivePrice({ ...product, qty: 1 });
-				return total + effectivePrice;
-			}, 0);
+		const newSubtotal = selectedProducts?.reduce((total, product) => {
+			const effectivePrice = getEffectivePrice({ ...product, qty: 1 });
+			return total + effectivePrice;
+		}, 0);
 
-			const discount = calculateDiscount({
-				subtotal: newSubtotal,
-				isPixSelected,
-				discountAmount: DiscountAmount,
-				pixDiscountPercentage,
-			});
-
-			return {
-				subtotal: newSubtotal,
-				total: Math.max(0, newSubtotal - discount),
-			};
+		const discount = calculateDiscount({
+			subtotal: newSubtotal,
+			isPixSelected,
+			discountAmount: DiscountAmount,
+			pixDiscountPercentage,
 		});
+
+		const value = {
+			subtotal: newSubtotal,
+			total: Math.max(0, newSubtotal - discount),
+		};
+
+		set(value);
+
+		return value;
 	},
 
 	deleteCartItems: async (sku: string) => {
@@ -82,32 +75,7 @@ const useCart = create<Cart>()((set, get) => ({
 
 	resetCart: () => set(defaultState),
 
-	fetchCart: async () => {
-		const { resetCart, updateSubtotal } = get();
-
-		try {
-			const session = await serviceSession();
-			if (!session) {
-				resetCart();
-				return;
-			}
-			const fetchedProducts = await fetchCartItems();
-			if (!fetchedProducts?.Products?.length) {
-				set({ orderId: null, products: [] });
-				return;
-			}
-
-			const processedProducts = fetchedProducts.Products.map((item) =>
-				processProduct({ ...item, qty: 1 }),
-			);
-
-			set({ orderId: fetchedProducts.OrderId, products: processedProducts });
-
-			updateSubtotal();
-		} catch (e) {
-			console.error("Erro ao buscar o carrinho:", e);
-		}
-	},
+	fetchCart: async () => {},
 
 	addCartItem: async ({ URLKey, childProduct }) => {
 		const { products, updateSubtotal } = get();

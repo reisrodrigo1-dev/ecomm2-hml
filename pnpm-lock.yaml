@@ -2155,8 +2155,8 @@ packages:
       react: '>= 16.0.0'
       react-dom: '>= 16.0.0'
 
-  node-abi@3.83.0:
-    resolution: {integrity: sha512-o2PH88PgFlfoSDjU5oq/b/p9m+DJaPfslRI5FzNqcK1ea1i2/8xo/FL850kdgw0EAQJ/cSyyi2W2fBjHBdg5rA==}
+  node-abi@3.84.0:
+    resolution: {integrity: sha512-gUsfGhz3l5Bb5P4Kis8qMZei4JieEYBc4QqLqerrkwipX6ltjejshLYTV3FRADECB4RGWCEWuxSf6r0tUcr5Yw==}
     engines: {node: '>=10'}
 
   node-fetch-native@1.6.7:
@@ -4620,7 +4620,7 @@ snapshots:
       react: 19.2.0
       react-dom: 19.2.0(react@19.2.0)
 
-  node-abi@3.83.0:
+  node-abi@3.84.0:
     dependencies:
       semver: 7.7.3
 
@@ -4720,7 +4720,7 @@ snapshots:
       minimist: 1.2.8
       mkdirp-classic: 0.5.3
       napi-build-utils: 2.0.0
-      node-abi: 3.83.0
+      node-abi: 3.84.0
       pump: 3.0.3
       rc: 1.2.8
       simple-get: 4.0.1

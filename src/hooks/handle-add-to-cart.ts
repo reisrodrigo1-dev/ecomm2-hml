@@ -15,8 +15,6 @@ const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 	const session = useSession();
 
 	const validateAddToCart = () => {
-		console.log(products);
-
 		switch (session.status) {
 			case "loading":
 				throw new CartError("LOADING");
@@ -49,8 +47,6 @@ const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 					case "DUPLICATED":
 						break;
 				}
-
-				return;
 			}
 
 			if (e.message === "NEXT_REDIRECT")

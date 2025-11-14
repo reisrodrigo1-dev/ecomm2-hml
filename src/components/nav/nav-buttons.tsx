@@ -11,7 +11,7 @@ const NavButtons = async () => {
 	return (
 		<div className="flex items-center gap-3">
 			{session?.user && <ButtonUser />}
-			{!session?.user && <ButtonLogin />}
+			{!session && <ButtonLogin />}
 			<ButtonStudentArea />
 			<ButtonHelpCenter />
 			<ButtonCart />

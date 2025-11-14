@@ -3,12 +3,12 @@ import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
 import { Form } from "@/components/ui/form";
+import { useFetchCart } from "@/hooks/handle-fetch-cart";
 import { usePayment } from "@/hooks/handle-payment";
 import {
 	type TCheckoutSchema,
 	checkoutSchema,
 } from "@/lib/checkout-validation";
-import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
@@ -16,7 +16,7 @@ import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
 import { useForm } from "react-hook-form";
 
 export default function CheckoutPage() {
-	const { orderId: OrderId, products } = useCart();
+	const { data: res } = useFetchCart();
 	const { mutate: handlePayment } = usePayment();
 
 	const { couponName } = useCoupon();
@@ -36,14 +36,14 @@ export default function CheckoutPage() {
 	});
 
 	const finalizeCheckout = async (data: TCheckoutSchema) => {
-		if (products.length <= 0 || !OrderId) return;
+		if (!res?.products || !res?.orderId) return;
 
 		return handlePayment({
 			type: data.paymentMethod,
 			data: {
 				AddressId: data.paymentMethod === "card" ? data.AddressId : null,
 				Card: data.paymentMethod === "card" ? { ...data } : null,
-				OrderId,
+				OrderId: res.orderId,
 				couponName,
 			},
 		});
@@ -57,7 +57,7 @@ export default function CheckoutPage() {
 	// 	if (pixState) handlePixDiscount();
 	// }, [handlePixDiscount, pixSelected, pixState]);
 
-	if (products.length <= 0 || !OrderId) return null;
+	if (!res?.products || !res?.orderId) return null;
 
 	return (
 		<Form {...form}>
