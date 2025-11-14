@@ -3,6 +3,7 @@ import { AddressModal } from "@/components/address/address-modal";
 import { LoginModal } from "@/components/auth/login/login-modal";
 import { RegisterModal } from "@/components/auth/register/register-modal";
 import { ProductTree } from "@/components/product/tree/product-tree";
+import { useFetchCart } from "@/hooks/handle-fetch-cart";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionProvider } from "next-auth/react";
@@ -22,6 +23,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 		>
 			<SessionProvider>
 				<QueryClientProvider client={queryClient}>
+					<CartSync />
 					<NextTopLoader
 						showSpinner={false}
 						color="#D24159"
@@ -36,6 +38,11 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 			</SessionProvider>
 		</ThemeProvider>
 	);
+};
+
+const CartSync = () => {
+	useFetchCart();
+	return null;
 };
 
 export { ContextWrapper };

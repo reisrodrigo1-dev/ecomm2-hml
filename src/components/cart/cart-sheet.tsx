@@ -1,9 +1,8 @@
 "use client";
 import { priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Button } from "../ui/button";
 import {
 	Sheet,
@@ -16,17 +15,15 @@ import {
 	SheetTrigger,
 } from "../ui/sheet";
 import { CartProductCard } from "./cart-product-card";
+import { useFetchCart } from "@/hooks/handle-fetch-cart";
 
 interface CartSheetProps {
 	children: ReactNode;
 }
 
 const CartSheet = ({ children }: CartSheetProps) => {
-	const { products, subtotal, fetchCart } = useCart();
-
-	useEffect(() => {
-		fetchCart();
-	}, [fetchCart]);
+	// const { products, subtotal, fetchCart } = useCart();
+	const { data } = useFetchCart();
 
 	return (
 		<Sheet>
@@ -40,9 +37,9 @@ const CartSheet = ({ children }: CartSheetProps) => {
 							className="text-accent-primary"
 						/>
 						<span>
-							{products.length > 1
-								? `${products.length} items`
-								: products.length === 1 && "1 item"}
+							{data && data.products.length > 1
+								? `${data.products.length} items`
+								: data?.products.length === 1 && "1 item"}
 						</span>
 					</SheetTitle>
 					<SheetDescription className="sr-only">
@@ -50,16 +47,18 @@ const CartSheet = ({ children }: CartSheetProps) => {
 					</SheetDescription>
 				</SheetHeader>
 				<div className="col flex-1 items-center gap-3 overflow-auto p-3">
-					{products.map((items) => (
+					{data?.products.map((items) => (
 						<CartProductCard
 							key={items.SKU}
 							product={items}
 						/>
 					))}
 
-					{products.length <= 0 && <div>Não há items no carrinho</div>}
+					{data && data.products.length <= 0 && (
+						<div>Não há items no carrinho</div>
+					)}
 				</div>
-				{products.length > 0 && (
+				{data && data.products.length > 0 && (
 					<SheetFooter className="p-4 sm:justify-center">
 						<SheetClose asChild>
 							<Button

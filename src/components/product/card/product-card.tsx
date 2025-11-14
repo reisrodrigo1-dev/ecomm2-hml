@@ -21,7 +21,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
+	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
 		URLKey: product.URLKey,
 	});
 
@@ -84,13 +84,13 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			</CardContent>
 			<CardFooter className="flex justify-between">
 				<Button
-					onClick={handleAddToCart}
+					onClick={() => handleAddToCart()}
 					className={`w-full flex-1 rounded-full dark:text-foreground ${buttonColor}`}
 					variant={"mc"}
-					disabled={isLoading}
+					disabled={isPending}
 				>
-					{isLoading && <Spinner />}
-					{!isLoading && buyButtonText}
+					{isPending && <Spinner />}
+					{!isPending && buyButtonText}
 				</Button>
 				{false && (
 					<Button variant={"ghost"}>

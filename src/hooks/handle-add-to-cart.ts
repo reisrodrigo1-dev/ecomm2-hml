@@ -1,47 +1,64 @@
 import { CartError } from "@/errors";
+import { isProductAlreadyInCart } from "@/lib/cart-utils";
 import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
+import { useMutation } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
 import { toast } from "sonner";
 
 const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
-	const [isLoading, setIsLoading] = useState(false);
 	const { handleLoginModalOpen } = useModal();
-	const { addCartItem } = useCart();
+	const { addCartItem, products } = useCart();
 	const router = useRouter();
+	const session = useSession();
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
-	const handleAddToCart = useCallback(async () => {
-		if (!URLKey) {
-			console.error("URLKey is required");
-			throw new Error(
-				"Ocorreu um erro com a URLKey do produto, por favor entre em contato com o suporte.",
-			);
+	const validateAddToCart = () => {
+		console.log(products);
+
+		switch (session.status) {
+			case "loading":
+				throw new CartError("LOADING");
+			case "authenticated":
+				break;
+			case "unauthenticated":
+				if (session) throw new CartError("UNAUTHORIZED");
 		}
 
-		if (isLoading) return;
+		if (isProductAlreadyInCart(products, URLKey))
+			throw new CartError("DUPLICATED");
+	};
 
-		setIsLoading(true);
+	return useMutation({
+		mutationKey: ["add-cart-item"],
 
-		try {
+		mutationFn: async () => {
+			validateAddToCart();
+
 			const result = await addCartItem({ URLKey });
-
 			if (result?.redirect) router.push(result.redirect);
-		} catch (e) {
-			if (e instanceof Error) {
-				if (e.message === "NEXT_REDIRECT")
-					return toast.error("Erro ao autenticar, faça login novamente.");
-			}
-			if (e instanceof CartError && e.errorCode === "UNAUTHORIZED")
-				handleLoginModalOpen();
-		} finally {
-			setIsLoading(false);
-		}
-	}, [URLKey, addCartItem, router, handleLoginModalOpen]); // Removido isLoading
+		},
+		onError: (e) => {
+			if (e instanceof CartError) {
+				toast.error(e.message);
+				switch (e.errorCode) {
+					case "UNAUTHORIZED":
+						handleLoginModalOpen();
+						break;
+					case "DUPLICATED":
+						break;
+				}
 
-	return { handleAddToCart, isLoading };
+				return;
+			}
+
+			if (e.message === "NEXT_REDIRECT")
+				return toast.error("Erro ao autenticar, faça login novamente.");
+
+			return toast.error(e.message);
+		},
+	});
 };
 
 export { useHandleAddToCart };

@@ -13,7 +13,7 @@ interface FilterProductCardProps {
 }
 
 const FilterProductCard = ({ product }: FilterProductCardProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
+	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
 		URLKey: product.URLKey,
 	});
 	return (
@@ -37,12 +37,12 @@ const FilterProductCard = ({ product }: FilterProductCardProps) => {
 				</div>
 				<div className="flex items-center justify-between">
 					<Button
-						onClick={handleAddToCart}
+						onClick={() => handleAddToCart()}
 						className="w-max rounded-full bg-accent-primary p-3"
-						disabled={isLoading}
+						disabled={isPending}
 					>
-						{isLoading && <Spinner />}
-						{!isLoading && buyButtonText}
+						{isPending && <Spinner />}
+						{!isPending && buyButtonText}
 					</Button>
 
 					{false && (

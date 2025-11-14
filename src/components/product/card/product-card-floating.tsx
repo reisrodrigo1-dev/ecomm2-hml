@@ -13,7 +13,7 @@ interface ProductCardFloatingProps {
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
+	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
 		URLKey: product.URLKey,
 	});
 
@@ -26,12 +26,12 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 				<div className="col items-center gap-5">
 					<span className="font-medium text-2xl">GRÁTIS!</span>
 					<Button
-						onClick={handleAddToCart}
-						disabled={isLoading}
+						onClick={() => handleAddToCart()}
+						disabled={isPending}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
-						{!isLoading && buyButtonText}
-						{isLoading && <SpinnerGapIcon className="animate-spin" />}
+						{!isPending && buyButtonText}
+						{isPending && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
 					<Sku SKU={product.SKU} />
 				</div>
@@ -46,12 +46,12 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						12x de {priceBr(product.SpecialPrice / 12)}
 					</h4>
 					<Button
-						onClick={handleAddToCart}
-						disabled={isLoading}
+						onClick={() => handleAddToCart}
+						disabled={isPending}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
-						{!isLoading && buyButtonText}
-						{isLoading && <SpinnerGapIcon className="animate-spin" />}
+						{!isPending && buyButtonText}
+						{isPending && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
 					<CourseAttributes
 						ProductEcommerceAttributes={product.ProductEcommerceAttributes}

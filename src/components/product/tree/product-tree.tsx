@@ -51,15 +51,18 @@ const ProductTree = () => {
 				selectedSku,
 			});
 			setLoading(true);
-			const result = await addCartItem({
-				URLKey: updatedProduct.URLKey,
-				childProduct: updatedProduct,
-			});
-
-			setLoading(false);
-			handleTreeOpen();
-			if (result?.redirect) push(result.redirect);
-			return;
+			try {
+				const result = await addCartItem({
+					URLKey: updatedProduct.URLKey,
+					childProduct: updatedProduct,
+				});
+				setLoading(false);
+				handleTreeOpen();
+				if (result?.redirect) push(result.redirect);
+				return;
+			} catch (e) {
+				if (e instanceof Error) return toast.error(e.message);
+			}
 		}
 
 		return toast.error(toastData.generic.error);

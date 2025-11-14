@@ -4,7 +4,6 @@ import { api } from "@/lib/api";
 import { getAddress } from "@/services/service-address";
 import { logout } from "@/services/service-auth";
 import serviceSession from "@/services/service-session";
-import { cookies } from "next/headers";
 
 const deleteCartItem = async ({
 	orderId,
@@ -18,9 +17,8 @@ const deleteCartItem = async ({
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
 
-	if (!session) {
+	if (!session)
 		throw new Error("Sessão expirada. Por favor, faça login novamente.");
-	}
 
 	const res = await fetch(`${API_URL}/BIPEStore/AddToCart`, {
 		method: "POST",
@@ -40,13 +38,12 @@ const addCartItemService = async (item: CartProductRequest) => {
 			case 401:
 				message =
 					"[401]: Erro ao autenticar a sessão. Por favor, faça login novamente.";
+				await logout();
 				break;
 			default:
 				message = await res.text();
 				break;
 		}
-
-		await logout();
 
 		return {
 			ok: false,
@@ -58,26 +55,44 @@ const addCartItemService = async (item: CartProductRequest) => {
 	return { ok: true, message: null, data: await res.json() };
 };
 
-const fetchCartItems = async (): Promise<Order | undefined> => {
+const fetchCartItems = async () => {
 	const session = await serviceSession();
-	const cookiesStore = await cookies();
-	if (!session) return;
+	const res = await fetch(
+		`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session?.user.CustomerId}`,
+		{
+			headers: {
+				Authorization: `Bearer ${session?.user.Token}`,
+				"Content-Type": "application/json",
+			},
+		},
+	);
 
-	try {
-		const res = await api.get<Order>(
-			`/BIPEStore/GetLatestOrderEcommerce?CustomerId=${session.user.CustomerId}`,
-			{ auth: "session", cacheable: "no-cache" },
-		);
+	if (!res.ok)
+		return {
+			ok: false,
+			data: null,
+			message: `[${res.status}]: ${await res.text()}`,
+		};
 
+<<<<<<< Updated upstream
+	const data: Order = await res.json();
+
+	return {
+		ok: true,
+		data,
+		message: null,
+	};
+=======
 		if (res.OrderId)
 			cookiesStore.set({ name: "order-id", value: res.OrderId.toString() });
+		
 		return res;
 	} catch (e) {
 		console.error("Error fetching cart items:", e);
 		return undefined;
 	}
+>>>>>>> Stashed changes
 };
-
 const getInstallments = async ({
 	orderId,
 	coupon,

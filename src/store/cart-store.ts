@@ -3,7 +3,6 @@ import { CartError } from "@/errors";
 import {
 	calculateDiscount,
 	getEffectivePrice,
-	isProductAlreadyInCart,
 	processProduct,
 } from "@/lib/cart-utils";
 import { isPmg } from "@/lib/utils";
@@ -74,7 +73,6 @@ const useCart = create<Cart>()((set, get) => ({
 			await deleteCartItem({ orderId: orderId, sku });
 			updateSubtotal();
 			toast.success("Item removido com sucesso!");
-
 			if (updatedProducts.length === 0) set({ orderId: null });
 		} catch (e) {
 			set({ products: prev });
@@ -114,15 +112,16 @@ const useCart = create<Cart>()((set, get) => ({
 	addCartItem: async ({ URLKey, childProduct }) => {
 		const { products, updateSubtotal } = get();
 
-		const session = await serviceSession();
+		if (childProduct) {
+			const selected = childProduct.Children.find((item) => item.Selected);
+			const updated: Product = {
+				...childProduct,
+				Name: selected?.Name ?? childProduct.Name,
+				SpecialPrice: selected?.Price ?? childProduct.Price,
+			};
 
-		if (!session) throw new CartError("UNAUTHORIZED");
-
-		if (childProduct)
-			return await addProductToCart(childProduct, updateSubtotal, set, get);
-
-		if (isProductAlreadyInCart(products, URLKey))
-			throw new CartError("DUPLICATED");
+			return await addProductToCart(updated, updateSubtotal, set, get);
+		}
 
 		const singleProduct = await getSingleProductBySlug(URLKey);
 
@@ -148,15 +147,11 @@ async function addProductToCart(
 		SKU: singleProduct.SKU,
 	});
 
-	if (!res.ok) {
-		toast.error(res.message);
-		// biome-ignore lint/style/noNonNullAssertion: <explanation>
-		throw new Error(res.message!);
-	}
+	if (!res.ok) throw new Error(res.message as string);
 
 	const data = res.data;
 
-	console.log(data);
+	// const updatedSingleProduct: Omit<CartProduct, "qty"> = { ...singleProduct, Name:  };
 
 	set({
 		orderId: data?.OrderId,

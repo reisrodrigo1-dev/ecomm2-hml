@@ -14,7 +14,7 @@ const COURSE_KEY =
 	"pos-graduacao-em-advocacia-na-pratica-primeiros-passos-2024";
 
 const CoursePosCta = () => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
+	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
 		URLKey: COURSE_KEY,
 	});
 	return (
@@ -34,13 +34,13 @@ const CoursePosCta = () => {
 
 				<div className="flex w-full items-center gap-10 [&_*]:text-2xl [&_*]:text-white">
 					<Button
-						onClick={handleAddToCart}
+						onClick={() => handleAddToCart()}
 						size={"lg"}
-						disabled={isLoading}
+						disabled={isPending}
 						className="buton bg-course-pos-exclusive-primary py-7 "
 					>
-						{isLoading && <Spinner />}
-						{!isLoading && buyButtonText}
+						{isPending && <Spinner />}
+						{!isPending && buyButtonText}
 					</Button>
 
 					<Link
