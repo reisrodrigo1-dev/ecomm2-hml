@@ -2,7 +2,7 @@ import { CartError } from "@/errors";
 import { isProductAlreadyInCart } from "@/lib/cart-utils";
 import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 
 import { useRouter } from "next/navigation";
@@ -11,6 +11,7 @@ import { toast } from "sonner";
 const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 	const { handleLoginModalOpen } = useModal();
 	const { addCartItem, products } = useCart();
+	const queryClient = useQueryClient();
 	const router = useRouter();
 	const session = useSession();
 
@@ -37,6 +38,10 @@ const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
 			const result = await addCartItem({ URLKey });
 			if (result?.redirect) router.push(result.redirect);
 		},
+		onSuccess: () =>
+			queryClient.invalidateQueries({
+				queryKey: ["cart"],
+			}),
 		onError: (e) => {
 			if (e instanceof CartError) {
 				toast.error(e.message);
