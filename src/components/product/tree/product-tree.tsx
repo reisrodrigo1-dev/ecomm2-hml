@@ -1,4 +1,9 @@
 "use client";
+import Image from "next/image";
+import { useRouter } from "next/router";
+import type { FormEvent } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
@@ -16,15 +21,12 @@ import { toastData } from "@/constants/toast-data";
 import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 import { priceBr, selectPmg } from "@/lib/utils";
 import { useProductTree } from "@/store/product-tree-store";
-import Image from "next/image";
-import type { FormEvent } from "react";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const ProductTree = () => {
 	const { mutate: addCartItem, isPending } = useAddCartItem();
 
-	const { register, watch } = useForm({});
+	const { register, watch } = useForm();
+	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
@@ -33,6 +35,8 @@ const ProductTree = () => {
 	const selectedProduct =
 		product?.Children.find((item) => item.ProductChildSku === selectedSku) ??
 		product?.Children[0];
+
+	console.log(product);
 
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
