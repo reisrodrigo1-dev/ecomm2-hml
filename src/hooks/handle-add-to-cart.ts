@@ -50,7 +50,6 @@ const useAddCartItem = () => {
 		});
 
 	const validation = (URLKey: Product["URLKey"]) => {
-		console.log(session.status);
 		if (session.status === "loading") throw new CartError("LOADING");
 
 		if (session.status === "unauthenticated")
@@ -63,6 +62,7 @@ const useAddCartItem = () => {
 	};
 
 	return useMutation({
+		mutationKey: ["add-to-cart"],
 		mutationFn: async ({ URLKey, childProduct }: AddToCartParams) => {
 			validation(URLKey);
 

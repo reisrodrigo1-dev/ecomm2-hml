@@ -21,12 +21,14 @@ export default async function AdvDoFuturoPage() {
 		],
 	});
 
+	if (!categories.ok) return null;
+
 	return (
-		<div className="col size-full items-center bg-[#161D24]">
+		<div className="col items-center bg-[#161D24]">
 			<BannerCarouselRender id={BannerId.ADV_DO_FUTURO} />
 			<div className="wrapper gap-40 pb-20">
 				<div className="container items-center px-0">
-					<AdvDoFuturoFilter items={categories} />
+					<AdvDoFuturoFilter items={categories.data} />
 				</div>
 				<div className="flex w-full justify-evenly text-white">
 					<div className="col items-center gap-10">

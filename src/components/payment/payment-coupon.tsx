@@ -4,13 +4,10 @@ import { TimerCoupon } from "@/components/timer/timer-coupon-display";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFetchCart } from "@/hooks/handle-fetch-cart";
-
 import { usePayment } from "@/hooks/handle-payment";
-import { couponService } from "@/services/service-coupon";
+import { useAddCoupon } from "@/hooks/handle-set-coupon";
 import { useCoupon } from "@/store/coupon-store";
-import { useSuccessCheckoutModal } from "@/store/success-payment-store";
 import { sendGTMEvent } from "@next/third-parties/google";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { redirect, usePathname } from "next/navigation";
 import { memo } from "react";
@@ -19,23 +16,13 @@ import { toast } from "sonner";
 const PaymentCoupon = memo(() => {
 	const path = usePathname();
 	const session = useSession();
-	const queryClient = useQueryClient();
 
 	const { data } = useFetchCart();
 
-	const { handleIsModalOpen } = useSuccessCheckoutModal();
-	const {
-		setCoupon,
-		resetCoupon,
-		couponName,
-		DiscountAmount,
-		startTimer,
-		restartTimer,
-		isTimerRunning,
-		pauseTimer,
-	} = useCoupon();
+	const { setCoupon, couponName, DiscountAmount, pauseTimer } = useCoupon();
 
 	const { mutate } = usePayment();
+	const { mutate: addCoupon, isPending } = useAddCoupon();
 
 	const handleEvent = () =>
 		sendGTMEvent({
@@ -52,47 +39,15 @@ const PaymentCoupon = memo(() => {
 			},
 		});
 
-	const handleStartTimer = () => {
-		if (isTimerRunning) {
-			restartTimer(1, resetCoupon);
-		} else {
-			startTimer(1, resetCoupon);
-		}
-	};
-
 	const handlePaymentFree = async () => {
 		if (!data?.orderId) return;
-
 		mutate({ type: "free", data: { OrderId: data.orderId } });
 	};
 
-	const { mutateAsync: setCouponMutation, isPending } = useMutation({
-		mutationKey: ["set-coupon"],
-		mutationFn: async () => {
-			const coupon = await couponService({
-				orderId: data?.orderId ?? 0,
-				coupon: couponName,
-			});
-			return coupon;
-		},
-		onSuccess: (discount: number) => {
-			setCoupon({ DiscountAmount: discount, couponName });
-			handleStartTimer();
-
-			// ✅ Invalida cache do carrinho pra recalcular com novo cupom
-			queryClient.invalidateQueries({ queryKey: ["cart"] });
-
-			toast.success("Cupom aplicado!");
-		},
-		onError: () => {
-			toast.error("Cupom indisponível");
-		},
-	});
-
 	const handleSetCoupon = async () => {
-		if (data && data?.products.length > 0) {
-			return setCouponMutation();
-		}
+		if (data && data?.products.length > 0)
+			return addCoupon({ orderId: data.orderId, couponName });
+
 		return toast.error("Não há produtos no carrinho.");
 	};
 

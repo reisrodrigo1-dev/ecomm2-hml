@@ -33,11 +33,8 @@ const removeDuplicateProducts = (productArrays: ProductList[][]) => {
 
 		const uniqueProducts = productArray.filter((product) => {
 			// Se já vimos este produto, vamos filtrá-lo
-			if (seenProductIds.has(product.ProductId)) {
-				return false;
-			}
+			if (seenProductIds.has(product.ProductId)) return false;
 
-			// Caso contrário, adicionamos ao Set e mantemos o produto
 			seenProductIds.add(product.ProductId);
 			return true;
 		});

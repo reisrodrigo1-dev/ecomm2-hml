@@ -1,7 +1,6 @@
 "use client";
 import { BannerId } from "@/constants/banners-data";
-import { getBanners } from "@/services/service-banners";
-import { useQuery } from "@tanstack/react-query";
+import { useBanner } from "@/services/client/service-banner-client";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,10 +9,7 @@ interface EventButtonProps {
 }
 
 const EventButton = ({ type = "normal" }: EventButtonProps) => {
-	const { data } = useQuery({
-		queryKey: ["get-event-banners"],
-		queryFn: () => getBanners(BannerId.EVENT),
-	});
+	const { data } = useBanner(BannerId.EVENT);
 
 	const banner = "https://campanhas.meucurso.com.br/button-event.png";
 

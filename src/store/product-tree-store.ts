@@ -1,5 +1,3 @@
-import { useCart } from "@/store/cart-store";
-import { toast } from "sonner";
 import { create } from "zustand";
 
 interface ProductTree {
@@ -12,20 +10,7 @@ interface ProductTree {
 const useProductTree = create<ProductTree>()((set) => ({
 	isOpen: false,
 	product: null,
-
-	addProduct: async ({ product }) => {
-		const productExist = useCart
-			.getState()
-			.products.find((tmpProduct) => tmpProduct.SKU === product.SKU);
-
-		if (productExist) {
-			toast.error("O produto já está no carrinho...");
-			return;
-		}
-
-		return set({ product, isOpen: true });
-	},
-
+	addProduct: async ({ product }) => set({ product, isOpen: true }),
 	handleTreeOpen: () => {
 		set((state) => {
 			if (state.isOpen) return { isOpen: !state.isOpen, product: null };

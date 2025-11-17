@@ -13,23 +13,23 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
 	if (!query) return notFound();
 
-	const data = await getSearchProductList({ search: query });
+	const { data } = await getSearchProductList({ search: query });
 
 	return (
 		<div className="wrapper my-10 flex justify-center">
 			<div className="col contain gap-10">
 				<div className="card w-full border shadow-none">
 					<h1 className="font-semibold">{query}</h1>
-					<h2 className="opacity-50">{data.length} produtos encontrados</h2>
+					<h2 className="opacity-50">{data?.length} produtos encontrados</h2>
 				</div>
 				<div
 					className={cn(
 						"flex flex-wrap justify-center gap-5 md:justify-between",
-						data.length < 4 && "justify-start md:justify-start",
+						data && data?.length < 4 && "justify-start md:justify-start",
 					)}
 				>
 					<Suspense fallback="carregando...">
-						{data.map((item) => (
+						{data?.map((item) => (
 							<ProductCard
 								product={item}
 								key={item.ProductId}

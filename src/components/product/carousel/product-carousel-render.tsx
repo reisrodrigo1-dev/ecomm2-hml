@@ -15,20 +15,18 @@ const ProductCarouselRender = async ({
 	categoryName,
 	itemsPerView,
 }: ProductCarouselRenderProps) => {
-	try {
-		const products = await getProducts(category);
+	const productsRes = await getProducts(category);
 
-		return (
-			<ProductCarousel
-				categoryName={categoryName}
-				categoryUrl={categoryUrlKey}
-				itemsPerView={itemsPerView ?? 4}
-				products={products}
-			/>
-		);
-	} catch (error) {
-		return <ProductListError error={error} />;
-	}
+	if (!productsRes.ok) return <ProductListError error={productsRes.message} />;
+
+	return (
+		<ProductCarousel
+			categoryName={categoryName}
+			categoryUrl={categoryUrlKey}
+			itemsPerView={itemsPerView ?? 4}
+			products={productsRes.data}
+		/>
+	);
 };
 
 export { ProductCarouselRender, type ProductCarouselRenderProps };

@@ -105,9 +105,9 @@ export default function RootLayout({
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
 							{/* <ToggleSwitcher /> */}
-							<EventButton type="mobile" />
-							<WhatsappButton />
 						</main>
+						<WhatsappButton />
+						<EventButton type="mobile" />
 						<Footer />
 						<MobileFooter />
 						<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />

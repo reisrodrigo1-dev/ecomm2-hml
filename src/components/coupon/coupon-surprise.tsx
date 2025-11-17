@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useCartData } from "@/hooks/handle-fetch-cart";
 import { cn } from "@/lib/utils";
 import { couponService } from "@/services/service-coupon";
-import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { useMutation } from "@tanstack/react-query";
 import { useTimer } from "react-timer-hook";
@@ -18,7 +18,7 @@ const couponName = "MC3OFF";
 
 const CouponSurprise = ({ maxMin = 5 }: CouponSurpriseProps) => {
 	const { setCoupon, startTimer: startSharedTimer } = useCoupon();
-	const { orderId } = useCart();
+	const { orderId } = useCartData();
 	const seconds = maxMin * 60;
 	const minutes = seconds * MILLISECONDS;
 

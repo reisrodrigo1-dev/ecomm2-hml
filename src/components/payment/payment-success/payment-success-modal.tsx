@@ -2,18 +2,18 @@
 import { CreditCardSuccessModal } from "@/components/payment/payment-success/credit-card-success-modal";
 import { FreeSuccessModal } from "@/components/payment/payment-success/free-success-modal";
 import { PixSuccessModal } from "@/components/payment/payment-success/pix-success-modal";
-import { useCart } from "@/store/cart-store";
 import { useSuccessCheckoutModal } from "@/store/success-payment-store";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
 const PaymentSuccessModal = () => {
-	const { resetCart } = useCart();
+	const queryClient = useQueryClient();
 	const { push } = useRouter();
 	const { type, data, handleIsModalOpen, isModalOpen } =
 		useSuccessCheckoutModal();
 
 	const handleOpen = () => {
-		resetCart();
+		queryClient.invalidateQueries({ queryKey: ["cart"] });
 		push("/");
 		handleIsModalOpen();
 		return;

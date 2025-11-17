@@ -5,6 +5,60 @@ import { cache } from "react";
 type AuthType = "server" | "session" | undefined;
 type CacheOptions = "force-cache" | "no-cache" | "default";
 
+// Tipos de resposta
+interface ApiSuccess<T> {
+	ok: true;
+	message: null;
+	data: T;
+}
+
+interface ApiError {
+	ok: false;
+	message: string;
+	data: null;
+}
+
+export type ApiResponse<T> = ApiSuccess<T> | ApiError;
+
+// Função de validação de resposta
+const responseValidation = async <T>(
+	res: Response,
+): Promise<ApiResponse<T>> => {
+	const status = res.status;
+	const defaultErrorMessages: Record<number, string> = {
+		400: "Requisição inválida",
+		401: "Não autorizado. Faça login novamente",
+		403: "Acesso negado",
+		404: "Recurso não encontrado",
+		500: "Erro no servidor. Tente novamente mais tarde",
+		502: "Servidor indisponível",
+		503: "Serviço temporariamente indisponível",
+	};
+
+	if (!res.ok) {
+		const errMessage = await res.text();
+		return {
+			ok: false,
+			message: `[${status}]: ${errMessage || defaultErrorMessages[status]}`,
+			data: null,
+		};
+	}
+
+	try {
+		return {
+			ok: true,
+			message: null,
+			data: (await res.json()) as T,
+		};
+	} catch {
+		return {
+			ok: true,
+			message: null,
+			data: null as T,
+		};
+	}
+};
+
 const getToken = cache(async () => {
 	const res = await fetch(`${API_URL}/api/login`, {
 		method: "POST",
@@ -16,7 +70,6 @@ const getToken = cache(async () => {
 			"Content-Type": "application/json",
 		},
 	});
-
 	const data = await res.json();
 	return data.Token as string;
 });
@@ -30,54 +83,71 @@ const query = cache(
 			init?: RequestInit;
 			revalidate: number | false;
 		} = { cacheable: "default", revalidate: false },
-	): Promise<TResponse> => {
+	): Promise<ApiResponse<TResponse>> => {
 		const isAnotherUrl = url.toString().startsWith("http");
 		const malformedUrl = !isAnotherUrl && url.toString().charAt(0) !== "/";
-
 		const useableUrl = isAnotherUrl ? url : `${API_URL}${url}`;
 
-		if (malformedUrl) throw new Error("Malformed URL path");
+		if (malformedUrl) {
+			return {
+				ok: false,
+				message: "URL mal formatada. O caminho deve começar com /",
+				data: null,
+			};
+		}
 
 		const { cacheable, init, auth, revalidate } = option;
-
 		let token: string | null = null;
 
-		switch (auth) {
-			case "session": {
-				const session = await serviceSession();
-				if (!session)
-					throw new Error("Sessão expirada. Por favor, faça login novamente.");
-				token = session?.user.Token ?? null;
-				break;
+		try {
+			switch (auth) {
+				case "session": {
+					const session = await serviceSession();
+					if (!session) {
+						return {
+							ok: false,
+							message: "Sessão expirada. Por favor, faça login novamente.",
+							data: null,
+						};
+					}
+					token = session?.user.Token ?? null;
+					break;
+				}
+				case "server":
+					token = await getToken();
+					break;
+				default:
+					token = await getToken();
+					break;
 			}
-			case "server":
-				token = await getToken();
-				break;
-
-			default:
-				token = await getToken();
-				break;
+		} catch (error) {
+			return {
+				ok: false,
+				message: `Erro ao obter token: ${error instanceof Error ? error.message : "Erro desconhecido"}`,
+				data: null,
+			};
 		}
 
-		const res = await fetch(useableUrl, {
-			...init,
-			headers: {
-				"Content-Type": "application/json",
-				...(token && { Authorization: `Bearer ${token}` }),
-				...init?.headers,
-			},
-			cache: cacheable ?? "default",
-			next: { revalidate },
-		});
+		try {
+			const res = await fetch(useableUrl, {
+				...init,
+				headers: {
+					"Content-Type": "application/json",
+					...(token && { Authorization: `Bearer ${token}` }),
+					...init?.headers,
+				},
+				cache: cacheable ?? "default",
+				next: { revalidate },
+			});
 
-		if (!res.ok) {
-			const errorText = await res.text();
-			throw new Error(`Request failed [${res.status}]: ${errorText}`);
+			return await responseValidation<TResponse>(res);
+		} catch (error) {
+			return {
+				ok: false,
+				message: `Erro na requisição: ${error instanceof Error ? error.message : "Erro desconhecido"}`,
+				data: null,
+			};
 		}
-
-		if (!res.headers.get("content-type")) return undefined as TResponse;
-
-		return await res.json();
 	},
 );
 
@@ -122,4 +192,4 @@ export const api = {
 	patch: makeRequest("PATCH"),
 };
 
-export { getToken };
+export { getToken, responseValidation };

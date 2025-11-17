@@ -8,12 +8,12 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { useCartData } from "@/hooks/handle-fetch-cart";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
 import { useFetch } from "@/services/client/service-fetch";
 import { getAddressId } from "@/services/service-address";
 import { getInstallments } from "@/services/service-cart";
-import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 import { useQuery } from "@tanstack/react-query";
 import type { Control, Path } from "react-hook-form";
@@ -33,7 +33,7 @@ const InputInstallments = ({
 	label,
 	placeholder,
 }: InputInstallmentsProps) => {
-	const { orderId } = useCart();
+	const { orderId } = useCartData();
 	const { couponName } = useCoupon();
 
 	const { data: addressId } = useQuery({

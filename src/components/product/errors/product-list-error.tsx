@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const ProductListError = ({ error }: { error: Error | unknown }) => {
+const ProductListError = ({ error }: { error: string }) => {
 	console.error(error);
 	return (
 		<div className="col items-center gap-5">

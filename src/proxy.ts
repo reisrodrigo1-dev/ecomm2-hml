@@ -9,7 +9,6 @@ export default auth(async (req) => {
 	const isLoggedIn = !!req.auth;
 	const { nextUrl } = req;
 	const cookiesStore = await cookies();
-	const orderId = cookiesStore.get("order-id")?.value;
 	const searchCookieId = cookiesStore.get("search-cookie-id")?.value;
 	const requestHeaders = new Headers(req.headers);
 
@@ -20,12 +19,21 @@ export default auth(async (req) => {
 		cookiesStore.set({ name: "search-cookie-id", value: cookieId });
 	}
 
-	const redirects = await getRedirect();
+	const redirectResponse = await getRedirect();
 
 	const redirectLocal = REDIRECT_ROUTES.find(
 		(r) => nextUrl.pathname === r.FromUrl,
 	);
-	const redirect = redirects.find((r) => nextUrl.pathname === r.FromUrl);
+
+	if (!redirectResponse.ok)
+		console.error(
+			"[Middleware] Erro ao buscar redirects:",
+			redirectResponse.message,
+		);
+
+	const redirect = redirectResponse.ok
+		? redirectResponse.data?.find((r) => nextUrl.pathname === r.FromUrl)
+		: null;
 
 	const isPrivateRoute = PROTECTED_ROUTES.includes(nextUrl.pathname);
 

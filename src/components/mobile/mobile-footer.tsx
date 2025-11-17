@@ -1,7 +1,6 @@
 "use client";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import info from "@/constants/nav-constants.json";
-import { useCart } from "@/store/cart-store";
 import { useModal } from "@/store/modal-store";
 import {
 	House,
@@ -12,11 +11,12 @@ import {
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { Button } from "../ui/button";
+import { useCartData } from "@/hooks/handle-fetch-cart";
 
 const MobileFooter = () => {
 	const { handleLoginModalOpen } = useModal();
 	const { data } = useSession();
-	const { products } = useCart();
+	const { products } = useCartData();
 	const { STUDENT_AREA } = info;
 
 	return (
