@@ -13,22 +13,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
+import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 import { priceBr, selectPmg } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import type { FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 const ProductTree = () => {
-	const [loading, setLoading] = useState(false);
-
-	const { addCartItem } = useCart();
+	const { mutate: addCartItem, isPending } = useAddCartItem();
 
 	const { register, watch } = useForm({});
-	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
@@ -45,27 +41,17 @@ const ProductTree = () => {
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
 
-		if (product) {
-			const updatedProduct = selectPmg({
-				product,
-				selectedSku,
-			});
-			setLoading(true);
-			try {
-				const result = await addCartItem({
-					URLKey: updatedProduct.URLKey,
-					childProduct: updatedProduct,
-				});
-				setLoading(false);
-				handleTreeOpen();
-				if (result?.redirect) push(result.redirect);
-				return;
-			} catch (e) {
-				if (e instanceof Error) return toast.error(e.message);
-			}
-		}
+		if (!product) return toast.error(toastData.generic.error);
 
-		return toast.error(toastData.generic.error);
+		const updatedProduct = selectPmg({
+			product,
+			selectedSku,
+		});
+
+		addCartItem({
+			childProduct: updatedProduct,
+			URLKey: updatedProduct.URLKey,
+		});
 	};
 
 	return (
@@ -165,10 +151,10 @@ const ProductTree = () => {
 									form="tree-form"
 									variant={"mc"}
 									type="submit"
-									disabled={loading}
+									disabled={isPending}
 								>
-									{loading && <Spinner />}
-									{!loading && "Selecionar item"}
+									{isPending && <Spinner />}
+									{!isPending && "Selecionar item"}
 								</Button>
 							</div>
 						</form>

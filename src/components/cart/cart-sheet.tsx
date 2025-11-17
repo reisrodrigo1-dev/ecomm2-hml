@@ -15,15 +15,16 @@ import {
 	SheetTrigger,
 } from "../ui/sheet";
 import { CartProductCard } from "./cart-product-card";
-import { useFetchCart } from "@/hooks/handle-fetch-cart";
+import { useCartData } from "@/hooks/handle-fetch-cart";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/special/spinner";
 
 interface CartSheetProps {
 	children: ReactNode;
 }
 
 const CartSheet = ({ children }: CartSheetProps) => {
-	// const { products, subtotal, fetchCart } = useCart();
-	const { data } = useFetchCart();
+	const { products, subtotal, isLoading } = useCartData();
 
 	return (
 		<Sheet>
@@ -37,9 +38,9 @@ const CartSheet = ({ children }: CartSheetProps) => {
 							className="text-accent-primary"
 						/>
 						<span>
-							{data && data.products.length > 1
-								? `${data.products.length} items`
-								: data?.products.length === 1 && "1 item"}
+							{products.length > 1
+								? `${products.length} items`
+								: products.length === 1 && "1 item"}
 						</span>
 					</SheetTitle>
 					<SheetDescription className="sr-only">
@@ -47,18 +48,26 @@ const CartSheet = ({ children }: CartSheetProps) => {
 					</SheetDescription>
 				</SheetHeader>
 				<div className="col flex-1 items-center gap-3 overflow-auto p-3">
-					{data?.products.map((items) => (
+					{products.map((items) => (
 						<CartProductCard
 							key={items.SKU}
 							product={items}
 						/>
 					))}
 
-					{data && data.products.length <= 0 && (
+					{isLoading &&
+						[1, 2].map((item) => (
+							<Skeleton
+								className="h-24 w-90"
+								key={item}
+							/>
+						))}
+					{!isLoading && products.length <= 0 && (
 						<div>Não há items no carrinho</div>
 					)}
 				</div>
-				{data && data.products.length > 0 && (
+
+				{products.length > 0 && (
 					<SheetFooter className="p-4 sm:justify-center">
 						<SheetClose asChild>
 							<Button
@@ -67,7 +76,8 @@ const CartSheet = ({ children }: CartSheetProps) => {
 								className="flex w-full"
 							>
 								<Link href={"/carrinho"}>
-									Carrinho ({priceBr(data.value.subtotal)})
+									{isLoading && <Spinner />}
+									{!isLoading && `Carrinho ${priceBr(subtotal)}`}
 								</Link>
 							</Button>
 						</SheetClose>

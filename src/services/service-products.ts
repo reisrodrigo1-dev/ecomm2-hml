@@ -1,8 +1,11 @@
 "use server";
 
 import type { CategoryIds } from "@/constants/categories-data";
-import { api } from "@/lib/api";
+import { API_URL } from "@/env";
+import { api, getToken } from "@/lib/api";
 import { removeDuplicateProducts } from "@/lib/utils";
+import { responseValidation } from "@/lib/validation/api-validation";
+
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
 import { cache } from "react";
@@ -19,10 +22,22 @@ const getProducts = async (id: CategoryIds): Promise<ProductList[]> => {
 	return response;
 };
 
-const getSingleProductBySlug = cache(
-	async (urlkey: string) =>
-		await api.get<Product>(`/Products/IdEcommerce?UrlKey=${urlkey}`),
-);
+const getSingleProductBySlug = cache(async (urlkey: string) => {
+	const token = await getToken();
+
+	const res = await fetch(`${API_URL}/Products/IdEcommerce?UrlKey=${urlkey}`, {
+		headers: {
+			Authorization: `Bearer ${token}`,
+			"Content-Type": "application/json",
+		},
+		next: {
+			revalidate: 3600, // 1 Hora
+			tags: [`product-${urlkey}`],
+		},
+	});
+
+	return responseValidation<Product>(res);
+});
 
 const getFavouriteProduct = async () => {
 	const session = await serviceSession();

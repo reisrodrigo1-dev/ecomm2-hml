@@ -1,16 +1,15 @@
 "use client";
 import { CartSheet } from "@/components/cart/cart-sheet";
+import { Spinner } from "@/components/special/spinner";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
 import DATA from "@/constants/nav-constants.json";
-import { useFetchCart } from "@/hooks/handle-fetch-cart";
+import { useCartData } from "@/hooks/handle-fetch-cart";
 import { ShoppingCart } from "lucide-react";
 
 const ButtonCart = () => {
-	const { data } = useFetchCart();
+	const { products, isLoading } = useCartData();
 	const { CART } = DATA;
-
-	console.log(data);
 
 	return (
 		<CustomTooltip content={CART.TOOL_TIP_TEXT}>
@@ -19,9 +18,14 @@ const ButtonCart = () => {
 					variant={"secondary"}
 					className="relative aspect-square rounded-full p-3"
 				>
-					{data && data.products.length > 0 && (
+					{isLoading && (
 						<span className="-top-2 -right-2 absolute flex size-5 items-center justify-center rounded-full bg-accent-primary text-accent text-xs">
-							{data.products?.length}
+							<Spinner />
+						</span>
+					)}
+					{products.length > 0 && (
+						<span className="-top-2 -right-2 absolute flex size-5 items-center justify-center rounded-full bg-accent-primary text-accent text-xs">
+							{products?.length}
 						</span>
 					)}
 					<ShoppingCart size={20} />

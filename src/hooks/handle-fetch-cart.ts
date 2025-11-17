@@ -3,13 +3,15 @@ import {
 	getEffectivePrice,
 	processProduct,
 } from "@/lib/cart-utils";
-import { fetchCartItems } from "@/services/service-cart";
+import { fetchCartItems } from "@/services/client/service-cart-client";
 import { useCoupon } from "@/store/coupon-store";
 import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 import { toast } from "sonner";
 
 const useFetchCart = () => {
 	const { isPixSelected, DiscountAmount, pixDiscountPercentage } = useCoupon();
+	const session = useSession();
 
 	const defaultErrorData: ResponseQueryCart = {
 		orderId: null,
@@ -44,7 +46,13 @@ const useFetchCart = () => {
 	return useQuery<ResponseQueryCart>({
 		queryKey: ["cart"],
 		queryFn: async () => {
-			const fetchedProducts = await fetchCartItems();
+			const { data } = session;
+			const fetchedProducts = await fetchCartItems({
+				// biome-ignore lint/style/noNonNullAssertion: <explanation>
+				customerId: data?.user.CustomerId!,
+				// biome-ignore lint/style/noNonNullAssertion: <explanation>
+				token: data?.user.Token!,
+			});
 
 			if (!fetchedProducts.ok) {
 				toast.error(fetchedProducts.message);
@@ -65,6 +73,7 @@ const useFetchCart = () => {
 				value: getValue(processedProducts),
 			};
 		},
+
 		select: (data) => {
 			const selectedProducts =
 				data.products?.filter((item) => !item.Selected) ?? [];
@@ -89,12 +98,24 @@ const useFetchCart = () => {
 				},
 			};
 		},
-
-		staleTime: 1000 * 60 * 60, // 1 Hora ou 60 min
+		enabled: session.status === "authenticated",
+		staleTime: 0,
 		refetchOnWindowFocus: true,
 		refetchOnMount: true,
 		retry: 2,
 	});
 };
 
-export { useFetchCart };
+const useCartData = () => {
+	const { data, isLoading } = useFetchCart();
+
+	return {
+		products: data?.products ?? [],
+		orderId: data?.orderId ?? null,
+		subtotal: data?.value?.subtotal ?? 0,
+		total: data?.value?.total ?? 0,
+		isLoading,
+	};
+};
+
+export { useFetchCart, useCartData };

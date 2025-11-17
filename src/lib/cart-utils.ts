@@ -42,6 +42,7 @@ const processProduct = (product: CartProduct): CartProduct => {
 		return {
 			...product,
 			SpecialPrice: product.Children[0].SpecialPrice,
+			Name: product.Children[0].Name,
 		};
 
 	return product;

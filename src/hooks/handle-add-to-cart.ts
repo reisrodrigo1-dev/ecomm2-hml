@@ -1,65 +1,132 @@
 import { CartError } from "@/errors";
-import { isProductAlreadyInCart } from "@/lib/cart-utils";
-import { useCart } from "@/store/cart-store";
+import { useCartData } from "@/hooks/handle-fetch-cart";
+import { isPmg } from "@/lib/utils";
+import { addCartItemService } from "@/services/service-cart";
+import { getSingleProductBySlug } from "@/services/service-products";
 import { useModal } from "@/store/modal-store";
+import { useProductTree } from "@/store/product-tree-store";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
-
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-const useHandleAddToCart = ({ URLKey }: { URLKey: string }) => {
+interface AddToCartParams {
+	URLKey: string;
+	childProduct?: Product;
+}
+
+const useAddCartItem = () => {
+	const { addProduct, handleTreeOpen } = useProductTree();
 	const { handleLoginModalOpen } = useModal();
-	const { addCartItem, products } = useCart();
+	const { products } = useCartData();
 	const queryClient = useQueryClient();
 	const router = useRouter();
 	const session = useSession();
 
-	const validateAddToCart = () => {
-		switch (session.status) {
-			case "loading":
-				throw new CartError("LOADING");
-			case "authenticated":
-				break;
-			case "unauthenticated":
-				if (session) throw new CartError("UNAUTHORIZED");
-		}
+	const gtm = (productToAdd: Product) =>
+		sendGTMEvent({
+			event: "add_to_cart",
+			ecommerce: {
+				currency: "BRL",
+				value: productToAdd.SpecialPrice,
+				items: [
+					{
+						item_id: productToAdd.ProductId,
+						item_name: productToAdd.Name,
+						price: productToAdd.SpecialPrice,
+						quantity: 1,
+					},
+				],
+			},
+		});
 
-		if (isProductAlreadyInCart(products, URLKey))
+	const addToCart = async (product: Product) =>
+		await addCartItemService({
+			Qty: 1,
+			Children: product.Children ?? [],
+			Selected: true,
+			SKU: product.SKU,
+		});
+
+	const validation = (URLKey: Product["URLKey"]) => {
+		console.log(session.status);
+		if (session.status === "loading") throw new CartError("LOADING");
+
+		if (session.status === "unauthenticated")
+			throw new CartError("UNAUTHORIZED");
+
+		if (!URLKey) throw new CartError("NO_URL_KEY");
+
+		if (products.find((item) => item.URLKey === URLKey))
 			throw new CartError("DUPLICATED");
 	};
 
 	return useMutation({
-		mutationKey: ["add-cart-item"],
+		mutationFn: async ({ URLKey, childProduct }: AddToCartParams) => {
+			validation(URLKey);
 
-		mutationFn: async () => {
-			validateAddToCart();
+			if (childProduct) {
+				await addToCart(childProduct);
+				return { modal: false, isPmg: true, product: childProduct };
+			}
 
-			const result = await addCartItem({ URLKey });
-			if (result?.redirect) router.push(result.redirect);
+			const res = await getSingleProductBySlug(URLKey);
+
+			if (!res.ok) throw new Error(res.message as string);
+
+			const product: Product = res.data;
+
+			const isPmgC = isPmg(product);
+
+			if (isPmgC) {
+				addProduct({ product });
+				return { modal: true, isPmg: false, product: null };
+			}
+
+			addToCart(product);
+
+			await new Promise((resolve) => setTimeout(resolve, 1000)); // TODO <- Solução temporária
+			return { modal: false, isPmg: false, product };
 		},
-		onSuccess: () =>
-			queryClient.invalidateQueries({
+
+		onSuccess: async (data) => {
+			if (data.modal && !data.isPmg) return;
+			if (!data.modal && data.isPmg) handleTreeOpen();
+
+			if (data.product) gtm(data.product);
+
+			await queryClient.invalidateQueries({
 				queryKey: ["cart"],
-			}),
-		onError: (e) => {
-			if (e instanceof CartError) {
-				toast.error(e.message);
-				switch (e.errorCode) {
+				exact: true,
+			});
+
+			toast.success("Item adicionado ao carrinho!");
+			router.push("/carrinho");
+		},
+
+		onError: (error) => {
+			if (error instanceof CartError) {
+				switch (error.errorCode) {
+					case "DUPLICATED":
+						break;
 					case "UNAUTHORIZED":
 						handleLoginModalOpen();
 						break;
-					case "DUPLICATED":
+					case "NO_ITEM_TODELETE":
+						break;
+					case "NO_ORDER_ID":
+						break;
+					case "LOADING":
+						break;
+					case "NO_URL_KEY":
 						break;
 				}
+
+				toast.error(error.message);
 			}
-
-			if (e.message === "NEXT_REDIRECT")
-				return toast.error("Erro ao autenticar, faça login novamente.");
-
-			return toast.error(e.message);
 		},
 	});
 };
 
-export { useHandleAddToCart };
+export { useAddCartItem };

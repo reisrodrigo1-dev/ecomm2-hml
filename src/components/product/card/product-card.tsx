@@ -13,7 +13,7 @@ import { memo } from "react";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -21,9 +21,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
-	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
-		URLKey: product.URLKey,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 
 	// const routePrefix =
 	// 	categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
@@ -84,7 +82,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			</CardContent>
 			<CardFooter className="flex justify-between">
 				<Button
-					onClick={() => handleAddToCart()}
+					onClick={() => handleAddToCart({ URLKey: product.URLKey })}
 					className={`w-full flex-1 rounded-full dark:text-foreground ${buttonColor}`}
 					variant={"mc"}
 					disabled={isPending}

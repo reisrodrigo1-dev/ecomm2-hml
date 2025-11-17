@@ -18,7 +18,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { urlkey } = await params;
 
-	const product = await getSingleProductBySlug(urlkey);
+	const { data: product, ok } = await getSingleProductBySlug(urlkey);
+
+	if (!ok)
+		return {
+			title: "Produto não existe",
+			description: "Produto não existe",
+		};
 
 	return {
 		title: product.MetaTitle ?? product.Name,
@@ -31,9 +37,9 @@ export default async function PageProduct({
 }: { params: Promise<{ categoryName: string; urlkey: string }> }) {
 	const { urlkey } = await params;
 
-	const product = await getSingleProductBySlug(urlkey);
+	const { ok, data: product } = await getSingleProductBySlug(urlkey);
 
-	if (!product) return redirect("/");
+	if (!ok) return redirect("/");
 
 	return (
 		<div className="col w-full items-center">

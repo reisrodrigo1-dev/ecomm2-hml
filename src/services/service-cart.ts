@@ -1,6 +1,7 @@
 "use server";
 import { API_URL } from "@/env";
 import { api } from "@/lib/api";
+import { responseValidation } from "@/lib/validation/api-validation";
 import { getAddress } from "@/services/service-address";
 import { logout } from "@/services/service-auth";
 import serviceSession from "@/services/service-session";
@@ -9,10 +10,23 @@ const deleteCartItem = async ({
 	orderId,
 	sku,
 }: {
-	orderId: number;
+	orderId?: number | null;
 	sku: string;
-}) =>
-	await api.delete(`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`);
+}) => {
+	const session = await serviceSession();
+
+	const res = await fetch(
+		`${API_URL}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
+		{
+			method: "DELETE",
+			headers: {
+				Authorization: `Bearer ${session?.user.Token}`,
+			},
+		},
+	);
+
+	return responseValidation(res);
+};
 
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
@@ -67,20 +81,7 @@ const fetchCartItems = async () => {
 		},
 	);
 
-	if (!res.ok)
-		return {
-			ok: false,
-			data: null,
-			message: `[${res.status}]: ${await res.text()}`,
-		};
-
-	const data: Order = await res.json();
-
-	return {
-		ok: true,
-		data,
-		message: null,
-	};
+	return responseValidation<Order>(res);
 };
 
 const getInstallments = async ({

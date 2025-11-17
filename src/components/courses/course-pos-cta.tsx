@@ -3,7 +3,7 @@ import { Spinner } from "@/components/special/spinner";
 import { Typewriter } from "@/components/special/typewriter";
 import { Button } from "@/components/ui/button";
 import { buyButtonText } from "@/constants/products-data";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,9 +14,7 @@ const COURSE_KEY =
 	"pos-graduacao-em-advocacia-na-pratica-primeiros-passos-2024";
 
 const CoursePosCta = () => {
-	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
-		URLKey: COURSE_KEY,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 	return (
 		<div className="contain justify-between">
 			<div className="col gap-5 font-sora text-white">
@@ -32,9 +30,9 @@ const CoursePosCta = () => {
 					<span>NA ADVOCACIA</span>
 				</div>
 
-				<div className="flex w-full items-center gap-10 [&_*]:text-2xl [&_*]:text-white">
+				<div className="flex w-full items-center gap-10 **:text-2xl **:text-white">
 					<Button
-						onClick={() => handleAddToCart()}
+						onClick={() => handleAddToCart({ URLKey: COURSE_KEY })}
 						size={"lg"}
 						disabled={isPending}
 						className="buton bg-course-pos-exclusive-primary py-7 "

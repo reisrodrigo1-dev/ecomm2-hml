@@ -3,7 +3,8 @@ type Errors =
 	| "UNAUTHORIZED"
 	| "NO_ITEM_TODELETE"
 	| "NO_ORDER_ID"
-	| "LOADING";
+	| "LOADING"
+	| "NO_URL_KEY";
 
 const errorMessages: Record<Errors, string> = {
 	DUPLICATED: "Produto já está no carrinho.",
@@ -11,6 +12,7 @@ const errorMessages: Record<Errors, string> = {
 	NO_ITEM_TODELETE: "Não foi possível deletar o item do carrinho.",
 	NO_ORDER_ID: "Não há uma OrderId.",
 	LOADING: "Aguarde o login antes de colocar um produto no carrinho...",
+	NO_URL_KEY: "Não há uma URLKey para o produto. Por favor, contate o suporte.",
 };
 
 export class CartError extends Error {

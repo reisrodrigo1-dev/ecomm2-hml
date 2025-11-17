@@ -3,7 +3,7 @@ import { Sku } from "@/components/SKU/sku";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 import { priceBr } from "@/lib/utils";
 
 import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
@@ -13,9 +13,7 @@ interface ProductCardFloatingProps {
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
-	const { mutate: handleAddToCart, isPending } = useHandleAddToCart({
-		URLKey: product.URLKey,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 
 	const buttonColor =
 		colorMap[product.ApiEcommerceFrontEndTypes]?.color || null;
@@ -26,7 +24,11 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 				<div className="col items-center gap-5">
 					<span className="font-medium text-2xl">GRÁTIS!</span>
 					<Button
-						onClick={() => handleAddToCart()}
+						onClick={() =>
+							handleAddToCart({
+								URLKey: product.URLKey,
+							})
+						}
 						disabled={isPending}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>

@@ -50,7 +50,7 @@ const InputSelectAddress = ({
 						disabled={isPending || addresses?.length <= 0}
 					>
 						<SelectTrigger>
-							{isPending && <Spinner />}
+							{isPending && <i>Carregando endereço...</i>}
 							{!isPending && (
 								<SelectValue
 									placeholder={

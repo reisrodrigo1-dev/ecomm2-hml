@@ -1,0 +1,35 @@
+import { loginSchema, type LoginSchemaType } from "@/lib/form-validation";
+import { login } from "@/services/service-auth";
+import { useModal } from "@/store/modal-store";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+
+const useLogin = () => {
+	const clientQuery = useQueryClient();
+	const { handleLoginModalOpen } = useModal();
+	const session = useSession();
+	const router = useRouter();
+
+	return useMutation({
+		mutationKey: ["login"],
+		mutationFn: async (data: LoginSchemaType) => {
+			const { success, data: credentials, error } = loginSchema.safeParse(data);
+			if (!success) throw new Error(error.message);
+
+			await login({ email: credentials.email, password: credentials.password });
+		},
+
+		onSuccess: () => {
+			session.update();
+			router.refresh();
+			clientQuery.invalidateQueries({ queryKey: ["cart"] });
+			handleLoginModalOpen();
+			toast.success("Você entrou");
+		},
+		onError: ({ message }) => toast.error(message),
+	});
+};
+
+export { useLogin };
