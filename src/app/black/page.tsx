@@ -189,10 +189,10 @@ export default function BlackFridayPage() {
 	return (
 		<div
 			className="col w-full items-center relative"
-			style={{ 
-				backgroundColor: "#121212", 
+			style={{
+				backgroundColor: "#121212",
 				scrollBehavior: "smooth",
-				scrollPaddingTop: "100px" // Compensa header mobile
+				scrollPaddingTop: "100px", // Compensa header mobile
 			}}
 		>
 			<h1 className="sr-only">
@@ -254,7 +254,8 @@ export default function BlackFridayPage() {
 						</h2>
 
 						<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
-							Durante o mês de novembro, os preços mudam — e só quem age primeiro garante o melhor valor!
+							Durante o mês de novembro, os preços mudam — e só quem age
+							primeiro garante o melhor valor!
 						</p>
 
 						{/* Informações das Semanas */}
@@ -302,7 +303,8 @@ export default function BlackFridayPage() {
 
 						<div className="bg-red-900/30 border border-red-500/50 rounded-lg p-4 md:p-6">
 							<p className="text-red-300 font-bold text-base md:text-lg">
-								No mês de dezembro, os preços voltam ao normal, não perca as oportunidades!
+								No mês de dezembro, os preços voltam ao normal, não perca as
+								oportunidades!
 							</p>
 						</div>
 					</div>

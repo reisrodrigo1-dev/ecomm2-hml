@@ -1,6 +1,7 @@
 "use server";
 import { auth } from "@/auth";
 import { API_URL } from "@/env";
+import { api } from "@/lib/api";
 import { getAddressId } from "@/services/service-address";
 
 const PAYMENT_BRAIN_TREE_ID = 2;
@@ -52,7 +53,6 @@ const checkoutFree = async ({ OrderId }: { OrderId: number | null }) => {
 
 const checkoutPix = async (paymentRequest: PaymentPixRequest) => {
 	const addressId = await getAddressId();
-	const session = await auth();
 
 	if (!paymentRequest.OrderId)
 		return { error: "A OrderId não existe", data: null };
@@ -64,19 +64,15 @@ const checkoutPix = async (paymentRequest: PaymentPixRequest) => {
 		OrderShippingPackage: [],
 	});
 
-	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentPix`, {
-		method: "POST",
-		headers: {
-			Authorization: `Bearer ${session?.user.Token}`,
-			"Content-Type": "application/json",
-		},
-		body: payload,
-	});
+	const res = await api.post(
+		`/BIPEStore/ProcessPaymentPix`,
+		{ body: payload },
+		"session",
+	);
 
-	return {
-		error: !res.ok ? `[${res.status}]: ${await res.text()}` : null,
-		data: res.ok ? await res.json() : null,
-	};
+	console.log(res);
+
+	return res;
 };
 
 const checkoutCreditCard = async (data: PaymentCardRequest) => {

@@ -9,11 +9,16 @@ import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import { memo } from "react";
 import { SubCourseMenu } from "./sub-course-menu";
+import { toast } from "sonner";
 
 const CourseMenu = memo(() => {
 	const data = useQuery({
 		queryKey: ["course-info"],
-		queryFn: async () => await getCourseInfos(),
+		queryFn: async () => {
+			const res = await getCourseInfos();
+			if (res.ok) return res.data;
+			toast.error(res.message);
+		},
 		staleTime: Number.POSITIVE_INFINITY,
 	});
 	return (

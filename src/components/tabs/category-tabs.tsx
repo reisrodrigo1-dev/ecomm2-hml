@@ -13,7 +13,11 @@ interface ICategoryTabs {
 	children: ({
 		id,
 		urlkey,
-	}: { id: number; urlkey: string; itemsPerView?: number }) => ReactNode;
+	}: {
+		id: number;
+		urlkey: string;
+		itemsPerView?: number;
+	}) => ReactNode;
 	textColor?: string;
 }
 

@@ -9,11 +9,11 @@ interface EventButtonProps {
 }
 
 const EventButton = ({ type = "normal" }: EventButtonProps) => {
-	const { data } = useBanner(BannerId.EVENT);
+	const { data, isError } = useBanner(BannerId.EVENT);
 
 	const banner = "https://campanhas.meucurso.com.br/button-event.png";
 
-	if (!data || data.length <= 0) return;
+	if (isError || !data || data.length <= 0) return;
 
 	const url = data?.[0]?.URL;
 

@@ -171,15 +171,13 @@ const calendarOab2: Calendar[] = [
 	},
 	{
 		id: 14,
-		content:
-			"Divulgação do resultado final da 1ª fase (prova objetiva)",
+		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
 		day: "30",
 		month: "Jan",
 	},
 	{
 		id: 15,
-		content:
-			"Realização da 2ª fase (prova prático-profissional)",
+		content: "Realização da 2ª fase (prova prático-profissional)",
 		day: "22",
 		month: "Fev",
 	},
@@ -189,7 +187,7 @@ const calendarOab2: Calendar[] = [
 			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
 		day: "22",
 		month: "Fev",
-	}
+	},
 ];
 
 const recommendedCards = [

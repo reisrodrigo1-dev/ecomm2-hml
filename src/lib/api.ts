@@ -1,4 +1,5 @@
 import { API_URL } from "@/env";
+import { responseValidation } from "@/lib/validation/api-validation";
 import serviceSession from "@/services/service-session";
 import { cache } from "react";
 
@@ -19,45 +20,6 @@ interface ApiError {
 }
 
 export type ApiResponse<T> = ApiSuccess<T> | ApiError;
-
-// Função de validação de resposta
-const responseValidation = async <T>(
-	res: Response,
-): Promise<ApiResponse<T>> => {
-	const status = res.status;
-	const defaultErrorMessages: Record<number, string> = {
-		400: "Requisição inválida",
-		401: "Não autorizado. Faça login novamente",
-		403: "Acesso negado",
-		404: "Recurso não encontrado",
-		500: "Erro no servidor. Tente novamente mais tarde",
-		502: "Servidor indisponível",
-		503: "Serviço temporariamente indisponível",
-	};
-
-	if (!res.ok) {
-		const errMessage = await res.text();
-		return {
-			ok: false,
-			message: `[${status}]: ${errMessage || defaultErrorMessages[status]}`,
-			data: null,
-		};
-	}
-
-	try {
-		return {
-			ok: true,
-			message: null,
-			data: (await res.json()) as T,
-		};
-	} catch {
-		return {
-			ok: true,
-			message: null,
-			data: null as T,
-		};
-	}
-};
 
 const getToken = cache(async () => {
 	const res = await fetch(`${API_URL}/api/login`, {
@@ -81,7 +43,8 @@ const query = cache(
 			cacheable?: CacheOptions;
 			auth?: AuthType;
 			init?: RequestInit;
-			revalidate: number | false;
+			revalidate?: number | false;
+			tags?: string[];
 		} = { cacheable: "default", revalidate: false },
 	): Promise<ApiResponse<TResponse>> => {
 		const isAnotherUrl = url.toString().startsWith("http");
@@ -96,7 +59,7 @@ const query = cache(
 			};
 		}
 
-		const { cacheable, init, auth, revalidate } = option;
+		const { cacheable, init, auth, revalidate, tags } = option;
 		let token: string | null = null;
 
 		try {
@@ -137,7 +100,10 @@ const query = cache(
 					...init?.headers,
 				},
 				cache: cacheable ?? "default",
-				next: { revalidate },
+				next: {
+					...(revalidate !== undefined && { revalidate }),
+					...(tags && { tags }),
+				},
 			});
 
 			return await responseValidation<TResponse>(res);
@@ -175,6 +141,7 @@ export const api = {
 			cacheable?: CacheOptions;
 			revalidate?: number | false;
 			auth?: "server" | "session";
+			tags?: string[];
 		} = {
 			cacheable: "default",
 			revalidate: false,
@@ -184,6 +151,7 @@ export const api = {
 			revalidate: option.revalidate ?? false,
 			cacheable: option.cacheable ?? "default",
 			auth: option.auth,
+			tags: option.tags,
 			init: { method: "GET" },
 		}),
 	post: makeRequest("POST"),

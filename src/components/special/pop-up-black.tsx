@@ -13,9 +13,7 @@ import Link from "next/link";
 interface PopUpBlackProps {}
 
 const PopUpBlack = (props: PopUpBlackProps) => {
-
-
-	return null
+	return null;
 
 	const { isOpen, toggleOpen } = eventStore();
 	const date = new Date();

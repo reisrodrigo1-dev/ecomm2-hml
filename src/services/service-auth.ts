@@ -32,18 +32,19 @@ const login = async (value: APISignInSchema) => {
 			redirect: false,
 		});
 
-		return { ok: true, data: null };
+		return { ok: true, message: null };
 	} catch (e) {
 		if (e instanceof AuthError) {
 			switch (e.type) {
 				case "CredentialsSignin":
-					return { ok: false, data: "Credenciais inválidas" };
+					return { ok: false, message: "Credenciais inválidas" };
 				case "CallbackRouteError":
-					return { ok: false, data: "Credenciais inválidas" };
+					return { ok: false, message: "Credenciais inválidas" };
 				default:
-					return { ok: false, data: "Ocorreu um erro ao fazer login" };
+					return { ok: false, message: "Ocorreu um erro ao fazer login" };
 			}
 		}
+		return { ok: false, message: "Erro desconhecido, contate o suporte" };
 	}
 };
 

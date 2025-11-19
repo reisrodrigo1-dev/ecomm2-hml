@@ -1,6 +1,6 @@
 "use server";
-import { api } from "@/lib/api";
 import { cache } from "react";
+import { api } from "@/lib/api";
 
 const getProductsCategoriesByUrlKey = async (urlkey: string) =>
 	await api.get<CategoryPage[]>(`/ProductCategories/List?UrlKey=${urlkey}`, {
@@ -8,12 +8,15 @@ const getProductsCategoriesByUrlKey = async (urlkey: string) =>
 	});
 
 const getCourseInfos = cache(async () => {
-	const data = await api.get<Course[]>("/ProductCategories/List", {
+	const res = await api.get<Course[]>("/ProductCategories/List", {
 		cacheable: "force-cache",
 		revalidate: 18000,
 	});
 
-	const parentCategories = data.filter(
+
+	if (!res.ok) return res;
+
+	const parentCategories = res.data.filter(
 		(item) =>
 			item.active &&
 			item.MenuVisible &&
@@ -21,8 +24,8 @@ const getCourseInfos = cache(async () => {
 			!item.parentCategoryId,
 	);
 
-	parentCategories.map((parent) => {
-		parent.ChildCategory = data.filter(
+	parentCategories.forEach((parent) => {
+		 parent.ChildCategory = res.data.filter(
 			(child) =>
 				child.parentCategoryId === parent.id &&
 				child.active &&
@@ -30,7 +33,10 @@ const getCourseInfos = cache(async () => {
 		);
 	});
 
-	return parentCategories;
+	return {
+		...res,
+		data: parentCategories,
+	};
 });
 
 // Não entendi o código, só copiei do antigo ecommerce e implementei

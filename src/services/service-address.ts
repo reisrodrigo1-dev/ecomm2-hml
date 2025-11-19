@@ -10,9 +10,14 @@ const fetchAddresses = async ({ CustomerId }: { CustomerId: string }) =>
 		cacheable: "no-cache",
 	})) ?? [];
 
-const getAddress = async (): Promise<Address[] | []> => {
+const getAddress = async (): Promise<ApiResponse<Address[] | []>> => {
 	const session = await serviceSession();
-	if (!session) return [];
+	if (!session)
+		return {
+			message: "Faça login.",
+			data: null,
+			ok: false,
+		};
 
 	return await fetchAddresses({ ...session.user });
 };
@@ -21,20 +26,24 @@ const getAddressId = async () => {
 	const session = await serviceSession();
 	if (!session) return null;
 
-	const addresses = await fetchAddresses({ ...session.user });
+	const res = await fetchAddresses({ ...session.user });
 
-	const addressId = addresses.find(
+	if (!res.ok) return res;
+
+	const addressId = res.data.find(
 		(item) => item.StudentAddressId,
 	)?.StudentAddressId;
 
-	return addressId ?? null;
+	return { ...res, data: addressId ?? null };
 };
-const getAddressDetails = async (
-	postalCode: string,
-): Promise<AddressDetailsResponse> =>
-	await api.get(`/StudentAddresses/SearchCEP/${postalCode}`, {
-		auth: "session",
-	});
+
+const getAddressDetails = async (postalCode: string) =>
+	await api.get<AddressDetailsResponse>(
+		`/StudentAddresses/SearchCEP/${postalCode}`,
+		{
+			auth: "session",
+		},
+	);
 
 const registerNewAddress = async (data: TRegisterAddressValidation) => {
 	const session = await serviceSession();

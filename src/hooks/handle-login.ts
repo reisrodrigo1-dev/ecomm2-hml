@@ -18,7 +18,12 @@ const useLogin = () => {
 			const { success, data: credentials, error } = loginSchema.safeParse(data);
 			if (!success) throw new Error(error.message);
 
-			await login({ email: credentials.email, password: credentials.password });
+			const { message, ok } = await login({
+				email: credentials.email,
+				password: credentials.password,
+			});
+
+			if (!ok && message) throw new Error(message);
 		},
 
 		onSuccess: () => {

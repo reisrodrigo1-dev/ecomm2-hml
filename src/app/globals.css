@@ -236,7 +236,7 @@
 }
 
 @utility card {
-	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border-[1px] dark:border-gray-300/15 transition-all duration-300;
+	@apply flex flex-col p-4 rounded-md shadow-lg shadow-black/25 w-max dark:shadow-none dark:border dark:border-gray-300/15 transition-all duration-300;
 }
 
 @utility col {
@@ -289,7 +289,7 @@
 }
 
 @utility gradient-instagram {
-	@apply bg-gradient-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
+	@apply bg-linear-to-tr to-[#833ab4] via-[#fd1d1d] from-[#fcb045];
 }
 
 @utility transitions {

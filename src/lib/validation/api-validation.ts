@@ -1,10 +1,8 @@
 "use server";
-
 const responseValidation = async <T>(
 	res: Response,
 ): Promise<ApiResponse<T>> => {
 	const status = res.status;
-
 	const defaultErrorMessages: Record<number, string> = {
 		400: "Requisição inválida",
 		401: "Não autorizado. Faça login novamente",
@@ -17,7 +15,6 @@ const responseValidation = async <T>(
 
 	if (!res.ok) {
 		const errMessage = await res.text();
-
 		return {
 			ok: false,
 			message: `[${status}]: ${errMessage || defaultErrorMessages[status]}`,

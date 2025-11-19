@@ -12,21 +12,10 @@ const deleteCartItem = async ({
 }: {
 	orderId?: number | null;
 	sku: string;
-}) => {
-	const session = await serviceSession();
-
-	const res = await fetch(
+}) =>
+	await api.delete(
 		`${API_URL}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
-		{
-			method: "DELETE",
-			headers: {
-				Authorization: `Bearer ${session?.user.Token}`,
-			},
-		},
 	);
-
-	return responseValidation(res);
-};
 
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();
@@ -91,8 +80,11 @@ const getInstallments = async ({
 	orderId: number;
 	coupon: string;
 }) => {
-	const address = await getAddress();
-	const addressId = address.find(
+	const res = await getAddress();
+
+	if (!res.ok) return res;
+
+	const addressId = res.data.find(
 		(item) => item.StudentAddressId,
 	)?.StudentAddressId;
 

@@ -1,10 +1,8 @@
 "use server";
 
 import type { CategoryIds } from "@/constants/categories-data";
-import { API_URL } from "@/env";
-import { api, getToken } from "@/lib/api";
+import { api } from "@/lib/api";
 import { removeDuplicateProducts } from "@/lib/utils";
-import { responseValidation } from "@/lib/validation/api-validation";
 
 import serviceSession from "@/services/service-session";
 import { cookies } from "next/headers";
@@ -16,22 +14,14 @@ const getProducts = async (id: CategoryIds) =>
 		{ cacheable: "force-cache", revalidate: 3600 }, // 1 Hour
 	);
 
-const getSingleProductBySlug = cache(async (urlkey: string) => {
-	const token = await getToken();
-
-	const res = await fetch(`${API_URL}/Products/IdEcommerce?UrlKey=${urlkey}`, {
-		headers: {
-			Authorization: `Bearer ${token}`,
-			"Content-Type": "application/json",
-		},
-		next: {
+const getSingleProductBySlug = cache(
+	async (urlkey: string) =>
+		await api.get<Product>(`/Products/IdEcommerce?UrlKey=${urlkey}`, {
+			auth: "server",
 			revalidate: 3600, // 1 Hora
 			tags: [`product-${urlkey}`],
-		},
-	});
-
-	return responseValidation<Product>(res);
-});
+		}),
+);
 
 const getFavouriteProduct = async () => {
 	const session = await serviceSession();
@@ -65,7 +55,9 @@ const registerSearch = async ({ search }: { search: string }) => {
 
 const getSearchProductList = async ({
 	search,
-}: { search: string }): Promise<ApiResponse<ProductList[]>> => {
+}: {
+	search: string;
+}): Promise<ApiResponse<ProductList[]>> => {
 	await registerSearch({ search });
 
 	const res = await api.get<ProductList[]>(
@@ -96,7 +88,7 @@ const getProductsAdvDoFuturo = async ({
 	if (error) return error;
 
 	const productArrays = responses
-	
+
 		.filter((res) => res.ok)
 		.map((res) => res.data);
 

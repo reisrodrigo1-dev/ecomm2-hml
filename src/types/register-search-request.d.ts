@@ -1,5 +1,5 @@
 interface RegisterSearchRequest {
-  Search: string;
-  CookieId: string;
-  StudentId?: number | null;
+	Search: string;
+	CookieId: string;
+	StudentId?: number | null;
 }

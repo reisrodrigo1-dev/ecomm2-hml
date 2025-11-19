@@ -7,9 +7,7 @@ const useBanner = (id: BannerId) =>
 		queryKey: ["get-banners"],
 		queryFn: async () => {
 			const res = await getBanners(id);
-
 			if (!res.ok) throw new Error(res.message);
-
 			return res.data;
 		},
 	});

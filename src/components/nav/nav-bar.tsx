@@ -5,7 +5,9 @@ import { type ReactNode, useEffect, useState } from "react";
 
 export default function NavbarWithScroll({
 	children,
-}: { children: ReactNode }) {
+}: {
+	children: ReactNode;
+}) {
 	const [scrolled, setScrolled] = useState(false);
 	const pathname = usePathname();
 

@@ -5,7 +5,10 @@ import type { BlogTags } from "@/constants/blog.data";
 const BlogRenderCards = async ({
 	isDarkBackground,
 	tags,
-}: { isDarkBackground?: boolean; tags?: BlogTags | "" | undefined | null }) => {
+}: {
+	isDarkBackground?: boolean;
+	tags?: BlogTags | "" | undefined | null;
+}) => {
 	const posts = await fetchBlog({ tags });
 
 	const firstPost = posts?.[0];

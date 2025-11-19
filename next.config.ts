@@ -20,8 +20,8 @@ const nextConfig: NextConfig = {
 			},
 			{
 				protocol: "https",
-				hostname: "api.woovi.com"
-			}
+				hostname: "api.woovi.com",
+			},
 		],
 	},
 };

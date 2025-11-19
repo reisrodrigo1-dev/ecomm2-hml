@@ -5,7 +5,7 @@ interface State {
 	ShortName: string;
 	RegionId: number;
 	CountryId: number;
-	Country: Country
+	Country: Country;
 	CryptId: null;
 	CompanyId: null;
 	InsertedBy: null;

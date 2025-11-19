@@ -33,7 +33,11 @@ const InputSelectAddress = ({
 		isPending,
 	} = useQuery<Address[]>({
 		queryKey: ["get-student-address"],
-		queryFn: getAddress,
+		queryFn: async () => {
+			const res = await getAddress();
+			if (!res.ok) throw new Error(res.message);
+			return res.data;
+		},
 	});
 
 	if (isError) return;
@@ -69,7 +73,7 @@ const InputSelectAddress = ({
 											value={item.StudentAddressId.toString()}
 											key={item.StudentAddressId.toString()}
 										>
-											<p className="max-w-[160px] truncate text-ellipsis md:w-max">
+											<p className="max-w-40 truncate text-ellipsis md:w-max">
 												{item.AddressLine1}, {item.Number} - {item.CityName},{" "}
 												{item.State.ShortName}
 											</p>

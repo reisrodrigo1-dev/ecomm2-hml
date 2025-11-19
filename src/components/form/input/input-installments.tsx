@@ -11,7 +11,6 @@ import {
 import { useCartData } from "@/hooks/handle-fetch-cart";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
-import { useFetch } from "@/services/client/service-fetch";
 import { getAddressId } from "@/services/service-address";
 import { getInstallments } from "@/services/service-cart";
 import { useCoupon } from "@/store/coupon-store";
@@ -30,8 +29,6 @@ const InputInstallments = ({
 	control,
 	name,
 	className,
-	label,
-	placeholder,
 }: InputInstallmentsProps) => {
 	const { orderId } = useCartData();
 	const { couponName } = useCoupon();
@@ -41,10 +38,17 @@ const InputInstallments = ({
 		queryFn: () => getAddressId(),
 	});
 
-	const { data, isLoading } = useFetch<InstallmentFetch[]>({
-		key: "installments",
-		// biome-ignore lint/style/noNonNullAssertion: <explanation>
-		fn: () => getInstallments({ orderId: orderId!, coupon: couponName }),
+	const { data, isLoading } = useQuery({
+		queryKey: ["installments"],
+		queryFn: async () => {
+			const res = await getInstallments({
+				// biome-ignore lint/style/noNonNullAssertion: <explanation>
+				orderId: orderId!,
+				coupon: couponName,
+			});
+			if (!res.ok) throw new Error(res.message);
+			return res.data;
+		},
 	});
 
 	return (

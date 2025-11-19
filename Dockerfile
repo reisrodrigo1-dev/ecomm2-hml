@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 
 RUN npm install -g pnpm
 
@@ -7,14 +7,12 @@ ARG AUTH_SECRET
 ARG NEXT_PUBLIC_NEXTAUTH_URL
 ARG NEXT_PUBLIC_CAPTCHA_KEY
 ARG PORT
-ARG DATABASE_URL
 
 # Set Env
 ENV API_ECOMM_PREFIX=$API_ECOMM_PREFIX
 ENV NEXT_PUBLIC_NEXTAUTH_URL=$NEXT_PUBLIC_NEXTAUTH_URL
 ENV NEXT_PUBLIC_CAPTCHA_KEY=$NEXT_PUBLIC_CAPTCHA_KEY
 ENV PORT=$PORT
-ENV DATABASE_URL=$DATABASE_URL
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -27,7 +25,7 @@ WORKDIR /app
 
 COPY . /app
 
-COPY pnpm-lock.yaml ./
+COPY pxm-lock.yaml ./
 
 ENV NODE_ENV=development
 
@@ -43,8 +41,6 @@ FROM base AS builder
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
-
-COPY --from=deps /app/prisma ./prisma
 
 COPY . .
 
@@ -67,8 +63,6 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN addgroup --system --gid 1001 nodejs
 
 RUN adduser --system --uid 1001 nextjs
-
-COPY --from=builder /app/prisma ./prisma
 
 COPY --from=builder /app/public ./public
 

@@ -4,7 +4,10 @@ import { responseValidationClient } from "@/lib/validation/api-validation-client
 export const fetchCartItems = async ({
 	customerId,
 	token,
-}: { customerId: string; token: string }) => {
+}: {
+	customerId: string;
+	token: string;
+}) => {
 	const res = await fetch(
 		`${API_URL}/BIPEStore/GetLatestOrderEcommerce?CustomerId=${customerId}`,
 		{

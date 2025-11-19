@@ -48,7 +48,10 @@ const removeDuplicateProducts = (productArrays: ProductList[][]) => {
 const selectPmg = ({
 	product,
 	selectedSku,
-}: { product: Product; selectedSku: string }): Product => {
+}: {
+	product: Product;
+	selectedSku: string;
+}): Product => {
 	const updated: Product = {
 		...product,
 		Children: product.Children?.map((item) => {

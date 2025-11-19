@@ -29,7 +29,10 @@ const handleSignUp = (captchaRef: RefObject<ReCAPTCHA | null>) => {
 		mutationFn: async ({
 			data,
 			token,
-		}: { data: RegisterSchemaType; token: string }) => {
+		}: {
+			data: RegisterSchemaType;
+			token: string;
+		}) => {
 			const result = await signUp({
 				...formatRequest(data),
 				Token: token,

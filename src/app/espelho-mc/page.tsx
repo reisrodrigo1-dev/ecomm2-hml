@@ -1454,7 +1454,11 @@ export default function EspelhoPage() {
 		progress,
 		total,
 		label,
-	}: { progress: number; total: number; label: string }) => {
+	}: {
+		progress: number;
+		total: number;
+		label: string;
+	}) => {
 		const percentage = (progress / total) * 100;
 		const strokeDasharray = 2 * Math.PI * 40;
 		const strokeDashoffset =

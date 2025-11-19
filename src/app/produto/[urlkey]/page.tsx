@@ -18,7 +18,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { urlkey } = await params;
 
-	const { data: product, ok } = await getSingleProductBySlug(urlkey);
+	const { ok, data: product } = await getSingleProductBySlug(urlkey);
 
 	if (!ok)
 		return {
@@ -34,7 +34,9 @@ export async function generateMetadata({
 
 export default async function PageProduct({
 	params,
-}: { params: Promise<{ categoryName: string; urlkey: string }> }) {
+}: {
+	params: Promise<{ categoryName: string; urlkey: string }>;
+}) {
 	const { urlkey } = await params;
 
 	const { ok, data: product } = await getSingleProductBySlug(urlkey);
@@ -60,13 +62,13 @@ export default async function PageProduct({
 					</section>
 					<section className="w-auto">
 						{product.Teachers.length > 0 && (
-							<div className="col py-10 ">
+							<div className="col py-10">
 								<p className="font-medium text-2xl">Conheça os professores</p>
 								<TeacherCarousel teachers={product.Teachers} />
 							</div>
 						)}
 					</section>
-					<section className="mt-10 w-auto ">
+					<section className="mt-10 w-auto">
 						<AccordionMarkdown
 							backgroundColor="background"
 							items={

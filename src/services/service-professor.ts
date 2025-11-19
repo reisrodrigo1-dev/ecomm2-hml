@@ -1,6 +1,6 @@
 "use server";
-import { api } from "@/lib/api";
 import { cache } from "react";
+import { api } from "@/lib/api";
 
 const getProfessorList = async () =>
 	await api.get<Professor[]>("/Marketplaces/List", {
@@ -9,8 +9,8 @@ const getProfessorList = async () =>
 	});
 
 const getProfessorByUrl = cache(
-	async ({ url }: { url: string }): Promise<Professor> =>
-		api.get(`/Marketplaces/Teacher?URL=${url}`),
+	async ({ url }: { url: string }) =>
+		await api.get<Professor>(`/Marketplaces/Teacher?URL=${url}`),
 );
 
 export { getProfessorList, getProfessorByUrl };
