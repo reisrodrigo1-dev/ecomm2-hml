@@ -25,6 +25,7 @@
 				"organizeImports": {
 					"level": "on",
 					"options": {
+						"identifierOrder": "lexicographic",
 						"groups": [
 							":BUN:",
 							":NODE:",

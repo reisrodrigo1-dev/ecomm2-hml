@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useFetchCart } from "@/hooks/handle-fetch-cart";
 import { usePayment } from "@/hooks/handle-payment";
-import { useAddCoupon } from "@/hooks/handle-set-coupon";
+import { useAddCoupon } from "@/hooks/mutation/handle-set-coupon";
 import { useCoupon } from "@/store/coupon-store";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useSession } from "next-auth/react";

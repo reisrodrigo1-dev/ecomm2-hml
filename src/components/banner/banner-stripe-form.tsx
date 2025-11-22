@@ -12,7 +12,6 @@ import {
 	type StripeValidation,
 	stripeValidation,
 } from "@/lib/validation/stripe-validation";
-import { insertStripe } from "@/services/service-insert-stripe";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -30,7 +29,6 @@ const BannerStripeForm = ({ link, campaingName }: BannerStripeFormProps) => {
 
 	const submit = async (data: StripeValidation) => {
 		try {
-			await insertStripe(data);
 			toast.success("Tripa adicionada com sucesso!");
 		} catch (e) {
 			if (e instanceof Error)

@@ -2,13 +2,13 @@
 import { api } from "@/lib/api";
 
 const couponService = async ({
-	coupon,
+	couponName,
 	orderId,
 }: {
 	orderId: number;
-	coupon: string;
+	couponName: string;
 }) => {
-	const encodedCoupon = encodeURIComponent(coupon.trim());
+	const encodedCoupon = encodeURIComponent(couponName.trim());
 
 	return await api.get<Coupon["checkoutDetails"]>(
 		`/Coupons/ValidCoupon?OrderId=${orderId}&CouponName=${encodedCoupon}`,

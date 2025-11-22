@@ -11,7 +11,7 @@ const useLogin = () => {
 	return useMutation({
 		mutationFn: async (value: Login) => {
 			const res = await login(value);
-			if (!res?.ok && res?.data) throw new Error(res?.data);
+			if (!res?.ok && res?.message) throw new Error(res?.message);
 		},
 
 		onSuccess: async () => {

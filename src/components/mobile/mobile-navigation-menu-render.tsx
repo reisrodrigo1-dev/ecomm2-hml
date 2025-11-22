@@ -20,7 +20,7 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 		error,
 	} = useQuery({
 		queryKey: ["course-info"],
-		queryFn: async () => await getCourseInfos(),
+		queryFn: async () => (await getCourseInfos()).data,
 	});
 
 	return (

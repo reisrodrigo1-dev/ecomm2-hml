@@ -33,22 +33,20 @@ const useAddCoupon = () => {
 			if (!products.length) throw new Error("Não há produtos no carrinho");
 		},
 		mutationFn: async ({ orderId, couponName }: CouponMutationReq) => {
-			const res = await couponService({
+			const { data, message, ok } = await couponService({
 				orderId: orderId ?? 0,
-				coupon: couponName,
+				couponName,
 			});
 
-			if (!res.ok) throw new Error(res.message);
+			if (!ok) throw new Error(message);
 
-			return res.data.DiscountAmount;
+			return data;
 		},
 
-		onSuccess: (discount: number) => {
-			setCoupon({ DiscountAmount: discount, couponName });
+		onSuccess: ({ CouponName, DiscountAmount }) => {
+			setCoupon({ DiscountAmount, couponName: CouponName });
 			handleStartTimer();
-
 			queryClient.invalidateQueries({ queryKey: ["cart"] });
-
 			toast.success("Cupom aplicado!");
 		},
 		onError: ({ message }) => toast.error(message),

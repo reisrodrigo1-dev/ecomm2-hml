@@ -49,7 +49,7 @@ export default function CheckoutPage() {
 		});
 	};
 
-	const pixSelected = form.watch("paymentMethod") === "pix";
+	// const pixSelected = form.watch("paymentMethod") === "pix";
 
 	// useEffect(() => {
 	// 	if (pixSelected) handlePixDiscount();

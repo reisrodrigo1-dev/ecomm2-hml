@@ -29,7 +29,7 @@ const usePayment = () => {
 
 			const res = await paymentService({ type, data });
 
-			if (res?.error) throw new Error(res.error);
+			if (!res.ok) throw new Error(res.message);
 
 			return { type, data: res.data };
 		},

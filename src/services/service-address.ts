@@ -45,10 +45,17 @@ const getAddressDetails = async (postalCode: string) =>
 		},
 	);
 
-const registerNewAddress = async (data: TRegisterAddressValidation) => {
+const registerNewAddress = async (
+	data: TRegisterAddressValidation,
+): Promise<ApiResponse<AddressRegisterRequest>> => {
 	const session = await serviceSession();
 
-	if (!session) throw new Error("Unauthorized");
+	if (!session)
+		return {
+			data: null,
+			message: "Faça login primeiro.",
+			ok: false,
+		};
 
 	const fullName = data.name.split(" ");
 
