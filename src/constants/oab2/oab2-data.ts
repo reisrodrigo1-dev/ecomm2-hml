@@ -309,7 +309,7 @@ const categoryEnumOAB2 = [
 	// categoriesOab2.RETA,
 	// categoriesOab2.RESOL_QUEST,
 	categoriesOab2.SIMULADOS,
-	// categoriesOab2.MENTORIAS,
+	categoriesOab2.MENTORIAS,
 ];
 
 export {
