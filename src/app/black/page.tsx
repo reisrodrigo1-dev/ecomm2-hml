@@ -120,7 +120,7 @@ const categories = [
 	{
 		name: "Pós-Graduação",
 		urlKey: "Pos-Graduacao",
-		categoryId: CategoryIds.POS,
+		categoryId: CategoryIds.POS_CURSOS,
 	},
 	{ name: "OAB 1ª Fase", urlKey: "OAB-1-Fase", categoryId: CategoryIds.OAB },
 	{ name: "OAB 2ª Fase", urlKey: "OAB-2-Fase", categoryId: CategoryIds.OAB_2 },
@@ -132,7 +132,7 @@ const categories = [
 	{
 		name: "Atualizações e Práticas",
 		urlKey: "atualizacao-e-pratica",
-		categoryId: CategoryIds.PRACT,
+		categoryId: CategoryIds.PRACT_BLACK,
 	},
 ];
 
