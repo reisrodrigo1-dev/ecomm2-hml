@@ -1,3 +1,4 @@
+import { PencilLineIcon } from "@phosphor-icons/react/dist/ssr";
 import { BannerStripeForm } from "@/components/banner/banner-stripe-form";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,12 +10,8 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import db from "@/lib/prisma";
-import { PencilLineIcon } from "@phosphor-icons/react/dist/ssr";
 
 const BannerStripeModal = async () => {
-	const stripe = await db.stripe.findFirst();
-
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
@@ -26,7 +23,7 @@ const BannerStripeModal = async () => {
 				<DialogHeader>
 					<DialogTitle>Insira uma nova tripa</DialogTitle>
 				</DialogHeader>
-				<BannerStripeForm {...stripe} />
+				<BannerStripeForm />
 				<DialogFooter>
 					<Button form="stripe-banner-modal">Salvar</Button>
 					<DialogClose asChild>
