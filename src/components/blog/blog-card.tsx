@@ -36,7 +36,7 @@ const BlogCard = ({
 			>
 				<picture
 					className={cn(
-						"relative aspect-[3] h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md",
+						"relative h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md md:aspect-[3]",
 					)}
 				>
 					<Image
@@ -75,7 +75,7 @@ const BlogCard = ({
 			>
 				<picture
 					className={cn(
-						"relative m-5 h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md 2xl:max-w-[600px]",
+						"relative h-[200px] w-full overflow-hidden rounded-xl bg-neutral-300 shadow-black/20 shadow-md md:m-5 2xl:max-w-[600px]",
 					)}
 				>
 					<Image

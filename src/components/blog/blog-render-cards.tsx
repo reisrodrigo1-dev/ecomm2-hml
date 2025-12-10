@@ -15,8 +15,8 @@ const BlogRenderCards = async ({
 	const secondPosts = posts?.slice(1, 3);
 
 	return (
-		<div className="col size-full h-135 items-center gap-10 xl:flex-row xl:items-start">
-			<div className="flex h-full grow xl:max-w-[600px] 2xl:max-w-none">
+		<div className="col size-full items-center gap-10 md:h-135 xl:flex-row xl:items-start">
+			<div className="flex h-full xl:max-w-[600px] 2xl:max-w-none">
 				{firstPost && (
 					<BlogCard
 						isDarkBackground={isDarkBackground}
