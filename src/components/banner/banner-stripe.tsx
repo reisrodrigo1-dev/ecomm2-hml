@@ -12,7 +12,7 @@ const BannerStripe = async () => {
 			target="_blank"
 			className="relative flex h-max w-full max-w-[450px] md:max-w-[1840px]"
 		>
-			<AspectRatio ratio={11}>
+			<AspectRatio ratio={11.22}>
 				<Image
 					alt={"campanha"}
 					src={image}
