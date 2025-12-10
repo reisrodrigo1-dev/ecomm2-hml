@@ -1,4 +1,7 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
+import { useForm } from "react-hook-form";
 import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
@@ -10,10 +13,6 @@ import {
 } from "@/lib/checkout-validation";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
-
-import { useForm } from "react-hook-form";
 
 export default function CheckoutPage() {
 	const { orderId: OrderId, products } = useCart();
@@ -49,7 +48,7 @@ export default function CheckoutPage() {
 		});
 	};
 
-	const pixSelected = form.watch("paymentMethod") === "pix";
+	// const pixSelected = form.watch("paymentMethod") === "pix";
 
 	// useEffect(() => {
 	// 	if (pixSelected) handlePixDiscount();

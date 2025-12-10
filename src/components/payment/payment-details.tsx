@@ -1,15 +1,14 @@
 "use client";
+import { useEffect } from "react";
+import { Separator } from "../ui/separator";
 import { priceBr } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { useEffect } from "react";
-import { Separator } from "../ui/separator";
 
 interface PaymentCardProps {}
 
 const PaymentDetails = (_props: PaymentCardProps) => {
-	const { DiscountAmount, resetCoupon, isPixSelected, pixDiscountPercentage } =
-		useCoupon();
+	const { DiscountAmount, resetCoupon } = useCoupon();
 	const { subtotal, total, products } = useCart();
 
 	useEffect(() => {

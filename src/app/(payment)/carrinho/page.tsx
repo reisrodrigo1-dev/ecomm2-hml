@@ -1,16 +1,16 @@
 "use client";
+import { useEffect } from "react";
 import { CheckoutProductCard } from "@/components/checkout/checkout-product-card";
 import { CouponSurprise } from "@/components/coupon/coupon-surprise";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
-import { useEffect } from "react";
 
 export default function CarrinhoPage() {
 	const { products } = useCart();
 
 	const { resetCoupon, couponName } = useCoupon();
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <if coupon in dependencies, the effect gets in loop>
 	useEffect(() => {
 		if (couponName) resetCoupon();
 	}, []);
