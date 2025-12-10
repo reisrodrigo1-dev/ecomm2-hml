@@ -1,9 +1,9 @@
 "use client";
-import { BannerId } from "@/constants/banners-data";
-import { getBanners } from "@/services/service-banners";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerId } from "@/constants/banners-data";
+import { getBanners } from "@/services/service-banners";
 
 interface EventButtonProps {
 	type?: "normal" | "mobile";
@@ -14,8 +14,6 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 		queryKey: ["get-event-banners"],
 		queryFn: () => getBanners(BannerId.EVENT),
 	});
-
-	const banner = "https://campanhas.meucurso.com.br/button-event.png";
 
 	if (!data || data.length <= 0) return;
 
@@ -45,7 +43,7 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 					alt="icon"
 					width={60}
 					height={60}
-					className="relative z-10 rounded-full "
+					className="relative z-10 rounded-full"
 					src={data[0].BannerSmallURL ?? ""}
 				/>
 			</Link>
