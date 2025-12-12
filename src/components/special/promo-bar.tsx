@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const PromoBar = () => {
-	const startDate = new Date("2025-12-13T00:01:00");
+	const startDate = new Date("2025-12-13T00:01:01");
 	const now = new Date();
 
 	const [timeLeft, setTimeLeft] = useState({
