@@ -18,6 +18,7 @@ const TeacherCarousel = ({
 		<div className="flex max-w-290 flex-wrap gap-5">
 			{teachers.map((item) => (
 				<TeacherCard
+					key={item.TeacherId}
 					openOverView={false}
 					teacher={item}
 					color={color}

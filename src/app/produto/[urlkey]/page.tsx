@@ -1,17 +1,19 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { ButtonLead } from "@/components/buttons/button-lead";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
+import { RecomendationCard } from "@/components/recomendation/recomendation-card";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
-import type { FrontendType } from "@/constants/categories-data";
+import { FrontendType } from "@/constants/categories-data";
 import { productsInfo } from "@/constants/common/commom-products-data";
+import { recommendedCards } from "@/constants/oab2/oab2-data";
 import { getSingleProductBySlug } from "@/services/service-products";
-import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { cache } from "react";
 
 const getProduct = cache(
 	async ({ urlkey }: { urlkey: string }) =>
@@ -65,7 +67,7 @@ export default async function PageProduct({
 				<div className="flex flex-1 justify-center pl-3">
 					<ProductCardFloating product={product} />
 				</div>
-				<div className="col w-auto">
+				<div className="col w-auto gap-5">
 					<section className="col center justify-start gap-10 md:items-start">
 						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
 						<ProductAbout description={product.ShortDescription} />
@@ -76,6 +78,18 @@ export default async function PageProduct({
 							/>
 						)}
 					</section>
+					{product.ApiEcommerceFrontEndTypes === FrontendType.OAB_2 && (
+						<section>
+							<div className="col h-full justify-between gap-5 pb-10 sm:flex-row">
+								{recommendedCards.map((item) => (
+									<RecomendationCard
+										key={item.id}
+										{...item}
+									/>
+								))}
+							</div>
+						</section>
+					)}
 					<section className="w-auto">
 						{product.Teachers.length > 0 && (
 							<div className="col py-10">
