@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const PromoBar = () => {
@@ -26,8 +26,12 @@ const PromoBar = () => {
 
 			if (difference > 0) {
 				const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-				const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-				const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+				const hours = Math.floor(
+					(difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+				);
+				const minutes = Math.floor(
+					(difference % (1000 * 60 * 60)) / (1000 * 60),
+				);
 				const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
 				setTimeLeft({ days, hours, minutes, seconds });
@@ -42,16 +46,14 @@ const PromoBar = () => {
 		return () => clearInterval(interval);
 	}, []);
 
-	if (now < startDate) {
-		return null;
-	}
+	if (now < startDate) return null;
 
 	return (
-		<div className="text-white py-3 px-4 text-center relative" style={{ background: 'linear-gradient(to right, #9a121c, #11868e)' }}>
-			<div className="flex flex-col md:flex-row items-center justify-center gap-4">
+		<div className="relative bg-linear-to-r/srgb from-[#9a121c] to-[#11868e] px-4 py-3 text-center text-white">
+			<div className="flex flex-col items-center justify-center gap-4 md:flex-row">
 				<span className="font-bold text-lg">#NOMENALISTA</span>
 				<span className="text-sm md:text-base">
-					ACREDITAMOS EM VOCÊ! GARANTA SUA 2ª FASE AGORA COM ATÉ 69% OFF! 
+					ACREDITAMOS EM VOCÊ! GARANTA SUA 2ª FASE AGORA COM ATÉ 69% OFF!
 				</span>
 				<div className="flex gap-2 text-sm">
 					<span>{timeLeft.days}d</span>
@@ -59,10 +61,11 @@ const PromoBar = () => {
 					<span>{timeLeft.minutes}m</span>
 					<span>{timeLeft.seconds}s</span>
 				</div>
-				<Button asChild className="bg-white text-black hover:bg-gray-100 font-semibold px-4 py-2 rounded">
-					<Link href="/cursos/cursos-oab-2fase">
-						GARANTIR MINHA INSCRIÇÃO
-					</Link>
+				<Button
+					asChild
+					className="rounded bg-white px-4 py-2 font-semibold text-black hover:bg-gray-100"
+				>
+					<Link href="/cursos/cursos-oab-2fase">GARANTIR MINHA INSCRIÇÃO</Link>
 				</Button>
 			</div>
 		</div>
