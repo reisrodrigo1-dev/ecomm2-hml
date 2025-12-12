@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Serif, Poppins, Sora } from "next/font/google";
@@ -107,6 +108,7 @@ export default function RootLayout({
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
+							<Analytics />
 							<SpeedInsights />
 							<ToggleSwitcher />
 							<EventButton type="mobile" />
