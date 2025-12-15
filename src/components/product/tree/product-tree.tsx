@@ -20,7 +20,7 @@ import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -44,6 +44,19 @@ const ProductTree = () => {
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
 	);
+
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		if (isOpen) {
+			document.body.style.overflow = "hidden";
+		} else {
+			document.body.style.overflow = "";
+		}
+
+		return () => {
+			document.body.style.overflow = "";
+		};
+	}, [isOpen]);
 
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
@@ -73,8 +86,8 @@ const ProductTree = () => {
 			onOpenChange={handleTreeOpen}
 			open={isOpen}
 		>
-			<DialogContent className="bg-background sm:max-w-2xl">
-				<DialogHeader>
+			<DialogContent className="bg-background w-[90vw] max-w-[680px] sm:max-w-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
+			<DialogHeader>
 					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
 				</DialogHeader>
@@ -82,8 +95,8 @@ const ProductTree = () => {
 				{!product && <Spinner />}
 
 				{product && (
-					<section className="flex w-full justify-between gap-20">
-						<div className="col h-full flex-1 justify-between">
+				<section className="flex w-full flex-col md:flex-row justify-between gap-6 md:gap-20">
+					<div className="col h-full flex-1 justify-between mb-4 md:mb-0">
 							<div>
 								<AspectRatio
 									ratio={16 / 9}
@@ -101,22 +114,31 @@ const ProductTree = () => {
 								</span>
 							</div>
 							{selectedProduct?.SpecialPrice && (
-								<p className="col text-muted-foreground text-sm">
-									<span>{priceBr(selectedProduct.SpecialPrice)}</span>
-									<span>
-										<strong className="text-2xl">
-											{priceBr(selectedProduct.SpecialPrice / 12)}
-										</strong>{" "}
-										12x
-									</span>
-								</p>
+								<div className="col gap-1">
+									<div className="flex items-center gap-2">
+										<span className="line-through text-xs text-muted-foreground">
+											{priceBr(selectedProduct.Price)}
+										</span>
+										<span className="text-xs font-bold text-red-500">
+											-{Math.round(((selectedProduct.Price - selectedProduct.SpecialPrice) / selectedProduct.Price) * 100)}%
+										</span>
+									</div>
+									<div className="flex flex-col gap-1">
+										<strong className="text-2xl text-foreground">
+											{priceBr(selectedProduct.SpecialPrice)}
+										</strong>
+										<span className="text-xs text-muted-foreground">
+											ou 12x de {priceBr(selectedProduct.SpecialPrice / 12)}
+										</span>
+									</div>
+								</div>
 							)}
 						</div>
 
 						<form
 							id="tree-form"
 							onSubmit={handleAddToCart}
-							className="col gap-10"
+							className="col gap-6 flex-1"
 						>
 							<div className="col justify-around gap-5">
 								{!isDeepPmg &&
@@ -134,7 +156,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
+												className="btn-outline w-full md:max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground block mb-2"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
@@ -156,7 +178,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
+												className="btn-outline w-full md:max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground block mb-2"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
@@ -167,11 +189,11 @@ const ProductTree = () => {
 						</form>
 					</section>
 				)}
-				<DialogFooter className="sm:flex-col">
+				<DialogFooter className="flex flex-col gap-3">
 					<div
 						className={cn(
-							"flex items-center gap-5",
-							selectedProduct?.Description ? "justify-between" : "justify-end",
+						"flex items-center gap-5 w-full",
+						selectedProduct?.Description ? "justify-between md:justify-between" : "justify-end",
 						)}
 					>
 						{selectedProduct?.Description && (
@@ -179,7 +201,7 @@ const ProductTree = () => {
 								<Button
 									onClick={() => setIsDescriptionShow(!isDescriptionShow)}
 									variant={"link"}
-									className="p-0"
+									className="p-0 text-sm"
 								>
 									Ver detalhes do produto
 								</Button>
@@ -187,7 +209,7 @@ const ProductTree = () => {
 							</>
 						)}
 						<Button
-							className="self-end text-white"
+							className="self-end text-white w-full md:w-auto h-12"
 							form="tree-form"
 							variant={"mc"}
 							type="submit"
@@ -199,7 +221,7 @@ const ProductTree = () => {
 					</div>
 					{isDescriptionShow && (
 						<p
-							className="text-justify"
+							className="text-justify max-h-[30vh] overflow-y-auto"
 							// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
 							dangerouslySetInnerHTML={{
 								__html: selectedProduct?.Description ?? "",
