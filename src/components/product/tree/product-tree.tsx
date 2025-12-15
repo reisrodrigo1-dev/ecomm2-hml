@@ -1,4 +1,9 @@
 "use client";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
@@ -18,11 +23,6 @@ import { toastData } from "@/constants/toast-data";
 import { cn, priceBr, selectPmg } from "@/lib/utils";
 import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { type FormEvent, useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const ProductTree = () => {
 	const [loading, setLoading] = useState(false);
@@ -87,7 +87,7 @@ const ProductTree = () => {
 			open={isOpen}
 		>
 			<DialogContent className="bg-background w-[90vw] max-w-[680px] sm:max-w-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
-			<DialogHeader>
+				<DialogHeader>
 					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
 				</DialogHeader>
@@ -95,8 +95,8 @@ const ProductTree = () => {
 				{!product && <Spinner />}
 
 				{product && (
-				<section className="flex w-full flex-col md:flex-row justify-between gap-6 md:gap-20">
-					<div className="col h-full flex-1 justify-between mb-4 md:mb-0">
+					<section className="flex w-full flex-col md:flex-row justify-between gap-6 md:gap-20">
+						<div className="col h-full flex-1 justify-between mb-4 md:mb-0">
 							<div>
 								<AspectRatio
 									ratio={16 / 9}
@@ -120,7 +120,14 @@ const ProductTree = () => {
 											{priceBr(selectedProduct.Price)}
 										</span>
 										<span className="text-xs font-bold text-red-500">
-											-{Math.round(((selectedProduct.Price - selectedProduct.SpecialPrice) / selectedProduct.Price) * 100)}%
+											-
+											{Math.round(
+												((selectedProduct.Price -
+													selectedProduct.SpecialPrice) /
+													selectedProduct.Price) *
+													100,
+											)}
+											%
 										</span>
 									</div>
 									<div className="flex flex-col gap-1">
@@ -192,8 +199,10 @@ const ProductTree = () => {
 				<DialogFooter className="flex flex-col gap-3">
 					<div
 						className={cn(
-						"flex items-center gap-5 w-full",
-						selectedProduct?.Description ? "justify-between md:justify-between" : "justify-end",
+							"flex items-center gap-5 w-full",
+							selectedProduct?.Description
+								? "justify-between md:justify-between"
+								: "justify-end",
 						)}
 					>
 						{selectedProduct?.Description && (
