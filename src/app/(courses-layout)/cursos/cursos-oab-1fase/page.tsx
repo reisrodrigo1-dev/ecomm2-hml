@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
@@ -13,8 +14,6 @@ import {
 	oabVideos,
 } from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
-
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
