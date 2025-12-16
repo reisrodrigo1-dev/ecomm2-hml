@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Link from "next/link";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
@@ -16,10 +15,10 @@ export default function LivrariaPage() {
 					href="https://meucurso.editorajuspodivm.com.br/"
 					target="_blank"
 					rel="noopener noreferrer"
-					className="mt-8 w-full flex justify-center"
+					className="mt-8 flex w-full justify-center"
 				>
 					<Button
-						className="h-12 text-base font-bold"
+						className="h-12 font-bold text-base"
 						variant="mc"
 					>
 						PARA RECEBER EM CASA, CLIQUE AQUI
