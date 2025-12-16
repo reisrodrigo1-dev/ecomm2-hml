@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCta } from "@/components/courses/course-cta";
@@ -11,8 +13,6 @@ import {
 	recommendedCards,
 } from "@/constants/oab2/oab2-data";
 import { segundaFaseData } from "@/constants/pages";
-import type { Metadata } from "next";
-import { Suspense } from "react";
 
 export const metadata: Metadata = {
 	title: "Curso 2ª Fase da OAB | Online e Presencial",

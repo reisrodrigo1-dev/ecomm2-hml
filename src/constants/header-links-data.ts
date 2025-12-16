@@ -34,6 +34,14 @@ const headerLinks: HeaderLink[] = [
 	},
 	{
 		id: 4,
+		link: "/livraria",
+		text: "Livraria",
+		bold: false,
+		target: "_self",
+		isDeactive: true,
+	},
+	{
+		id: 5,
 		link: meuCursoLinks.blog,
 		text: "Blog",
 		bold: false,

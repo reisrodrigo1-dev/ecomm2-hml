@@ -1,28 +1,36 @@
+import Link from "next/link";
+import Link from "next/link";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
+import { Button } from "@/components/ui/button";
 import { BannerId } from "@/constants/banners-data";
 import { categories } from "@/constants/categories-data";
 import { address } from "@/constants/help-data";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
 
 export default function LivrariaPage() {
 	return (
 		<div className="">
 			<BannerCarouselRender id={BannerId.LIBRARY} />
 			<div className="col w-full items-center justify-center pb-20">
-			<Link
-				href="https://meucurso.editorajuspodivm.com.br/"
-				target="_blank"
-				rel="noopener noreferrer"
-				className="mt-8 w-full flex justify-center"
-			>
-				<Button className="h-12 text-base font-bold" variant="mc">
-					PARA RECEBER EM CASA, CLIQUE AQUI
-				</Button>
-			</Link>				<h1 className="col py-20 text-center text-2xl">
+				<Link
+					href="https://meucurso.editorajuspodivm.com.br/"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="mt-8 w-full flex justify-center"
+				>
+					<Button
+						className="h-12 text-base font-bold"
+						variant="mc"
+					>
+						PARA RECEBER EM CASA, CLIQUE AQUI
+					</Button>
+				</Link>{" "}
+				<h1 className="col py-20 text-center text-2xl">
 					<span className="font-bold text-4xl text-accent-primary">AVISO!</span>
-					<span>Os livros adquiridos em nosso site estão disponíveis exclusivamente para retirada em nossa unidade física.</span>
+					<span>
+						Os livros adquiridos em nosso site estão disponíveis exclusivamente
+						para retirada em nossa unidade física.
+					</span>
 					<Link
 						href={address.mapLink}
 						className="font-bold text-accent-primary text-xl"

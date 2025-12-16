@@ -1,18 +1,7 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab: Categories = {
-	EXAME45: {
-		id: CategoryIds.OAB_EXAME_45,
-		name: "EXAME - 45",
-		categoryUrlKey: "OAB-1-Fase-45-Exame",
-		frontendType: FrontendType.OAB,
-		urlKey: "OAB",
-		colors: { primary: "bg-course-oab-primary" },
-		title: "COMECE SEUS ESTUDOS AGORA!",
-		active: true,
-		itemsPerView: 4,
-	},
-	Exame45: {
+	Exame46: {
 		id: CategoryIds.OAB_EXAME_46,
 		name: "EXAME - 46",
 		categoryUrlKey: "OAB-1-Fase-46-Exame",
