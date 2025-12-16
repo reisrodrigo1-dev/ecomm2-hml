@@ -9,6 +9,7 @@ const TeacherCategoryRender = async ({ slug }: TeacherCategoryRenderProps) => {
 	const data = await getSingleProductBySlug(slug);
 
 	if (!data) return null;
+	
 	return (
 		<div className="col w-full justify-center gap-5 py-10">
 			<p className="text-center font-bold font-poppins text-4xl text-muted-foreground">

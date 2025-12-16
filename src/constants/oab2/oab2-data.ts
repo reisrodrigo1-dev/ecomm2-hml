@@ -89,12 +89,6 @@ const oab2Slides = [
 
 const calendarOab2: Calendar[] = [
 	{
-		id: 2,
-		content: "Início novas turmas de 2a Fase Repescagem (Cronograma 90 dias)",
-		day: "27",
-		month: "Nov",
-	},
-	{
 		id: 3,
 		content: "Realização da 1ª fase (prova objetiva)",
 		day: "21",
