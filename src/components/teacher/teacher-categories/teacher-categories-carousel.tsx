@@ -1,11 +1,11 @@
 "use client";
+import Autoscroll from "embla-carousel-auto-scroll";
 import { TeacherCategoriesCard } from "@/components/teacher/teacher-categories/teacher-categories-card";
 import {
 	Carousel,
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
-import Autoscroll from "embla-carousel-auto-scroll";
 
 interface TeacherCategoriesCarouselProps {
 	teachers: Teacher[];
@@ -36,7 +36,10 @@ const TeacherCategoriesCarousel = ({
 		>
 			<CarouselContent>
 				{teachers.map((item) => (
-					<CarouselItem className="basis-auto p-1">
+					<CarouselItem
+						key={item.TeacherId}
+						className="basis-auto p-1"
+					>
 						<TeacherCategoriesCard
 							key={item.TeacherId}
 							{...item}

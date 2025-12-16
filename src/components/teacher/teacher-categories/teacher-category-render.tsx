@@ -7,6 +7,7 @@ interface TeacherCategoryRenderProps {
 
 const TeacherCategoryRender = async ({ slug }: TeacherCategoryRenderProps) => {
 	const data = await getSingleProductBySlug(slug);
+
 	if (!data) return null;
 	return (
 		<div className="col w-full justify-center gap-5 py-10">

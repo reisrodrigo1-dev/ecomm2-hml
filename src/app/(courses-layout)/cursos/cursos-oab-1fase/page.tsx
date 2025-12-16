@@ -77,7 +77,7 @@ export default async function CourseOab1Page() {
 					</CategoryTabs>
 				</section>
 			</div>
-			<TeacherCategoryRender slug={"cronograma180diasextensivooab46online"} />
+			<TeacherCategoryRender slug={"cronograma150diasextensivooab46online"} />
 			<div className="col wrapper gap-20">
 				<section>
 					<CourseCarouselVideo videos={oabVideos} />
