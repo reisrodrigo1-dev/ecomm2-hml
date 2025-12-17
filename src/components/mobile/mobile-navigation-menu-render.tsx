@@ -36,7 +36,24 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 				type="single"
 				collapsible
 			>
-				{courses?.map((item, i) => (
+			{courses?.map((item, i) => {
+				// Se não tem filhos, renderiza como Link direto
+				if (item.ChildCategory.length <= 0) {
+					return (
+						<Link
+							key={item.id}
+							href={`/categorias/${item.UrlKey}`}
+							className="w-full border-b block"
+						>
+							<div className="p-4 w-full">
+								<h4 className="text-start font-semibold">{item.text}</h4>
+							</div>
+						</Link>
+					);
+				}
+
+				// Se tem filhos, renderiza como AccordionItem
+				return (
 					<AccordionItem
 						value={item.id.toString()}
 						className="w-full justify-between"
@@ -45,7 +62,6 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 						<AccordionTrigger
 							className="p-4"
 							classNameHeader="w-full"
-							hiddenChevron={item.ChildCategory.length <= 0}
 						>
 							<h4 className="text-start font-semibold">{item.text}</h4>
 						</AccordionTrigger>
@@ -61,7 +77,8 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 							))}
 						</AccordionContent>
 					</AccordionItem>
-				))}
+				);
+			})}
 			</Accordion>
 		</div>
 	);
