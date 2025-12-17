@@ -1,3 +1,4 @@
+"use client";
 import { MobileNavigationMenuRender } from "@/components/mobile/mobile-navigation-menu-render";
 import {
 	Sheet,
@@ -8,12 +9,15 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { List } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
 
 interface MobileCourseSheetProps {}
 
 const MobileCourseSheet = (props: MobileCourseSheetProps) => {
+	const [open, setOpen] = useState(false);
+
 	return (
-		<Sheet>
+		<Sheet open={open} onOpenChange={setOpen}>
 			<SheetTrigger>
 				<List
 					className="opacity-45"
@@ -25,7 +29,7 @@ const MobileCourseSheet = (props: MobileCourseSheetProps) => {
 					<SheetTitle>Cursos</SheetTitle>
 					<SheetDescription>Cursos e links úteis</SheetDescription>
 				</SheetHeader>
-				<MobileNavigationMenuRender />
+				<MobileNavigationMenuRender onNavigate={() => setOpen(false)} />
 			</SheetContent>
 		</Sheet>
 	);
