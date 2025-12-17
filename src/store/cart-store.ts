@@ -118,15 +118,29 @@ const useCart = create<Cart>()((set, get) => ({
 
 		if (!session) throw new CartError("UNAUTHORIZED");
 
-		if (childProduct)
+		if (childProduct) {
+			// Verificar se o produto já existe (Regra 2)
+			const productExists = products.some((p) => p.SKU === childProduct.SKU);
+			if (productExists) {
+				toast.error("Este produto já está no carrinho!");
+				return { redirect: "/carrinho" };
+			}
 			return await addProductToCart(childProduct, updateSubtotal, set, get);
+		}
 
-		if (isProductAlreadyInCart(products, URLKey))
-			throw new CartError("DUPLICATED");
+		// Verificar se produto já existe antes de abrir modal (Regra 2 para PMG)
+		const alreadyExists = isProductAlreadyInCart(products, URLKey);
+		console.debug("[cart-store] Verificando duplicado:", { URLKey, alreadyExists, cartLength: products.length });
+		if (alreadyExists) {
+			toast.error("Este produto já está no carrinho!");
+			return { redirect: "/carrinho" };
+		}
 
 		const singleProduct = await getSingleProductBySlug(URLKey);
 
 		if (isPmg(singleProduct)) {
+			// Se passou pela validação acima, produto NÃO existe
+			// Abrir modal para selecionar opção
 			await useProductTree.getState().addProduct({ product: singleProduct });
 			return;
 		}
