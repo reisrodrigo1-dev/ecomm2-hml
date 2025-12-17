@@ -10,9 +10,12 @@ import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 
-interface MobileNavigationMenuRenderProps {}
+interface MobileNavigationMenuRenderProps {
+	onNavigate?: () => void;
+}
 
 const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
+	const { onNavigate } = props;
 	const {
 		data: courses,
 		isLoading,
@@ -44,6 +47,7 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 							key={item.id}
 							href={`/categorias/${item.UrlKey}`}
 							className="w-full border-b block"
+							onClick={onNavigate}
 						>
 							<div className="p-4 w-full">
 								<h4 className="text-start font-semibold">{item.text}</h4>
@@ -56,21 +60,26 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 				return (
 					<AccordionItem
 						value={item.id.toString()}
-						className="w-full justify-between"
+						className="w-full justify-between border-b"
 						key={item.id}
 					>
-						<AccordionTrigger
-							className="p-4"
-							classNameHeader="w-full"
-						>
+						<AccordionTrigger className="p-4 classNameHeader w-full hover:no-underline">
 							<h4 className="text-start font-semibold">{item.text}</h4>
 						</AccordionTrigger>
 						<AccordionContent className="col w-full items-start divide-y-2 ">
+							<Link
+								href={item.URL || `/categorias/${item.UrlKey}`}
+								className="w-full block"
+								onClick={onNavigate}
+							>
+								<h5 className="p-2 px-4 font-semibold text-blue-600">Ver tudo</h5>
+							</Link>
 							{item.ChildCategory.map((product) => (
 								<Link
 									key={product.id}
 									href={`/categorias/${product.UrlKey}`}
-									className="w-full"
+									className="w-full block"
+									onClick={onNavigate}
 								>
 									<h5 className="p-2 px-4 ">{product.text}</h5>
 								</Link>
