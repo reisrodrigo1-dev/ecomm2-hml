@@ -86,7 +86,7 @@ const ProductTree = () => {
 			onOpenChange={handleTreeOpen}
 			open={isOpen}
 		>
-			<DialogContent className="bg-background w-[90vw] max-w-[680px] sm:max-w-2xl p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
+			<DialogContent className="max-h-[90vh] w-[90vw] max-w-170 overflow-y-auto bg-background p-4 sm:max-w-2xl sm:p-6">
 				<DialogHeader>
 					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
@@ -95,12 +95,12 @@ const ProductTree = () => {
 				{!product && <Spinner />}
 
 				{product && (
-					<section className="flex w-full flex-col md:flex-row justify-between gap-6 md:gap-20">
-						<div className="col h-full flex-1 justify-between mb-4 md:mb-0">
+					<section className="flex w-full flex-col justify-between gap-6 md:flex-row md:gap-20">
+						<div className="col mb-4 h-full flex-1 justify-between md:mb-0">
 							<div>
 								<AspectRatio
 									ratio={16 / 9}
-									className="w-full "
+									className="w-full"
 								>
 									<Image
 										alt={product.Name}
@@ -116,10 +116,10 @@ const ProductTree = () => {
 							{selectedProduct?.SpecialPrice && (
 								<div className="col gap-1">
 									<div className="flex items-center gap-2">
-										<span className="line-through text-xs text-muted-foreground">
+										<span className="text-muted-foreground text-xs line-through">
 											{priceBr(selectedProduct.Price)}
 										</span>
-										<span className="text-xs font-bold text-red-500">
+										<span className="font-bold text-red-500 text-xs">
 											-
 											{Math.round(
 												((selectedProduct.Price -
@@ -134,7 +134,7 @@ const ProductTree = () => {
 										<strong className="text-2xl text-foreground">
 											{priceBr(selectedProduct.SpecialPrice)}
 										</strong>
-										<span className="text-xs text-muted-foreground">
+										<span className="text-muted-foreground text-xs">
 											ou 12x de {priceBr(selectedProduct.SpecialPrice / 12)}
 										</span>
 									</div>
@@ -145,7 +145,7 @@ const ProductTree = () => {
 						<form
 							id="tree-form"
 							onSubmit={handleAddToCart}
-							className="col gap-6 flex-1"
+							className="col flex-1 gap-6"
 						>
 							<div className="col justify-around gap-5">
 								{!isDeepPmg &&
@@ -163,7 +163,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline w-full md:max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground block mb-2"
+												className="btn-outline mb-2 block w-full text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground md:max-w-75"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
@@ -185,7 +185,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline w-full md:max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground block mb-2"
+												className="btn-outline mb-2 block w-full text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground md:max-w-75"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
@@ -199,7 +199,7 @@ const ProductTree = () => {
 				<DialogFooter className="flex flex-col gap-3">
 					<div
 						className={cn(
-							"flex items-center gap-5 w-full",
+							"flex w-full items-center gap-5",
 							selectedProduct?.Description
 								? "justify-between md:justify-between"
 								: "justify-end",
@@ -218,7 +218,7 @@ const ProductTree = () => {
 							</>
 						)}
 						<Button
-							className="self-end text-white w-full md:w-auto h-12"
+							className="h-12 w-full self-end text-white md:w-auto"
 							form="tree-form"
 							variant={"mc"}
 							type="submit"
@@ -230,8 +230,7 @@ const ProductTree = () => {
 					</div>
 					{isDescriptionShow && (
 						<p
-							className="text-justify max-h-[30vh] overflow-y-auto"
-							// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
+							className="max-h-[30vh] overflow-y-auto text-justify"
 							dangerouslySetInnerHTML={{
 								__html: selectedProduct?.Description ?? "",
 							}}

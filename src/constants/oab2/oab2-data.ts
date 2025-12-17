@@ -121,7 +121,7 @@ const calendarOab2: Calendar[] = [
 	},
 	{
 		id: 8,
-		content: "Prazo limite para pagamento de rearoveitamento",
+		content: "Prazo limite para pagamento de reaproveitamento",
 		day: "21",
 		month: "Jan",
 	},
