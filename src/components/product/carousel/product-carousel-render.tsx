@@ -1,10 +1,10 @@
+import { ProductCarousel } from "./product-carousel";
 import { ProductListError } from "@/components/product/errors/product-list-error";
 import { getProducts } from "@/services/service-products";
-import { ProductCarousel } from "./product-carousel";
 
 interface ProductCarouselRenderProps {
 	category: number;
-	categoryUrlKey: string;
+	categoryUrlKey?: string;
 	categoryName?: string;
 	itemsPerView?: number;
 }

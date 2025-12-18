@@ -3,7 +3,7 @@ import { BannerCarouselRender } from "@/components/banner/banner-carousel-render
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
 import { BannerId } from "@/constants/banners-data";
-import { categories } from "@/constants/categories-data";
+import { CategoryIds } from "@/constants/categories-data";
 import { address } from "@/constants/help-data";
 
 export default function LivrariaPage() {
@@ -37,11 +37,18 @@ export default function LivrariaPage() {
 						R. Luis Coelho, 340 - Consolação, São Paulo
 					</Link>
 				</h1>
-				<ProductCarouselRender
-					categoryName="E-Books"
-					category={categories.EBOOK.id}
-					categoryUrlKey={categories.EBOOK.categoryUrlKey}
-				/>
+				<div className="col gap-5">
+					<ProductCarouselRender
+						categoryName="Prática na Advocacia"
+						category={CategoryIds.BOOK_PRACT}
+						categoryUrlKey={""}
+					/>
+					{/* <ProductCarouselRender
+						categoryName="Kits"
+						category={CategoryIds.BOOK_KITS}
+						categoryUrlKey={""}
+					/> */}
+				</div>
 			</div>
 		</div>
 	);

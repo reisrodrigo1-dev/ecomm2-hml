@@ -66,6 +66,10 @@ enum CategoryIds {
 	HOME_CONCURSOS = 342,
 	HOME_ATT_PRACT = 343,
 	HOME_DESTAQUES = 344,
+
+	// LIVROS
+	BOOK_PRACT = 312,
+	BOOK_KITS = 313,
 }
 
 type CategoryUrlKey =

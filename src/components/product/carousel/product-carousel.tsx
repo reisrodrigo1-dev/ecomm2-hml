@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { memo } from "react";
 import { Button } from "../../ui/button";
@@ -10,10 +9,11 @@ import {
 	CarouselPrevious,
 } from "../../ui/carousel";
 import { ProductCard } from "../card/product-card";
+import { cn } from "@/lib/utils";
 
 interface ProductProductProps {
 	products: ProductList[];
-	categoryUrl: string;
+	categoryUrl?: string;
 	categoryName?: string;
 	itemsPerView?: number;
 }
@@ -69,7 +69,7 @@ const ProductCarousel = memo(
 							)}
 							key={item.ProductId}
 						>
-							<div className="h-full w-full max-w-[300px] py-2 pl-4 md:pl-7">
+							<div className="h-full w-full max-w-75 py-2 pl-4 md:pl-7">
 								<ProductCard product={item} />
 							</div>
 						</CarouselItem>
@@ -77,11 +77,11 @@ const ProductCarousel = memo(
 				</CarouselContent>
 				{products.length > 3 && (
 					<div className="max-sm:relative">
-						<CarouselPrevious className="max-sm:-top-50 max-sm:right-80 " />
-						<CarouselNext className="max-sm:-top-50 max-sm:left-80 " />
+						<CarouselPrevious className="max-sm:-top-50 max-sm:right-80" />
+						<CarouselNext className="max-sm:-top-50 max-sm:left-80" />
 					</div>
 				)}
-				{products.length > 4 && (
+				{categoryUrl && products.length > 4 && (
 					<div className="flex justify-end px-2">
 						<Button
 							asChild

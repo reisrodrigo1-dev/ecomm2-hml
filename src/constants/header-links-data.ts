@@ -38,7 +38,6 @@ const headerLinks: HeaderLink[] = [
 		text: "Livraria",
 		bold: false,
 		target: "_self",
-		isDeactive: true,
 	},
 	{
 		id: 5,
