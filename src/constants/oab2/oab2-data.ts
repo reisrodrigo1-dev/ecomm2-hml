@@ -146,7 +146,7 @@ const calendarOab2: Calendar[] = [
 	},
 ];
 
-const recommendedCards = [
+const recommendedCards: RecomendationCard[] = [
 	{
 		id: 1,
 		courseName: "curso 2ª fase",
@@ -175,6 +175,7 @@ const recommendedCards = [
 		title: "regular avançado",
 		subtitle: "Indicado para quem deseja uma preparação na medida",
 		recommended: true,
+		recommendedText: "+ PROCURADO",
 		content: [
 			{ emoji: "✅", text: "Aulas ao vivo e gravadas" },
 			{ emoji: "✅", text: "8 simulados (5 com correção individual)" },
@@ -200,7 +201,8 @@ const recommendedCards = [
 		title: "regular imersivo",
 		subtitle:
 			"Indicado para quem deseja uma preparação intensa com muito treino",
-		recommended: false,
+		recommended: true,
+		recommendedText: "RECOMENDADO",
 		content: [
 			{ emoji: "✅", text: "Aulas ao vivo e gravadas" },
 			{ emoji: "✅", text: "8 simulados (8 com correção individual)" },
