@@ -1,29 +1,18 @@
 import { cn } from "@/lib/utils";
 
-interface RecomendationCardProps {
-	title: string;
-	courseName: string;
-	subtitle: string;
-	content: {
-		emoji: string;
-		text: string;
-		hightlighted?: boolean;
-	}[];
-	recommended?: boolean;
-}
-
 const RecomendationCard = ({
 	content,
 	courseName,
 	subtitle,
 	title,
 	recommended,
-}: RecomendationCardProps) => {
+	recommendedText = "RECOMENDADO",
+}: RecomendationCard) => {
 	return (
 		<div className="col relative min-h-full gap-5 rounded-lg border pb-2 font-poppins">
 			{recommended && (
-				<div className="absolute top-[-10] right-[-10] rounded-lg border border-black bg-gradient-to-r from-[#F58B50] to-[#834DE0] px-1 text-center text-white">
-					<p className="font-black">RECOMENDADO</p>
+				<div className="absolute top-[-10] right-[-10] rounded-lg border border-black bg-linear-to-r from-[#F58B50] to-[#834DE0] px-1 text-center text-white">
+					<p className="font-black">{recommendedText}</p>
 				</div>
 			)}
 
@@ -59,4 +48,4 @@ const RecomendationCard = ({
 	);
 };
 
-export { RecomendationCard, type RecomendationCardProps };
+export { RecomendationCard };
