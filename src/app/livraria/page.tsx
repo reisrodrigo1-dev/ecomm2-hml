@@ -41,13 +41,11 @@ export default function LivrariaPage() {
 					<ProductCarouselRender
 						categoryName="Prática na Advocacia"
 						category={CategoryIds.BOOK_PRACT}
-						categoryUrlKey={""}
 					/>
-					{/* <ProductCarouselRender
+					<ProductCarouselRender
 						categoryName="Kits"
 						category={CategoryIds.BOOK_KITS}
-						categoryUrlKey={""}
-					/> */}
+					/>
 				</div>
 			</div>
 		</div>

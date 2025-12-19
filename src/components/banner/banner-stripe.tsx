@@ -10,7 +10,7 @@ const BannerStripe = async () => {
 		<Link
 			href={url}
 			target="_blank"
-			className="relative flex h-max w-full max-w-[450px] md:max-w-[1840px]"
+			className="relative flex h-max w-full max-w-112.5 md:max-w-460"
 		>
 			<AspectRatio ratio={11.22}>
 				<Image
