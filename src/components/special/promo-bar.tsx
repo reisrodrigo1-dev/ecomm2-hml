@@ -53,7 +53,7 @@ const PromoBar = () => {
 			<div className="flex flex-col items-center justify-center gap-4 md:flex-row">
 				<span className="font-bold text-lg">INICIO IMEDIATO!</span>
 				<span className="text-sm md:text-base">
-				Você está a uma matricula de assumir o controle da sua aprovação! 2ª FASE OAB 45
+				Você está a uma matrícula de assumir o controle da sua aprovação! 2ª FASE OAB 45
 				</span>
 				{/* <div className="flex gap-2 text-sm">
 					<span>{timeLeft.days}d</span>
