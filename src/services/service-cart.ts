@@ -12,8 +12,36 @@ const deleteCartItem = async ({
 }: {
 	orderId: number;
 	sku: string;
-}) =>
-	await api.delete(`/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`);
+}) => {
+	try {
+		const session = await serviceSession();
+
+		if (!session) {
+			return { ok: false, message: "Sessão expirada. Por favor, faça login novamente." };
+		}
+
+		const res = await fetch(
+			`${API_URL}/BIPEStore/DeleteFromCart?OrderId=${orderId}&SKU=${sku}`,
+			{
+				method: "DELETE",
+				headers: {
+					Authorization: `Bearer ${session.user.Token}`,
+					"Content-Type": "application/json",
+				},
+			}
+		);
+
+		if (!res.ok) {
+			const errorText = await res.text();
+			return { ok: false, message: `Erro ao remover item: ${errorText}` };
+		}
+
+		return { ok: true, message: null };
+	} catch (e) {
+		console.error("Erro ao deletar item do carrinho:", e);
+		return { ok: false, message: "Erro ao remover item do carrinho" };
+	}
+};
 
 const addCartItemService = async (item: CartProductRequest) => {
 	const session = await serviceSession();

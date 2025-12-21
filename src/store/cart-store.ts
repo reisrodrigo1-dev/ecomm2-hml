@@ -71,7 +71,14 @@ const useCart = create<Cart>()((set, get) => ({
 		set({ products: updatedProducts });
 
 		try {
-			await deleteCartItem({ orderId: orderId, sku });
+			const result = await deleteCartItem({ orderId: orderId, sku });
+			
+			if (!result.ok) {
+				set({ products: prev });
+				toast.error(result.message || "Erro ao remover item");
+				return;
+			}
+
 			updateSubtotal();
 			toast.success("Item removido com sucesso!");
 
