@@ -43,7 +43,14 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 			</picture>
 			<div className="flex w-full py-3">
 				<div className="col justify-center gap-4 p-4 md:justify-around md:gap-0 md:p-0">
-					<h2 className="text-wrap">{Name}</h2>
+					<div className="col gap-1">
+						<h2 className="text-wrap">{Name}</h2>
+						{productPmg && (
+							<p className="text-sm font-semibold text-muted-foreground">
+								{productPmg.Name}
+							</p>
+						)}
+					</div>
 					<span className="text-accent-primary">
 						{price > 0 && priceBr(price)}
 						{price <= 0 && "GRÁTIS!"}
