@@ -36,6 +36,9 @@ export default function LivrariaPage() {
 					>
 						R. Luis Coelho, 340 - Consolação, São Paulo
 					</Link>
+					<span className="mt-4 font-semibold text-orange-600 text-lg">
+						⚠️ Retirada dos livros e kits disponível apenas a partir de janeiro
+					</span>
 				</h1>
 				<div className="col gap-5">
 					<ProductCarouselRender
