@@ -35,10 +35,6 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 			<div>
 				<p>Subtotal:</p>
 				<h3>{priceBr(subtotal)}</h3>
-				{/* {DiscountAmount <= 0 && !isPixSelected && <h3>{priceBr(subtotal)}</h3>}
-				{(DiscountAmount > 0 || isPixSelected) && (
-					<s className="text-red-800">{priceBr(subtotal)}</s>
-				)} */}
 			</div>
 			<div>
 				<p>Cupom:</p>
@@ -47,7 +43,14 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 			<Separator />
 			<div>
 				<p>Total:</p>
-				<h3>{priceBr(total)}</h3>
+				<div className="col items-end">
+					<h3>{priceBr(total)}</h3>
+					{total > 0 && (
+						<span className="text-xs text-right text-muted-foreground">
+							em até <span className="font-semibold">12x de {priceBr(total / 12)}</span> no cartão de crédito
+						</span>
+					)}
+				</div>
 			</div>
 		</div>
 	);

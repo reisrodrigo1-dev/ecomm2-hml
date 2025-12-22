@@ -25,7 +25,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 
 	return (
-		<div className="relative flex w-full max-w-[310px] flex-col gap-5 rounded-2xl border border-accent-foreground/10 shadow-lg md:max-w-none md:flex-row">
+		<div className="relative flex w-full max-w-[420px] flex-col gap-5 rounded-2xl border border-accent-foreground/10 shadow-lg md:max-w-none md:flex-row">
 			<Button
 				variant={"ghost"}
 				onClick={handleDeleteItem}
@@ -46,15 +46,22 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 					<div className="col gap-1">
 						<h2 className="text-wrap">{Name}</h2>
 						{productPmg && (
-							<p className="text-sm font-semibold text-muted-foreground">
+							<p className="text-xs font-semibold text-gray-700">
 								{productPmg.Name}
 							</p>
 						)}
 					</div>
-					<span className="text-accent-primary">
-						{price > 0 && priceBr(price)}
-						{price <= 0 && "GRÁTIS!"}
-					</span>
+					<div className="col gap-1">
+						<span className="text-accent-primary">
+							{price > 0 && priceBr(price)}
+							{price <= 0 && "GRÁTIS!"}
+						</span>
+						{price > 0 && (
+							<span className="text-xs text-muted-foreground">
+								em até <span className="font-semibold">12x de {priceBr(price / 12)}</span> no cartão de crédito
+							</span>
+						)}
+					</div>
 				</div>
 				<div className="hidden flex-1 justify-end p-2 md:flex">
 					<Button
