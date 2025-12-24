@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import { useRouter } from "next/router";
 import type { FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -26,7 +25,6 @@ const ProductTree = () => {
 	const { mutate: addCartItem, isPending } = useAddCartItem();
 
 	const { register, watch } = useForm();
-	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
@@ -35,8 +33,6 @@ const ProductTree = () => {
 	const selectedProduct =
 		product?.Children.find((item) => item.ProductChildSku === selectedSku) ??
 		product?.Children[0];
-
-	console.log(product);
 
 	const isDeepPmg = product?.Children.find(
 		(item) => item.ProductGroupId === productGroup.PMG,
@@ -76,7 +72,7 @@ const ProductTree = () => {
 						<div className="col h-full flex-1 justify-between">
 							<AspectRatio
 								ratio={16 / 9}
-								className="w-full "
+								className="w-full"
 							>
 								<Image
 									alt={product.Name}
@@ -119,7 +115,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
+												className="btn-outline max-w-75 text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
@@ -141,7 +137,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline max-w-[300px] text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
+												className="btn-outline max-w-75 text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}

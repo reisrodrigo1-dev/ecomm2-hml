@@ -1,8 +1,8 @@
 "use client";
-import { BannerId } from "@/constants/banners-data";
-import { useBanner } from "@/services/client/service-banner-client";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerId } from "@/constants/banners-data";
+import { useBanner } from "@/services/client/service-banner-client";
 
 interface EventButtonProps {
 	type?: "normal" | "mobile";
@@ -10,8 +10,6 @@ interface EventButtonProps {
 
 const EventButton = ({ type = "normal" }: EventButtonProps) => {
 	const { data, isError } = useBanner(BannerId.EVENT);
-
-	const banner = "https://campanhas.meucurso.com.br/button-event.png";
 
 	if (isError || !data || data.length <= 0) return;
 
@@ -41,7 +39,7 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 					alt="icon"
 					width={60}
 					height={60}
-					className="relative z-10 rounded-full "
+					className="relative z-10 rounded-full"
 					src={data[0].BannerSmallURL ?? ""}
 				/>
 			</Link>

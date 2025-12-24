@@ -13,7 +13,6 @@ const getCourseInfos = cache(async () => {
 		revalidate: 18000,
 	});
 
-
 	if (!res.ok) return res;
 
 	const parentCategories = res.data.filter(
@@ -25,7 +24,7 @@ const getCourseInfos = cache(async () => {
 	);
 
 	parentCategories.forEach((parent) => {
-		 parent.ChildCategory = res.data.filter(
+		parent.ChildCategory = res.data.filter(
 			(child) =>
 				child.parentCategoryId === parent.id &&
 				child.active &&

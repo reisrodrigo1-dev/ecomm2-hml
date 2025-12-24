@@ -68,9 +68,7 @@ export default async function PageProduct({
 				</div>
 				<div className="col w-auto">
 					<section className="col center justify-start gap-10 md:items-start">
-						<CourseAttributes
-							attributes={product.ProductEcommerceAttributes}
-						/>
+						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead
