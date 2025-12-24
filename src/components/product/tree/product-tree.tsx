@@ -1,6 +1,7 @@
 "use client";
+import { Separator } from "@radix-ui/react-separator";
 import Image from "next/image";
-import type { FormEvent } from "react";
+import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Spinner } from "@/components/special/spinner";
@@ -10,6 +11,7 @@ import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
+	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
@@ -18,11 +20,13 @@ import { Label } from "@/components/ui/label";
 import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
 import { useAddCartItem } from "@/hooks/handle-add-to-cart";
-import { priceBr, selectPmg } from "@/lib/utils";
+import { cn, priceBr, selectPmg } from "@/lib/utils";
 import { useProductTree } from "@/store/product-tree-store";
 
 const ProductTree = () => {
 	const { mutate: addCartItem, isPending } = useAddCartItem();
+	const [isDescriptionShow, setIsDescriptionShow] = useState(true);
+	const handleDescription = () => setIsDescriptionShow(!isDescriptionShow);
 
 	const { register, watch } = useForm();
 
@@ -59,7 +63,7 @@ const ProductTree = () => {
 			onOpenChange={handleTreeOpen}
 			open={isOpen}
 		>
-			<DialogContent className="bg-background sm:max-w-2xl">
+			<DialogContent className="h-11/12 overflow-x-hidden overflow-y-scroll bg-background sm:overflow-hidden md:h-max md:max-w-4xl">
 				<DialogHeader>
 					<DialogTitle>Selecione o Produto</DialogTitle>
 					<DialogDescription>Escolha um dos produtos!</DialogDescription>
@@ -68,27 +72,29 @@ const ProductTree = () => {
 				{!product && <Spinner />}
 
 				{product && (
-					<section className="flex w-full justify-between gap-20">
-						<div className="col h-full flex-1 justify-between">
-							<AspectRatio
-								ratio={16 / 9}
-								className="w-full"
-							>
-								<Image
-									alt={product.Name}
-									fill
-									className="rounded-xl"
-									src={product.SmallImageUrl}
-								/>
-							</AspectRatio>
+					<section className="col justify-between gap-20 md:flex-row">
+						<div className="col flex-1 justify-between md:max-w-none">
+							<div>
+								<AspectRatio ratio={16 / 9}>
+									<Image
+										alt={product.Name}
+										fill
+										className="rounded-xl md:max-w-none"
+										src={product.SmallImageUrl}
+									/>
+								</AspectRatio>
+								<span className="font-extralight font-poppins text-foreground/40 text-xs italic">
+									SKU: {selectedProduct?.ProductChildSku}
+								</span>
+							</div>
 							{selectedProduct?.SpecialPrice && (
-								<p className="col text-end text-muted-foreground text-sm">
+								<p className="col text-muted-foreground text-sm">
 									<span>{priceBr(selectedProduct.SpecialPrice)}</span>
 									<span>
-										12x{" "}
 										<strong className="text-2xl">
 											{priceBr(selectedProduct.SpecialPrice / 12)}
-										</strong>
+										</strong>{" "}
+										12x
 									</span>
 								</p>
 							)}
@@ -115,7 +121,7 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline max-w-75 text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
+												className="btn-outline text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground md:max-w-90"
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
@@ -145,21 +151,49 @@ const ProductTree = () => {
 										</div>
 									))}
 							</div>
-							<div className="flex justify-end">
-								<Button
-									className="text-white"
-									form="tree-form"
-									variant={"mc"}
-									type="submit"
-									disabled={isPending}
-								>
-									{isPending && <Spinner />}
-									{!isPending && "Selecionar item"}
-								</Button>
-							</div>
 						</form>
 					</section>
 				)}
+
+				<DialogFooter className="mt-5 flex-col sm:flex-col">
+					<div
+						className={cn(
+							"col items-center gap-5 md:flex-row",
+							selectedProduct?.Description ? "justify-between" : "justify-end",
+						)}
+					>
+						{selectedProduct?.Description && (
+							<>
+								<Button
+									onClick={handleDescription}
+									variant={"link"}
+									className="p-0"
+								>
+									Ver detalhes do produto
+								</Button>
+								<Separator className="w-full shrink" />
+							</>
+						)}
+						<Button
+							className="w-full self-end text-white md:w-max"
+							form="tree-form"
+							variant={"mc"}
+							type="submit"
+							disabled={isPending}
+						>
+							{isPending && <Spinner />}
+							{!isPending && "Selecionar item"}
+						</Button>
+					</div>
+					{isDescriptionShow && (
+						<p
+							className="max-w-75 text-justify md:max-w-none"
+							dangerouslySetInnerHTML={{
+								__html: selectedProduct?.Description ?? "",
+							}}
+						/>
+					)}
+				</DialogFooter>
 			</DialogContent>
 		</Dialog>
 	);

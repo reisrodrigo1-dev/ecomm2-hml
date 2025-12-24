@@ -1,11 +1,10 @@
 "use client";
+import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
 import { Sku } from "@/components/SKU/sku";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
 import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 import { priceBr } from "@/lib/utils";
-
-import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface ProductCardFloatingProps {
 	product: Product;
@@ -43,7 +42,7 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						A partir de <s>{priceBr(product.Price)}</s> por{" "}
 						{priceBr(product.SpecialPrice)}
 					</span>
-					<h4 className="text-4xl ">
+					<h4 className="text-4xl">
 						12x de {priceBr(product.SpecialPrice / 12)}
 					</h4>
 					<Button

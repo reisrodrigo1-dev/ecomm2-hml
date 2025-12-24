@@ -1,4 +1,6 @@
 "use client";
+import { List } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
 import { MobileNavigationMenuRender } from "@/components/mobile/mobile-navigation-menu-render";
 import {
 	Sheet,
@@ -8,12 +10,8 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
-import { List } from "@phosphor-icons/react/dist/ssr";
-import { useState } from "react";
 
-interface MobileCourseSheetProps {}
-
-const MobileCourseSheet = (props: MobileCourseSheetProps) => {
+const MobileCourseSheet = () => {
 	const [open, setOpen] = useState(false);
 
 	return (
@@ -38,4 +36,4 @@ const MobileCourseSheet = (props: MobileCourseSheetProps) => {
 	);
 };
 
-export { MobileCourseSheet, type MobileCourseSheetProps };
+export { MobileCourseSheet };

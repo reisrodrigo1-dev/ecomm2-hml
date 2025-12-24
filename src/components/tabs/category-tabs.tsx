@@ -1,3 +1,4 @@
+import { type ReactNode, Suspense } from "react";
 import {
 	Tabs,
 	TabsContent,
@@ -5,7 +6,6 @@ import {
 	TabsTrigger,
 } from "@/components/ui/animated-tabs";
 import { cn } from "@/lib/utils";
-import { Suspense, type ReactNode } from "react";
 
 interface ICategoryTabs {
 	mapItems: InternalCategory[];
@@ -33,13 +33,13 @@ const CategoryTabs = ({
 			className="col items-center px-3 sm:p-0"
 		>
 			{mapItems.length > 1 && (
-				<TabsList className="flex h-auto max-w-[300px] flex-wrap items-center justify-center overflow-x-auto rounded-xl bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] sm:w-max sm:rounded-full md:mx-auto md:max-w-none md:flex-nowrap">
+				<TabsList className="flex h-auto max-w-75 flex-wrap items-center justify-center overflow-x-auto rounded-xl bg-white shadow-[0_15px_49px_-15px_rgba(0,0,0,0.89)] sm:w-max sm:rounded-full md:mx-auto md:max-w-none md:flex-nowrap">
 					{mapItems.map((item) => (
 						<TabsTrigger
 							className="cursor-pointer rounded-full font-bold data-[state=active]:text-white sm:px-4 sm:py-3"
 							key={item.id}
 							value={item.id.toString()}
-							data-color={item.color}
+							data-color={item.colors?.primary}
 						>
 							{item.name}
 						</TabsTrigger>

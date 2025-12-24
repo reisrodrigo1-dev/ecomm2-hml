@@ -1,6 +1,6 @@
+import { Logo } from "../../../public/logo";
 import { MobileCourseSheet } from "@/components/mobile/mobile-course-sheet";
 import { MobileSearchBar } from "@/components/mobile/mobile-search-bar";
-import { Logo } from "../../../public/logo";
 
 const NavMobile = () => {
 	return (
@@ -9,7 +9,7 @@ const NavMobile = () => {
 				<MobileSearchBar />
 			</div>
 
-			<picture className="flex w-[175px] items-center justify-center overflow-hidden dark:grayscale dark:invert">
+			<picture className="flex w-43.75 items-center justify-center overflow-hidden dark:grayscale dark:invert">
 				<Logo />
 			</picture>
 			<MobileCourseSheet />

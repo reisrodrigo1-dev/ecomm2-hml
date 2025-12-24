@@ -1,6 +1,6 @@
+import { NavMobile } from "../nav/nav-mobile";
 import { Nav } from "@/components/nav";
 import NavbarWithScroll from "@/components/nav/nav-bar";
-import { NavMobile } from "../nav/nav-mobile";
 
 const Header = () => {
 	return (

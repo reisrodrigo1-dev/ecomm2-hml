@@ -1,10 +1,10 @@
+import Link from "next/link";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { BannerId } from "@/constants/banners-data";
-import { categories } from "@/constants/categories-data";
-import { address } from "@/constants/help-data";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { BannerId } from "@/constants/banners-data";
+import { CategoryIds } from "@/constants/categories-data";
+import { address } from "@/constants/help-data";
 
 export default function LivrariaPage() {
 	return (
@@ -15,10 +15,10 @@ export default function LivrariaPage() {
 					href="https://meucurso.editorajuspodivm.com.br/"
 					target="_blank"
 					rel="noopener noreferrer"
-					className="mt-8 w-full flex justify-center"
+					className="mt-8 flex w-full justify-center"
 				>
 					<Button
-						className="h-12 text-base font-bold"
+						className="h-12 font-bold text-base"
 						variant="mc"
 					>
 						PARA RECEBER EM CASA, CLIQUE AQUI
@@ -36,12 +36,20 @@ export default function LivrariaPage() {
 					>
 						R. Luis Coelho, 340 - Consolação, São Paulo
 					</Link>
+					<span className="mt-4 font-semibold text-lg text-orange-600">
+						⚠️ Retirada dos livros e kits disponível apenas a partir de janeiro
+					</span>
 				</h1>
-				<ProductCarouselRender
-					categoryName="E-Books"
-					category={categories.EBOOK.id}
-					categoryUrlKey={categories.EBOOK.categoryUrlKey}
-				/>
+				<div className="col gap-5">
+					<ProductCarouselRender
+						categoryName="Prática na Advocacia"
+						category={CategoryIds.BOOK_PRACT}
+					/>
+					<ProductCarouselRender
+						categoryName="Kits"
+						category={CategoryIds.BOOK_KITS}
+					/>
+				</div>
 			</div>
 		</div>
 	);

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
-import WheelClient from "@/components/blackfriday/WheelClient";
+import WheelClient from "@/components/black-friday/wheel-client";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";

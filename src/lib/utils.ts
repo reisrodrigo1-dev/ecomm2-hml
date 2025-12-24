@@ -1,6 +1,6 @@
-import { productGroup } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { productGroup } from "@/constants/products-data";
 
 function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
@@ -79,4 +79,24 @@ const selectPmg = ({
 	return updated;
 };
 
-export { cn, priceBr, isPmg, selectPmg, removeDuplicateProducts };
+const parseAttributes = (attributes: string): Attributes[] => {
+	if (!attributes) return [];
+
+	const parsedAttributes: PlainAttributes[] = JSON.parse(attributes as string);
+
+	return parsedAttributes
+		.map((item: { [s: string]: string }) => ({
+			title: Object.values(item)[0] as string,
+			value: Object.values(item)[1] as string,
+		}))
+		.filter((item) => item.title !== "" && item.value !== "");
+};
+
+export {
+	cn,
+	priceBr,
+	isPmg,
+	selectPmg,
+	removeDuplicateProducts,
+	parseAttributes,
+};

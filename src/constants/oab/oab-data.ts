@@ -1,24 +1,13 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab: Categories = {
-	EXAME45: {
-		id: CategoryIds.OAB_EXAME_45,
-		name: "EXAME - 45",
-		categoryUrlKey: "OAB-1-Fase-45-Exame",
-		frontendType: FrontendType.OAB,
-		urlKey: "OAB",
-		color: "bg-course-oab-primary",
-		title: "COMECE SEUS ESTUDOS AGORA!",
-		active: true,
-		itemsPerView: 4,
-	},
-	Exame45: {
+	Exame46: {
 		id: CategoryIds.OAB_EXAME_46,
 		name: "EXAME - 46",
 		categoryUrlKey: "OAB-1-Fase-46-Exame",
 		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		active: true,
 		itemsPerView: 4,
@@ -30,7 +19,7 @@ const categoriesOab: Categories = {
 		categoryUrlKey: "oab-1-fase-eventos",
 		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		active: false,
 	},
@@ -40,7 +29,7 @@ const categoriesOab: Categories = {
 		categoryUrlKey: "oab-1-fase-planos-de-assinatura",
 		frontendType: FrontendType.OAB,
 		urlKey: "OAB",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		active: true,
 	},
@@ -53,7 +42,7 @@ const events: Categories = {
 		categoryUrlKey: "eventos",
 		frontendType: FrontendType.OAB,
 		urlKey: "",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "EVENTOS",
 		active: true,
 	},
@@ -66,12 +55,6 @@ const categoryEnumOAB = Object.values(categoriesOab).filter(
 
 const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 	exame45: [
-		{
-			id: 1,
-			content: "Inicio das novas turmas do TOP10",
-			day: "Inicio Imediato",
-			month: "Dez",
-		},
 		{
 			id: 2,
 			content: "Realização da 1ª fase (prova objetiva)",
@@ -158,15 +141,15 @@ const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 		},
 		{
 			id: 2,
-			content: "Regular",
-			day: "06",
-			month: "Dez",
+			content: "Intensivo",
+			day: "05",
+			month: "Jan",
 		},
 		{
 			id: 3,
-			content: "Intensivo",
-			day: "08",
-			month: "Dez",
+			content: "Regular",
+			day: "10",
+			month: "Jan",
 		},
 		{
 			id: 4,
@@ -176,13 +159,13 @@ const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 		},
 		{
 			id: 5,
-			content: "Prova Objetiva - 1ª fase (Previsão)",
-			day: "26/Abril ou 03/Maio",
+			content: "Prova Objetiva - 1ª fase",
+			day: "03/Maio",
 		},
 		{
 			id: 6,
-			content: "Prova - 2ª fase (Previsão)",
-			day: "14 ou 21",
+			content: "Prova - 2ª fase",
+			day: "21",
 			month: "Jun",
 		},
 	],

@@ -1,10 +1,10 @@
 "use client";
+import { useEffect } from "react";
 import { CheckoutProductCard } from "@/components/checkout/checkout-product-card";
 import { CouponSurprise } from "@/components/coupon/coupon-surprise";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCartData } from "@/hooks/handle-fetch-cart";
 import { useCoupon } from "@/store/coupon-store";
-import { useEffect } from "react";
 
 export default function CarrinhoPage() {
 	const { products, isLoading } = useCartData();

@@ -1,7 +1,6 @@
-// hooks/cart/useDeleteCartItem.ts
-import { deleteCartItem } from "@/services/service-cart";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { deleteCartItem } from "@/services/service-cart";
 
 interface DeleteCartItemParams {
 	sku: string;

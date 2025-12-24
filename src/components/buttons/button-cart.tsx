@@ -1,11 +1,11 @@
 "use client";
+import { ShoppingCart } from "lucide-react";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { Spinner } from "@/components/special/spinner";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
 import DATA from "@/constants/nav-constants.json";
 import { useCartData } from "@/hooks/handle-fetch-cart";
-import { ShoppingCart } from "lucide-react";
 
 const ButtonCart = () => {
 	const { products, isLoading } = useCartData();

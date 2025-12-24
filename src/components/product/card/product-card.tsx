@@ -1,11 +1,4 @@
 "use client";
-import { DiscountBadge } from "@/components/price/discount-badge";
-import { Price } from "@/components/price/price";
-import { Spinner } from "@/components/special/spinner";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Skeleton } from "@/components/ui/skeleton";
-import { buyButtonText, colorMap } from "@/constants/products-data";
-import { cn } from "@/lib/utils";
 import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +6,14 @@ import { memo } from "react";
 import { Button } from "../../ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "../../ui/card";
 import { ProductLabel } from "./product-label";
+import { DiscountBadge } from "@/components/price/discount-badge";
+import { Price } from "@/components/price/price";
+import { Spinner } from "@/components/special/spinner";
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { Skeleton } from "@/components/ui/skeleton";
+import { buyButtonText, colorMap } from "@/constants/products-data";
 import { useAddCartItem } from "@/hooks/handle-add-to-cart";
+import { cn } from "@/lib/utils";
 
 interface ProductCardProps {
 	product: ProductList;
@@ -34,7 +34,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col relative h-[400px] w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
+				"col relative h-100 w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
 				className,
 			)}
 		>
@@ -43,7 +43,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 				specialPrice={product.SpecialPrice}
 				className="absolute top-2 left-2 z-10 m-1 shadow-md"
 			/>
-			<CardHeader className="group relative h-full max-h-[180px] p-2 duration-200 hover:p-0">
+			<CardHeader className="group relative h-full max-h-45 p-2 duration-200 hover:p-0">
 				<Link
 					href={route}
 					className="group col relative"

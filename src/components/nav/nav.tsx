@@ -1,7 +1,7 @@
-import { NavLinks } from "@/components/nav/nav-links";
 import { Logo } from "../../../public/logo";
 import { SearchBar } from "../header/search-bar";
 import { NavButtons } from "./nav-buttons";
+import { NavLinks } from "@/components/nav/nav-links";
 
 const Nav = async () => {
 	return (

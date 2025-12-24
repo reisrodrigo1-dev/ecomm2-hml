@@ -11,7 +11,7 @@ const ProductListError = ({ error }: { error: string }) => {
 			<Link
 				prefetch
 				href={"/central-de-ajuda"}
-				className=" w-max rounded-lg bg-accent p-3 text-center font-bold text-accent-foreground transition-all duration-300 hover:bg-accent-foreground/10"
+				className="w-max rounded-lg bg-accent p-3 text-center font-bold text-accent-foreground transition-all duration-300 hover:bg-accent-foreground/10"
 			>
 				Ir para central de ajuda.
 			</Link>

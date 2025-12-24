@@ -1,13 +1,17 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Serif, Poppins, Sora } from "next/font/google";
 import "./globals.css";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { Header } from "../components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
 import { EventButton } from "@/components/special/event-button";
-import { ContextWrapper } from "@/context/context-wrapper";
-import { GoogleTagManager } from "@next/third-parties/google";
-import { Header } from "../components/header/header";
+import { PromoBar } from "@/components/special/promo-bar";
 import { WhatsappButton } from "@/components/special/whatsapp-button";
+import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
+import { ContextWrapper } from "@/context/context-wrapper";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -93,7 +97,6 @@ export default function RootLayout({
 	return (
 		<html
 			lang="pt-BR"
-			className="dark"
 			suppressHydrationWarning
 		>
 			<body
@@ -101,13 +104,16 @@ export default function RootLayout({
 			>
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
+						<PromoBar />
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
-							{/* <ToggleSwitcher /> */}
+							<Analytics />
+							<SpeedInsights />
+							<ToggleSwitcher />
+							<EventButton type="mobile" />
+							<WhatsappButton />
 						</main>
-						<WhatsappButton />
-						<EventButton type="mobile" />
 						<Footer />
 						<MobileFooter />
 						<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />

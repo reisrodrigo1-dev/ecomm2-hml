@@ -8,7 +8,7 @@ const categoriesOab2: Categories = {
 		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
 		title: "COMECE SEUS ESTUDOS AGORA!",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		itemsPerView: 4,
 	},
 	// RETA: {
@@ -35,7 +35,7 @@ const categoriesOab2: Categories = {
 		categoryUrlKey: "oab-2-fase-pacotes-de-simulados",
 		frontendType: FrontendType.OAB_2,
 		urlKey: "OAB2",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	MENTORIAS: {
@@ -43,7 +43,7 @@ const categoriesOab2: Categories = {
 		name: "Mentorias",
 		urlKey: "",
 		categoryUrlKey: "",
-		color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 		title: "COMECE SEUS ESTUDOS AGORA!",
 		frontendType: FrontendType.OAB_2,
 	},
@@ -89,12 +89,6 @@ const oab2Slides = [
 
 const calendarOab2: Calendar[] = [
 	{
-		id: 2,
-		content: "Início novas turmas de 2a Fase Repescagem (Cronograma 90 dias)",
-		day: "27",
-		month: "Nov",
-	},
-	{
 		id: 3,
 		content: "Realização da 1ª fase (prova objetiva)",
 		day: "21",
@@ -127,7 +121,7 @@ const calendarOab2: Calendar[] = [
 	},
 	{
 		id: 8,
-		content: "Prazo limite para pagamento de rearoveitamento",
+		content: "Prazo limite para pagamento de reaproveitamento",
 		day: "21",
 		month: "Jan",
 	},
@@ -270,8 +264,6 @@ const recommendedCards: RecomendationCard[] = [
 
 const categoryEnumOAB2 = [
 	categoriesOab2.CURSOS,
-	// categoriesOab2.RETA,
-	// categoriesOab2.RESOL_QUEST,
 	categoriesOab2.SIMULADOS,
 	categoriesOab2.MENTORIAS,
 ];
