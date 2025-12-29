@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 // import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const PromoBar = () => {
+	const pathname = usePathname();
 	const startDate = new Date("2025-12-13T00:01:01");
 	const now = new Date();
+
+	// Não mostrar na página ano-novo
+	if (pathname === "/ano-novo") return null;
 
 	// const [timeLeft, setTimeLeft] = useState({
 	// 	days: 0,

@@ -4,7 +4,7 @@ import { CategoryIds } from "@/constants/categories-data";
 const categories = [
 	{
 		name: "Pós-Graduação",
-		urlKey: "Pos-Graduacao",
+		urlKey: "Pos-Graduacao-Cursos",
 		categoryId: CategoryIds.POS_CURSOS,
 	},
 	{

@@ -69,18 +69,18 @@ export default function AnoNovoPage() {
 				scrollPaddingTop: "100px",
 			}}
 		>
-			<Fireworks />
+			{/* <Fireworks /> */}
 
 			<h1 className="sr-only">
 				2026 de Sucesso - Ofertas Especiais em Cursos Jurídicos
 			</h1>
 
 			{/* Banner Ano Novo - Topo */}
-			<div className="w-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 py-3 text-center">
+			{/* <div className="w-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 py-3 text-center">
 				<p className="text-black font-bold text-sm md:text-lg animate-pulse">
 					🎯 2026 DE SUCESSO - DE 29/12 A 31/12 🎯
 				</p>
-			</div>
+			</div> */}
 
 			{/* Hero Section */}
 			<div className="flex flex-col items-center justify-center py-8 md:py-16 px-4 text-center">
