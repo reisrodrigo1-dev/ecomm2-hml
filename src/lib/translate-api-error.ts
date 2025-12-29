@@ -3,8 +3,7 @@
  */
 const apiErrorTranslations: Record<string, string> = {
 	// Erros de endereço
-	"Main address already exists":
-		"Já existe um endereço principal cadastrado.",
+	"Main address already exists": "Já existe um endereço principal cadastrado.",
 	"Main Addresses Already Exists":
 		"Já existe um endereço principal cadastrado.",
 	"MAIN ADDRESSES ALREADY EXISTS":

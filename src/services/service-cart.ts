@@ -1,10 +1,9 @@
 "use server";
+import { cookies } from "next/headers";
 import { API_URL } from "@/env";
 import { api } from "@/lib/api";
-import { getAddress } from "@/services/service-address";
 import { logout } from "@/services/service-auth";
 import serviceSession from "@/services/service-session";
-import { cookies } from "next/headers";
 
 const deleteCartItem = async ({
 	orderId,
@@ -17,7 +16,10 @@ const deleteCartItem = async ({
 		const session = await serviceSession();
 
 		if (!session) {
-			return { ok: false, message: "Sessão expirada. Por favor, faça login novamente." };
+			return {
+				ok: false,
+				message: "Sessão expirada. Por favor, faça login novamente.",
+			};
 		}
 
 		const res = await fetch(
@@ -28,7 +30,7 @@ const deleteCartItem = async ({
 					Authorization: `Bearer ${session.user.Token}`,
 					"Content-Type": "application/json",
 				},
-			}
+			},
 		);
 
 		if (!res.ok) {
@@ -108,20 +110,17 @@ const fetchCartItems = async (): Promise<Order | undefined> => {
 const getInstallments = async ({
 	orderId,
 	coupon,
+	addressId,
 }: {
 	orderId: number;
 	coupon: string;
+	addressId: string;
 }) => {
 	const session = await serviceSession();
 	if (!session)
 		return { ok: false, message: "Faça login novamente.", data: null };
 
 	try {
-		const address = await getAddress();
-		const addressId = address.find(
-			(item) => item.StudentAddressId,
-		)?.StudentAddressId;
-
 		const data = await fetch(
 			`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
 			{

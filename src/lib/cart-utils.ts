@@ -1,7 +1,7 @@
 "use client";
+import { toast } from "sonner";
 import { productGroup } from "@/constants/products-data";
 import { CartError } from "@/errors";
-import { toast } from "sonner";
 
 interface CalculateDiscountInterface {
 	subtotal: number;

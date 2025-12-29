@@ -106,7 +106,7 @@ export default function CheckoutPage() {
 					</div>
 				)}
 				<CreditCardFieldsWrapper form={form} />
-				<BilletAddressWrapper form={form} />
+				{false && <BilletAddressWrapper form={form} />}
 			</form>
 		</Form>
 	);

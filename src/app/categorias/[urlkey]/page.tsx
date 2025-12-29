@@ -1,8 +1,8 @@
+import type { Metadata } from "next";
 import { Banner } from "@/components/banner/banner";
 import { ProductCard } from "@/components/product/card/product-card";
 import { getProductsCategoriesByUrlKey } from "@/services/service-categories";
 import { getProducts } from "@/services/service-products";
-import type { Metadata } from "next";
 
 interface CategoryPageProps {
 	params: Promise<{ urlkey: string }>;
@@ -27,8 +27,6 @@ export async function generateMetadata({
 export default async function CategoryPage({ params }: CategoryPageProps) {
 	const { urlkey } = await params;
 	const category = await getProductsCategoriesByUrlKey(urlkey);
-
-	console.log(category);
 
 	if (category.length <= 0) {
 		return (

@@ -1,4 +1,9 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { InputCheckboxCustom } from "@/components/form/input/input-checkbox-custom";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Spinner } from "@/components/special/spinner";
@@ -11,17 +16,12 @@ import {
 	type TRegisterAddressValidation,
 	registerAddressValidation,
 } from "@/lib/register-address-validation";
+import { translateApiError } from "@/lib/translate-api-error";
 import {
 	getAddressDetails,
 	registerNewAddress,
 } from "@/services/service-address";
-import { translateApiError } from "@/lib/translate-api-error";
 import { useModal } from "@/store/modal-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const AddressForm = () => {
 	const { handleAddressModalOpen } = useModal();
@@ -48,6 +48,7 @@ const AddressForm = () => {
 
 	const postalCode = form.watch("postalCode").replace(/\D/g, "");
 	const { refetch } = useAddressId();
+	const queryClient = useQueryClient();
 
 	const {
 		isLoading,
@@ -94,6 +95,9 @@ const AddressForm = () => {
 				city: String(addressDetails.CityId),
 				state: String(addressDetails.StateId),
 			}),
+		onSettled: () =>
+			queryClient.fetchQuery({ queryKey: ["get-student-address"] }),
+
 		onSuccess: () => {
 			toast.success(toastData.address.success);
 			handleAddressModalOpen();

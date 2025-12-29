@@ -1,3 +1,7 @@
+import { sendGTMEvent } from "@next/third-parties/google";
+import { toast } from "sonner";
+import { type StoreApi, create } from "zustand";
+import { useCoupon } from "./coupon-store";
 import { toastData } from "@/constants/toast-data";
 import { CartError } from "@/errors";
 import {
@@ -15,10 +19,6 @@ import {
 import { getSingleProductBySlug } from "@/services/service-products";
 import serviceSession from "@/services/service-session";
 import { useProductTree } from "@/store/product-tree-store";
-import { sendGTMEvent } from "@next/third-parties/google";
-import { toast } from "sonner";
-import { type StoreApi, create } from "zustand";
-import { useCoupon } from "./coupon-store";
 
 const defaultState = {
 	products: [],
@@ -72,7 +72,7 @@ const useCart = create<Cart>()((set, get) => ({
 
 		try {
 			const result = await deleteCartItem({ orderId: orderId, sku });
-			
+
 			if (!result.ok) {
 				set({ products: prev });
 				toast.error(result.message || "Erro ao remover item");
@@ -137,7 +137,11 @@ const useCart = create<Cart>()((set, get) => ({
 
 		// Verificar se produto já existe antes de abrir modal (Regra 2 para PMG)
 		const alreadyExists = isProductAlreadyInCart(products, URLKey);
-		console.debug("[cart-store] Verificando duplicado:", { URLKey, alreadyExists, cartLength: products.length });
+		console.debug("[cart-store] Verificando duplicado:", {
+			URLKey,
+			alreadyExists,
+			cartLength: products.length,
+		});
 		if (alreadyExists) {
 			toast.error("Este produto já está no carrinho!");
 			return { redirect: "/carrinho" };

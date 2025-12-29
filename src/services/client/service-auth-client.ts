@@ -1,9 +1,9 @@
 "use client";
-import { login } from "@/services/service-auth";
-import { useCart } from "@/store/cart-store";
 import { useMutation } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
+import { login } from "@/services/service-auth";
+import { useCart } from "@/store/cart-store";
 
 const useLogin = () => {
 	const { update } = useSession();
