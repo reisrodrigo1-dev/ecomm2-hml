@@ -69,7 +69,7 @@ export default function AnoNovoPage() {
 				scrollPaddingTop: "100px",
 			}}
 		>
-			{/* <Fireworks /> */}
+			<Fireworks />
 
 			<h1 className="sr-only">
 				2026 de Sucesso - Ofertas Especiais em Cursos Jurídicos
