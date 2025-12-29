@@ -95,7 +95,7 @@ export default function AnoNovoPage() {
 				{promoStatus.isActive && (
 					<div className="bg-gradient-to-r from-amber-600 to-yellow-500 rounded-2xl p-6 mb-8 shadow-2xl">
 						<p className="text-white text-sm md:text-base mb-2">
-							⏰ A oferta termina em:
+							O presente termina em:
 						</p>
 						<p className="text-white text-3xl md:text-4xl font-bold">
 							{promoStatus.daysRemaining}{" "}
