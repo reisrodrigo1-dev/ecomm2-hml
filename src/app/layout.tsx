@@ -104,7 +104,7 @@ export default function RootLayout({
 			>
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
-						<PromoBar />
+						{/* <PromoBar /> */}
 						<Header />
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
