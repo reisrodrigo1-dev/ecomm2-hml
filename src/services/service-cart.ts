@@ -118,28 +118,22 @@ const getInstallments = async ({
 }) => {
 	const session = await serviceSession();
 	if (!session)
-		return { ok: false, message: "Faça login novamente.", data: null };
+		return { ok: false, message: "Faça login novamente.", data: undefined };
 
-	try {
-		const data = await fetch(
-			`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-			{
-				headers: {
-					Authorization: `Bearer ${session.user.Token}`,
-					"Content-Type": "application/json",
-				},
+	const data = await fetch(
+		`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+		{
+			headers: {
+				Authorization: `Bearer ${session.user.Token}`,
+				"Content-Type": "application/json",
 			},
-		);
+		},
+	);
 
-		if (!data.ok) throw new Error(await data.text());
+	if (!data.ok)
+		return { ok: false, message: await data.text(), data: await data.json() };
 
-		return { ok: true, message: null, data: await data.json() };
-	} catch (e) {
-		if (e instanceof Error)
-			return { ok: false, message: e.message, data: null };
-
-		return { ok: false, message: "Erro desconhecido", data: null };
-	}
+	return { ok: true, message: undefined, data: await data.json() };
 };
 
 export { getInstallments, deleteCartItem, fetchCartItems, addCartItemService };

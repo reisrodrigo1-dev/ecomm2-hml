@@ -44,9 +44,11 @@ const InputInstallments = ({
 				coupon: couponName,
 			});
 
-			if (!ok) throw new Error(message!);
+			if (!ok) throw new Error(message);
+
 			return data;
 		},
+		enabled: !!addressId,
 	});
 
 	return (
