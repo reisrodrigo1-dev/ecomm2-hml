@@ -87,8 +87,8 @@ export default function AnoNovoPage() {
 					<br />
 					<span className="text-white">de sucesso!</span>
 				</h2>
-				<p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl">
-					Garanta sua aprovação em 2026 com descontos exclusivos em cursos preparatórios!
+				<p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl break-words hyphens-none">
+					Desejamos um 2026 de muito sucesso... Seja nos Concursos Públicos, no Exame de Ordem ou turbinando sua Advocacia com nossas Pós-graduações
 				</p>
 
 				{/* Contador de dias restantes */}
@@ -201,11 +201,11 @@ export default function AnoNovoPage() {
 							subtitle="ENAM – 24 meses • 12x de R$ 199"
 						/>
 						<DiscountCard
-							title="EXAME DE ORDEM"
-							discount="Exame de Ordem – 6 meses (46º Exame) • 12x de R$ 99"
+							title="ASSINATURA OAB"
+							discount="Assinatura OAB – 6 meses (46º Exame) • 12x de R$ 99"
 							coupon="NOMENALISTA2026"
 							icon=""
-							subtitle="Exame de Ordem – 12 meses (47º Exame) • 12x de R$ 149"
+							subtitle="Assinatura OAB – 12 meses (47º Exame) • 12x de R$ 149"
 						/>
 					</div>
 				</div>
