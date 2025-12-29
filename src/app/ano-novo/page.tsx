@@ -2,6 +2,7 @@ import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { Blog } from "@/components/blog/blog";
 import { Button } from "@/components/ui/button";
 import { DiscountCard } from "@/components/special/discount-card";
+import { Fireworks } from "@/components/special/fireworks";
 import { ProductsSection } from "@/components/special/products-section";
 import type { Metadata } from "next";
 
@@ -68,6 +69,8 @@ export default function AnoNovoPage() {
 				scrollPaddingTop: "100px",
 			}}
 		>
+			<Fireworks />
+
 			<h1 className="sr-only">
 				2026 de Sucesso - Ofertas Especiais em Cursos Jurídicos
 			</h1>
