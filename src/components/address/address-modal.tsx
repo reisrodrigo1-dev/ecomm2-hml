@@ -6,15 +6,9 @@ import {
 	DialogContent,
 	DialogDescription,
 	DialogHeader,
-	DialogPortal,
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { useModal } from "@/store/modal-store";
-import type { ReactNode } from "react";
-
-interface AddressModalProps {
-	children: ReactNode;
-}
 
 const AddressModal = () => {
 	const { isAddressModalOpen, handleAddressModalOpen } = useModal();
@@ -23,20 +17,18 @@ const AddressModal = () => {
 			open={isAddressModalOpen}
 			onOpenChange={handleAddressModalOpen}
 		>
-			<DialogPortal>
-				<DialogContent>
-					<DialogHeader>
-						<DialogTitle>Adicione um novo endereço</DialogTitle>
-						<DialogDescription>
-							Escolha um endereço de cobrança para o cartão ou boleto.
-						</DialogDescription>
-					</DialogHeader>
+			<DialogContent>
+				<DialogHeader>
+					<DialogTitle>Adicione um novo endereço</DialogTitle>
+					<DialogDescription>
+						Escolha um endereço de cobrança para o cartão ou boleto.
+					</DialogDescription>
+				</DialogHeader>
 
-					<AddressForm />
-				</DialogContent>
-			</DialogPortal>
+				<AddressForm />
+			</DialogContent>
 		</Dialog>
 	);
 };
 
-export { AddressModal, type AddressModalProps };
+export { AddressModal };

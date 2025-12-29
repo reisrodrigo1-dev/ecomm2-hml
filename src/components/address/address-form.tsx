@@ -15,6 +15,7 @@ import {
 	getAddressDetails,
 	registerNewAddress,
 } from "@/services/service-address";
+import { translateApiError } from "@/lib/translate-api-error";
 import { useModal } from "@/store/modal-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -68,7 +69,7 @@ const AddressForm = () => {
 					}
 					return null;
 				} catch (e) {
-					if (e instanceof Error) toast.error(e.message);
+					if (e instanceof Error) toast.error(translateApiError(e.message));
 					return null;
 				}
 			}
@@ -99,7 +100,7 @@ const AddressForm = () => {
 			refetch();
 			refresh();
 		},
-		onError: (e) => toast.error(e.message),
+		onError: (e) => toast.error(translateApiError(e.message)),
 	});
 
 	const handleSubmit = async (data: TRegisterAddressValidation) => {
