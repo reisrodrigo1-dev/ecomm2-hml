@@ -175,10 +175,13 @@ export default function AnoNovoPage() {
 					<h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">
 						🎯 Descontos Especiais 2026 de Sucesso
 					</h2>
+					<p className="text-center text-amber-300 text-sm mb-6 italic">
+						(Valores especiais válidos exclusivamente com o uso do cupom)
+					</p>
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 						<DiscountCard
 							title="PÓS-GRADUAÇÃO"
-							discount="Pós • 12x de R$ 149"
+							discount="Pós • 12x de R$ 124"
 							coupon="SUCESSO2026"
 							icon=""
 						/>
