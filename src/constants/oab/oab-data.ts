@@ -53,7 +53,8 @@ const categoryEnumOAB = Object.values(categoriesOab).filter(
 	(item) => item.active,
 );
 
-const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
+const calendarOab: Record<"exame46", Calendar[]> = {
+	/*
 	exame45: [
 		{
 			id: 2,
@@ -132,6 +133,7 @@ const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 			month: "Abr",
 		},
 	],
+	*/
 	exame46: [
 		{
 			id: 1,
@@ -139,31 +141,32 @@ const calendarOab: Record<"exame45" | "exame46", Calendar[]> = {
 			day: "Inicio Imediato",
 			month: "Dez",
 		},
+	
 		{
-			id: 2,
-			content: "Intensivo",
-			day: "05",
-			month: "Jan",
-		},
-		{
-			id: 3,
-			content: "Regular",
+			id: 4,
+			content: "Inicio das turmas do Regular OAB final de semana",
 			day: "10",
 			month: "Jan",
 		},
 		{
-			id: 4,
+			id: 5,
+			content: "Inicio das turmas do Intensivo OAB Semanal",
+			day: "12",
+			month: "Jan",
+		},
+		{
+			id: 6,
 			content: "Edital",
 			day: "29",
 			month: "Jan",
 		},
 		{
-			id: 5,
+			id: 7,
 			content: "Prova Objetiva - 1ª fase",
 			day: "03/Maio",
 		},
 		{
-			id: 6,
+			id: 8,
 			content: "Prova - 2ª fase",
 			day: "21",
 			month: "Jun",

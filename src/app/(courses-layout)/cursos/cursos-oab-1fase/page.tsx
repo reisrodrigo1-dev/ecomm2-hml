@@ -42,10 +42,6 @@ export default async function CourseOab1Page() {
 				</section>
 				<section className="col justify-between gap-10 md:flex-row">
 					<Calendar
-						title="EXAME 45"
-						calendar={calendarOab.exame45}
-					/>
-					<Calendar
 						title="EXAME 46"
 						calendar={calendarOab.exame46}
 					/>
