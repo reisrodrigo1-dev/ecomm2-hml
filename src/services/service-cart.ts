@@ -107,33 +107,4 @@ const fetchCartItems = async (): Promise<Order | undefined> => {
 	}
 };
 
-const getInstallments = async ({
-	orderId,
-	coupon,
-	addressId,
-}: {
-	orderId: number;
-	coupon: string;
-	addressId: string;
-}) => {
-	const session = await serviceSession();
-	if (!session)
-		return { ok: false, message: "Faça login novamente.", data: undefined };
-
-	const data = await fetch(
-		`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${coupon}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-		{
-			headers: {
-				Authorization: `Bearer ${session.user.Token}`,
-				"Content-Type": "application/json",
-			},
-		},
-	);
-
-	if (!data.ok)
-		return { ok: false, message: await data.text(), data: await data.json() };
-
-	return { ok: true, message: undefined, data: await data.json() };
-};
-
-export { getInstallments, deleteCartItem, fetchCartItems, addCartItemService };
+export { deleteCartItem, fetchCartItems, addCartItemService };

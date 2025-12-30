@@ -1,6 +1,6 @@
-/** biome-ignore-all lint/style/noNonNullAssertion: <explanation> */
 "use client";
 import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 import type { Control, Path } from "react-hook-form";
 import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
@@ -11,9 +11,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import { API_URL } from "@/env";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
-import { getInstallments } from "@/services/service-cart";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 
@@ -32,21 +32,26 @@ const InputInstallments = ({
 	className,
 	addressId,
 }: InputInstallmentsProps) => {
-	const { orderId } = useCart();
+	const { data: session } = useSession();
 	const { couponName } = useCoupon();
+	const { orderId } = useCart();
 
 	const { data, isLoading, isError, error } = useQuery<InstallmentFetch[]>({
 		queryKey: ["installments", addressId],
 		queryFn: async () => {
-			const { data, message, ok } = await getInstallments({
-				addressId,
-				orderId: orderId!,
-				coupon: couponName,
-			});
+			const encoded = encodeURIComponent(couponName);
 
-			if (!ok) throw new Error(message);
+			const res = await fetch(
+				`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${encoded}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+				{
+					headers: {
+						Authorization: `Bearer ${session?.user.Token}`,
+						"Content-Type": "application/json",
+					},
+				},
+			);
 
-			return data;
+			return await res.json();
 		},
 		enabled: !!addressId,
 	});
