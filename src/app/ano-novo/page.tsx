@@ -1,4 +1,3 @@
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { Blog } from "@/components/blog/blog";
 import { Button } from "@/components/ui/button";
 import { DiscountCard } from "@/components/special/discount-card";
@@ -13,31 +12,6 @@ export const metadata: Metadata = {
 };
 
 export default function AnoNovoPage() {
-	const anoNovoData = {
-		accordion: [
-			{
-				title: "Quando a oferta 2026 de Sucesso termina?",
-				content:
-					"Aproveite as ofertas da campanha 2026 de Sucesso enquanto durarem!",
-			},
-			{
-				title: "Posso combinar a oferta com cupons?",
-				content:
-					"Sim, você pode combinar as ofertas da campanha 2026 de Sucesso com cupons de desconto válidos e programas de fidelidade.",
-			},
-			{
-				title: "Como funciona o acesso aos cursos?",
-				content:
-					"O acesso aos cursos é imediato após a confirmação do pagamento. Você pode começar a estudar assim que finalizar sua matrícula!",
-			},
-			{
-				title: "Quais formas de pagamento são aceitas?",
-				content:
-					"Aceitamos cartão de crédito (parcelado em até 12x), boleto bancário e PIX com desconto adicional.",
-			},
-		],
-	};
-
 	return (
 		<div
 			className="col w-full items-center relative"
@@ -193,10 +167,6 @@ export default function AnoNovoPage() {
 
 			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5 py-12">
 				<Blog isDarkBackground />
-				<AccordionMarkdown
-					className="w-full text-white"
-					items={anoNovoData.accordion}
-				/>
 			</div>
 		</div>
 	);
