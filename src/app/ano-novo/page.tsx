@@ -9,38 +9,16 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
 	title: "2026 de Sucesso - Ofertas Especiais em Cursos Jurídicos",
 	description:
-		"Comece 2026 com sucesso! Aproveite ofertas especiais em cursos preparatórios para OAB, Pós-Graduação e Concursos Públicos. Oferta válida de 29/12 a 31/12!",
+		"Comece 2026 com sucesso! Aproveite ofertas especiais em cursos preparatórios para OAB, Pós-Graduação e Concursos Públicos.",
 };
 
-// Função para verificar se a oferta está ativa
-function getPromoStatus() {
-	const promoStart = new Date("2025-12-29T00:00:00");
-	const promoEnd = new Date("2025-12-31T23:59:59");
-	const now = new Date();
-
-	const isActive = now >= promoStart && now <= promoEnd;
-
-	// Calcula dias restantes
-	const diffTime = promoEnd.getTime() - now.getTime();
-	const daysRemaining = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
-
-	return {
-		isActive,
-		daysRemaining,
-		promoStart,
-		promoEnd,
-	};
-}
-
 export default function AnoNovoPage() {
-	const promoStatus = getPromoStatus();
-
 	const anoNovoData = {
 		accordion: [
 			{
 				title: "Quando a oferta 2026 de Sucesso termina?",
 				content:
-					"A oferta 2026 de Sucesso é válida de 29 de dezembro de 2025 até 31 de dezembro de 2025. Após essa data, os preços voltam ao normal.",
+					"Aproveite as ofertas da campanha 2026 de Sucesso enquanto durarem!",
 			},
 			{
 				title: "Posso combinar a oferta com cupons?",
@@ -94,19 +72,6 @@ export default function AnoNovoPage() {
 					Desejamos um 2026 de muito sucesso... Seja nos Concursos Públicos, no Exame de Ordem ou turbinando sua Advocacia com nossas Pós-graduações
 				</p>
 
-				{/* Contador de dias restantes */}
-				{promoStatus.isActive && (
-					<div className="bg-gradient-to-r from-amber-600 to-yellow-500 rounded-2xl p-6 mb-8 shadow-2xl">
-						<p className="text-white text-sm md:text-base mb-2">
-							O presente termina em:
-						</p>
-						<p className="text-white text-3xl md:text-4xl font-bold">
-							{promoStatus.daysRemaining}{" "}
-							{promoStatus.daysRemaining === 1 ? "DIA" : "DIAS"}
-						</p>
-					</div>
-				)}
-
 				{/* Botões CTA */}
 				<div className="flex flex-col md:flex-row gap-4 justify-center items-center">
 					<Button className="min-w-[280px] transform rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 px-8 py-4 font-bold text-lg text-black shadow-lg transition-all duration-300 hover:scale-105 hover:from-amber-600 hover:to-yellow-600">
@@ -138,7 +103,7 @@ export default function AnoNovoPage() {
 							Descontos Exclusivos
 						</h3>
 						<p className="text-gray-300 text-sm">
-							Ofertas válidas somente até 31/12
+							Ofertas exclusivas
 						</p>
 					</div>
 					<div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center border border-amber-500/30">
@@ -233,20 +198,6 @@ export default function AnoNovoPage() {
 					items={anoNovoData.accordion}
 				/>
 			</div>
-
-			{/* Indicador de urgência flutuante no desktop */}
-			{promoStatus.isActive && (
-				<div className="hidden md:block fixed top-30 right-4 z-40 bg-gradient-to-r from-amber-500 to-yellow-500 text-black px-4 py-3 rounded-full shadow-2xl border-2 border-white animate-pulse">
-					<div className="text-center">
-						<div className="font-bold text-sm">
-							🎯 2026 SUCESSO
-						</div>
-						<div className="text-xs">
-							Termina em {promoStatus.daysRemaining} {promoStatus.daysRemaining === 1 ? "dia" : "dias"}!
-						</div>
-					</div>
-				</div>
-			)}
 		</div>
 	);
 }
