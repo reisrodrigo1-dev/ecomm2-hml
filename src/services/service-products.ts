@@ -77,14 +77,18 @@ const getProductsAdvDoFuturo = async ({
 	const [first, second, third] = await Promise.all(
 		coursesIds.map(async (id) => {
 			try {
-				return await getProducts(id);
+				const products = await getProducts(id);
+				console.log(`Produtos para categoria ${id}:`, products.length);
+				return products;
 			} catch (e) {
+				console.log(`Erro ao buscar produtos para categoria ${id}:`, e);
 				return [];
 			}
 		}),
 	);
 
 	const uniqueProducts = removeDuplicateProducts([first, second, third]);
+	console.log('Produtos únicos:', uniqueProducts.map(arr => arr.length));
 
 	return uniqueProducts;
 };

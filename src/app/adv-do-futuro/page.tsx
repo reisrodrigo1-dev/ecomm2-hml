@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default async function AdvDoFuturoPage() {
 	const categories = await getProductsAdvDoFuturo({
 		coursesIds: [
-			CategoryIds.POS_ADV_FUTURO,
-			CategoryIds.PRACT_ADV_FUTURO,
+			CategoryIds.POS_CURSOS,
+			CategoryIds.HOME_ATT_PRACT,
 			CategoryIds.FIRST_STEPS_ADV_FUTURO,
 		],
 	});
