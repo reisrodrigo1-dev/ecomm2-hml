@@ -42,7 +42,7 @@ export default function LivrariaPage() {
 				</h1>
 				<div className="col gap-5">
 					<ProductCarouselRender
-						categoryName="Prática na Advocacia"
+						categoryName="Vade Mecum"
 						category={CategoryIds.BOOK_PRACT}
 					/>
 					<ProductCarouselRender
