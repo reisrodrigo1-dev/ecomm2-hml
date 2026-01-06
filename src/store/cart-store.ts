@@ -2,7 +2,6 @@ import { sendGTMEvent } from "@next/third-parties/google";
 import { toast } from "sonner";
 import { type StoreApi, create } from "zustand";
 import { useCoupon } from "./coupon-store";
-import { toastData } from "@/constants/toast-data";
 import { CartError } from "@/errors";
 import {
 	calculateDiscount,
@@ -83,7 +82,7 @@ const useCart = create<Cart>()((set, get) => ({
 			toast.success("Item removido com sucesso!");
 
 			if (updatedProducts.length === 0) set({ orderId: null });
-		} catch (e) {
+		} catch {
 			set({ products: prev });
 			toast.error("Erro ao remover item");
 		}
@@ -137,11 +136,7 @@ const useCart = create<Cart>()((set, get) => ({
 
 		// Verificar se produto já existe antes de abrir modal (Regra 2 para PMG)
 		const alreadyExists = isProductAlreadyInCart(products, URLKey);
-		console.debug("[cart-store] Verificando duplicado:", {
-			URLKey,
-			alreadyExists,
-			cartLength: products.length,
-		});
+
 		if (alreadyExists) {
 			toast.error("Este produto já está no carrinho!");
 			return { redirect: "/carrinho" };
@@ -205,7 +200,7 @@ async function addProductToCart(
 		},
 	});
 
-	toast.success(toastData.cart.success);
+	toast.success("Produto adicionado ao carrinho!");
 	return { redirect: "/carrinho" };
 }
 

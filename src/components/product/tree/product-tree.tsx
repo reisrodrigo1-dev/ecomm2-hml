@@ -61,7 +61,8 @@ const ProductTree = () => {
 
 			setLoading(false);
 			handleTreeOpen();
-			if (result?.redirect) push(result.redirect);
+			if (result?.redirect) return push(result.redirect);
+
 			return;
 		}
 

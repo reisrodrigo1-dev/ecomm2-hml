@@ -53,8 +53,6 @@ const isProductAlreadyInCart = (
 ): boolean => products.some((item) => item.URLKey === URLKey);
 
 const handleCartError = (error: unknown): void => {
-	console.error("Cart operation failed:", error);
-
 	switch (true) {
 		case error instanceof CartError:
 			toast.error(error.message);
