@@ -14,7 +14,7 @@ const DiscountBadge = ({
 	className,
 	specialPrice,
 }: DiscountBadgeProps) => {
-	const discount = (((specialPrice - price) / price) * 100).toFixed() * -1;
+	const discount = (((specialPrice - price) / price) * 100 * -1).toFixed();
 
 	if (price <= 0) return null;
 
