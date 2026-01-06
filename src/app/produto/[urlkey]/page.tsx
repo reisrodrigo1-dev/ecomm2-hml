@@ -74,7 +74,7 @@ export default async function PageProduct({
 					{pmg && (
 						<p className="text-start text-muted-foreground text-xs">
 							* A porcentagem de desconto poderá variar conforme a modalidade de
-							curso selecionada no momento da escolha.
+							curso selecionado no momento da escolha.
 						</p>
 					)}
 					<section className="col center justify-start gap-10 md:items-start">
