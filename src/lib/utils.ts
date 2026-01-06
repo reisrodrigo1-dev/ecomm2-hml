@@ -1,6 +1,6 @@
-import { productGroup } from "@/constants/products-data";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { productGroup } from "@/constants/products-data";
 
 function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));

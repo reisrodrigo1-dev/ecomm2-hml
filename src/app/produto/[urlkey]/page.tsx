@@ -13,6 +13,7 @@ import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { FrontendType } from "@/constants/categories-data";
 import { productsInfo } from "@/constants/common/commom-products-data";
 import { recommendedCards } from "@/constants/oab2/oab2-data";
+import { isPmg } from "@/lib/utils";
 import { getSingleProductBySlug } from "@/services/service-products";
 
 const getProduct = cache(
@@ -60,6 +61,8 @@ export default async function PageProduct({
 		return item;
 	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
 
+	const pmg = isPmg(product);
+
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader items={product} />
@@ -68,6 +71,12 @@ export default async function PageProduct({
 					<ProductCardFloating product={product} />
 				</div>
 				<div className="col w-auto gap-5">
+					{pmg && (
+						<p className="text-start text-muted-foreground text-xs">
+							* A porcentagem de desconto poderá variar conforme a modalidade de
+							curso selecionada no momento da escolha.
+						</p>
+					)}
 					<section className="col center justify-start gap-10 md:items-start">
 						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
 						<ProductAbout description={product.ShortDescription} />

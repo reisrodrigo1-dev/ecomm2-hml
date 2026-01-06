@@ -11,7 +11,11 @@ import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Skeleton } from "@/components/ui/skeleton";
-import { buyButtonText, colorMap } from "@/constants/products-data";
+import {
+	buyButtonText,
+	colorMap,
+	productGroup,
+} from "@/constants/products-data";
 import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
 import { cn } from "@/lib/utils";
 
@@ -33,16 +37,17 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"col relative h-[400px] w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
+				"col relative h-100 w-64 select-none overflow-hidden rounded-2xl border-accent shadow-md",
 				className,
 			)}
 		>
 			<DiscountBadge
+				isPmg={product.ProductGroupId === productGroup.PMG}
 				price={product.Price}
 				specialPrice={product.SpecialPrice}
 				className="absolute top-2 left-2 z-10 m-1 shadow-md"
 			/>
-			<CardHeader className="group relative h-full max-h-[180px] p-2 duration-200 hover:p-0">
+			<CardHeader className="group relative h-full max-h-45 p-2 duration-200 hover:p-0">
 				<Link
 					href={route}
 					className="group col relative"
