@@ -5,6 +5,7 @@ import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { ButtonLead } from "@/components/buttons/button-lead";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { ProductAbout } from "@/components/product/about/product-about";
+import { ProductPmgOptions } from "@/components/product/pmg-options/product-pmg-options";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
 import { RecomendationCard } from "@/components/recomendation/recomendation-card";
@@ -79,6 +80,7 @@ export default async function PageProduct({
 					)}
 					<section className="col center justify-start gap-10 md:items-start">
 						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
+						{pmg && <ProductPmgOptions children={product.Children} />}
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead
