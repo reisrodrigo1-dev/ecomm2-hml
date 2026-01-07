@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import type { ProductChildren } from "@/types/product-children";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
@@ -140,7 +141,7 @@ const ProductTree = () => {
 										</div>
 									))}
 								{!!isDeepPmg &&
-									isDeepPmg.Children.map((item, i) => (
+								isDeepPmg.Children.map((item: ProductChildren, i: number) => (
 										<div
 											key={item.ProductGroupChildId}
 											className="h-max"

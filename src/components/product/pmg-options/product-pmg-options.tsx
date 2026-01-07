@@ -1,5 +1,5 @@
 "use client";
-import { ProductChildren } from "@/types/product-children";
+import type { ProductChildren } from "@/types/product-children";
 import { priceBr } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
@@ -25,7 +25,7 @@ export const ProductPmgOptions = ({ children }: ProductPmgOptionsProps) => {
 
 					return (
 						<ProductPmgOptionCard
-							key={option.ProductId}
+							key={option.ProductChildSku}
 							option={option}
 							discount={discount}
 						/>
@@ -72,16 +72,6 @@ const ProductPmgOptionCard = ({ option, discount }: ProductPmgOptionCardProps) =
 					ou até <strong>12x</strong> de <span className="font-semibold">{priceBr(option.SpecialPrice / 12)}</span>
 				</div>
 			</div>
-
-			<Button
-				onClick={handleAddToCart}
-				disabled={isLoading}
-				className="w-full font-semibold"
-				variant="default"
-			>
-				{!isLoading && "Escolher essa opção"}
-				{isLoading && <SpinnerGapIcon className="animate-spin" />}
-			</Button>
 		</div>
 	);
 };
