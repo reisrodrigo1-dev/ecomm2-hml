@@ -47,29 +47,35 @@ const ProductPmgOptionCard = ({ option, discount }: ProductPmgOptionCardProps) =
 	});
 
 	return (
-		<div className="flex flex-col gap-4 p-5 border border-gray-200 rounded-lg transition-all duration-200 hover:border-primary hover:shadow-lg bg-white">
-			<div className="flex items-start justify-between gap-3">
+		<div className="flex flex-col gap-2 p-3 border-2 border-gray-200 rounded-lg transition-all duration-300 hover:border-primary hover:shadow-lg hover:scale-105 bg-white">
+			<div className="flex items-start justify-between gap-2">
 				<div className="flex-1">
-					<h3 className="font-semibold text-base leading-tight">{option.Name}</h3>
+					<h3 className="font-bold text-sm leading-tight">{option.Name}</h3>
 				</div>
 				{discount > 0 && (
-					<span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
+					<span className="bg-red-500 text-white text-xs font-black px-2 py-0.5 rounded-full whitespace-nowrap shadow-lg">
 						-{discount}%
 					</span>
 				)}
 			</div>
 
-			<div className="flex flex-col gap-2">
-				<div className="flex items-center gap-3">
-					<span className="line-through text-muted-foreground text-sm">
+			<div className="flex flex-col gap-1">
+				<div className="flex items-center gap-2">
+					<span className="line-through text-gray-400 text-xs">
 						{priceBr(option.Price)}
 					</span>
-					<span className="text-2xl font-extrabold text-primary">
+					<span className="text-2xl font-black text-primary">
 						{priceBr(option.SpecialPrice)}
 					</span>
 				</div>
-				<div className="text-xs text-muted-foreground">
-					ou até <strong>12x</strong> de <span className="font-semibold">{priceBr(option.SpecialPrice / 12)}</span>
+				
+				<div className="border-t border-gray-100 pt-1 flex items-center gap-1">
+					<div className="text-xs text-gray-600">
+						ou <strong>12x</strong> SEM JUROS
+					</div>
+					<div className="text-sm font-bold text-primary">
+						{priceBr(option.SpecialPrice / 12)}
+					</div>
 				</div>
 			</div>
 		</div>
