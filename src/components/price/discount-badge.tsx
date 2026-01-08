@@ -20,7 +20,11 @@ const DiscountBadge = ({
 
 	return (
 		<Badge className={cn(className, "bg-accent-primary")}>
-			{isPmg && `Até ${discount}% OFF*`}
+			{isPmg && (
+				<span>
+					<strong>A partir de</strong> {discount} OFF*{" "}
+				</span>
+			)}
 			{!isPmg && `${discount}% OFF`}
 		</Badge>
 	);
