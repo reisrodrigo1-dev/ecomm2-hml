@@ -42,8 +42,13 @@ const ProductPmgOptionCard = ({
 	option,
 	discount,
 }: ProductPmgOptionCardProps) => {
+	const outOfStockSkus = ["OAB1F46SEM11TIPCMB", "OAB1F46FDS11TIPCMB"];
+	const isOutOfStock = outOfStockSkus.includes(option.ProductChildSku);
+
 	return (
-		<div className="flex flex-col gap-2 rounded-lg border-2 border-gray-200 bg-white p-3 transition-all duration-300 hover:scale-105 hover:border-primary hover:shadow-lg dark:border-gray-700 dark:bg-gray-900">
+		<div
+			className={`flex flex-col gap-2 rounded-lg border-2 border-gray-200 bg-white p-3 transition-all duration-300 ${isOutOfStock ? "opacity-60 cursor-not-allowed grayscale" : "hover:scale-105 hover:border-primary hover:shadow-lg"} dark:border-gray-700 dark:bg-gray-900`}
+		>
 			<div className="flex items-start justify-between gap-2">
 				<div className="flex-1">
 					<h3 className="font-bold text-gray-900 text-sm leading-tight dark:text-gray-100">
@@ -58,23 +63,33 @@ const ProductPmgOptionCard = ({
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<div className="flex items-center gap-2">
-					<span className="text-gray-400 text-xs line-through dark:text-gray-500">
-						{priceBr(option.Price)}
-					</span>
-					<span className="font-black text-2xl text-primary dark:text-blue-400">
-						{priceBr(option.SpecialPrice)}
-					</span>
-				</div>
+				{isOutOfStock ? (
+					<div className="flex items-center justify-center rounded bg-red-600 p-1">
+						<span className="font-bold text-white text-xs">
+							TURMA LOTADA
+						</span>
+					</div>
+				) : (
+					<>
+						<div className="flex items-center gap-2">
+							<span className="text-gray-400 text-xs line-through dark:text-gray-500">
+								{priceBr(option.Price)}
+							</span>
+							<span className="font-black text-2xl text-primary dark:text-blue-400">
+								{priceBr(option.SpecialPrice)}
+							</span>
+						</div>
 
-				<div className="flex items-center gap-1 border-gray-100 border-t pt-1 dark:border-gray-700">
-					<div className="text-gray-600 text-xs dark:text-gray-400">
-						ou <strong>12x</strong> SEM JUROS
-					</div>
-					<div className="font-bold text-primary text-sm dark:text-blue-400">
-						{priceBr(option.SpecialPrice / 12)}
-					</div>
-				</div>
+						<div className="flex items-center gap-1 border-gray-100 border-t pt-1 dark:border-gray-700">
+							<div className="text-gray-600 text-xs dark:text-gray-400">
+								ou <strong>12x</strong> SEM JUROS
+							</div>
+							<div className="font-bold text-primary text-sm dark:text-blue-400">
+								{priceBr(option.SpecialPrice / 12)}
+							</div>
+						</div>
+					</>
+				)}
 			</div>
 		</div>
 	);

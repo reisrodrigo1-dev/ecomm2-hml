@@ -46,8 +46,16 @@ const ProductTree = () => {
 		(item) => item.ProductGroupId === productGroup.PMG,
 	);
 
+	const outOfStockSkus = ["OAB1F46SEM11TIPCMB", "OAB1F46FDS11TIPCMB"];
+	const isOutOfStock = selectedProduct && outOfStockSkus.includes(selectedProduct.ProductChildSku);
+
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
+
+		if (isOutOfStock) {
+			toast.error("Este produto está indisponível.");
+			return;
+		}
 
 		if (product) {
 			const updatedProduct = selectPmg({
@@ -99,7 +107,7 @@ const ProductTree = () => {
 									SKU: {selectedProduct?.ProductChildSku}
 								</span>
 							</div>
-							{selectedProduct?.SpecialPrice && (
+							{selectedProduct?.SpecialPrice && !isOutOfStock && (
 								<p className="col text-muted-foreground text-sm">
 									<span>{priceBr(selectedProduct.SpecialPrice)}</span>
 									<span>
@@ -108,6 +116,11 @@ const ProductTree = () => {
 										</strong>{" "}
 										12x
 									</span>
+								</p>
+							)}
+							{isOutOfStock && (
+								<p className="col text-red-600 text-sm font-bold">
+									TURMA LOTADA
 								</p>
 							)}
 						</div>
@@ -191,10 +204,10 @@ const ProductTree = () => {
 							form="tree-form"
 							variant={"mc"}
 							type="submit"
-							disabled={loading}
+							disabled={loading || isOutOfStock}
 						>
 							{loading && <Spinner />}
-							{!loading && "Selecionar item"}
+							{!loading && isOutOfStock ? "INDISPONÍVEL" : "Selecionar item"}
 						</Button>
 					</div>
 					{isDescriptionShow && (
