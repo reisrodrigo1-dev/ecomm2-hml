@@ -8,6 +8,7 @@ import type { ProductChildren } from "@/types/product-children";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
 	Dialog,
 	DialogContent,
@@ -119,9 +120,24 @@ const ProductTree = () => {
 								</p>
 							)}
 							{isOutOfStock && (
-								<p className="col text-red-600 text-sm font-bold">
-									TURMA LOTADA
-								</p>
+								<div className="mt-2 flex flex-col items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-900/50 dark:bg-red-950/30">
+									<Badge
+										variant="destructive"
+										className="animate-pulse px-3 py-1 text-sm font-bold uppercase"
+									>
+										TURMA LOTADA
+									</Badge>
+									<p className="text-muted-foreground text-[10px] leading-tight">
+Deseja ser avisado quando abrirem novas matrículas?									</p>
+									<a
+										href="http://meucurso.com.br/listaesperaoab"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="inline-flex items-center gap-1.5 font-bold text-accent-primary text-xs underline transition-all hover:brightness-110"
+									>
+										Entrar na lista de espera
+									</a>
+								</div>
 							)}
 						</div>
 
@@ -146,10 +162,19 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground md:max-w-90"
+												className={cn(
+													"btn-outline text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground md:max-w-90",
+													outOfStockSkus.includes(item.ProductChildSku) &&
+														"border-red-200 opacity-70",
+												)}
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
+												{outOfStockSkus.includes(item.ProductChildSku) && (
+													<span className="ml-1 text-[10px] font-bold text-red-600">
+														(LOTADA)
+													</span>
+												)}
 											</Label>
 										</div>
 									))}
@@ -168,10 +193,19 @@ const ProductTree = () => {
 												{...register("sku")}
 											/>
 											<Label
-												className="btn-outline max-w-75 text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground"
+												className={cn(
+													"btn-outline max-w-75 text-center leading-5 transition-colors peer-checked:bg-accent-primary peer-checked:text-muted peer-data-[state=checked]:text-destructive-foreground",
+													outOfStockSkus.includes(item.ProductChildSku) &&
+														"border-red-200 opacity-70",
+												)}
 												htmlFor={item.ProductChildSku}
 											>
 												{item.Name}
+												{outOfStockSkus.includes(item.ProductChildSku) && (
+													<span className="ml-1 text-[10px] font-bold text-red-600">
+														(LOTADA)
+													</span>
+												)}
 											</Label>
 										</div>
 									))}

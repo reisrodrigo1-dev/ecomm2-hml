@@ -1,4 +1,5 @@
 "use client";
+import { Badge } from "@/components/ui/badge";
 import { priceBr } from "@/lib/utils";
 import type { ProductChildren } from "@/types/product-children";
 
@@ -47,7 +48,7 @@ const ProductPmgOptionCard = ({
 
 	return (
 		<div
-			className={`flex flex-col gap-2 rounded-lg border-2 border-gray-200 bg-white p-3 transition-all duration-300 ${isOutOfStock ? "opacity-60 cursor-not-allowed grayscale" : "hover:scale-105 hover:border-primary hover:shadow-lg"} dark:border-gray-700 dark:bg-gray-900`}
+			className={`flex flex-col gap-2 rounded-lg border-2 border-gray-200 bg-white p-3 transition-all duration-300 ${isOutOfStock ? "opacity-80 grayscale-[0.5] border-red-100 bg-gray-50/50" : "hover:scale-105 hover:border-primary hover:shadow-lg"} dark:border-gray-700 dark:bg-gray-900`}
 		>
 			<div className="flex items-start justify-between gap-2">
 				<div className="flex-1">
@@ -64,10 +65,16 @@ const ProductPmgOptionCard = ({
 
 			<div className="flex flex-col gap-1">
 				{isOutOfStock ? (
-					<div className="flex items-center justify-center rounded bg-red-600 p-1">
-						<span className="font-bold text-white text-xs">
+					<div className="flex flex-col gap-2 rounded-md bg-red-50 p-2 dark:bg-red-950/20">
+						<Badge
+							variant="destructive"
+							className="w-fit text-[10px] font-bold uppercase"
+						>
 							TURMA LOTADA
-						</span>
+						</Badge>
+						<p className="text-[10px] text-red-600 dark:text-red-400 font-medium">
+							Vagas esgotadas para esta modalidade.
+						</p>
 					</div>
 				) : (
 					<>
