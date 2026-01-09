@@ -120,20 +120,21 @@ const ProductTree = () => {
 								</p>
 							)}
 							{isOutOfStock && (
-								<div className="mt-2 flex flex-col items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3 dark:border-red-900/50 dark:bg-red-950/30">
+								<div className="mt-2 flex flex-col items-start gap-2.5 rounded-lg border border-red-200 bg-white p-3 shadow-sm dark:border-red-900/50 dark:bg-black/20">
 									<Badge
 										variant="destructive"
-										className="animate-pulse px-3 py-1 text-sm font-bold uppercase"
+										className="animate-pulse px-3 py-1 text-sm font-bold uppercase text-white bg-red-600"
 									>
 										TURMA LOTADA
 									</Badge>
-									<p className="text-muted-foreground text-[10px] leading-tight">
-Deseja ser avisado quando abrirem novas matrículas?									</p>
+									<p className="text-red-700 dark:text-red-400 text-[11px] font-semibold leading-tight">
+										Deseja ser avisado na abertura de novas vagas?
+									</p>
 									<a
 										href="http://meucurso.com.br/listaesperaoab"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="inline-flex items-center gap-1.5 font-bold text-accent-primary text-xs underline transition-all hover:brightness-110"
+										className="inline-flex items-center gap-1.5 font-bold text-accent-primary text-xs underline transition-all hover:text-primary"
 									>
 										Entrar na lista de espera
 									</a>
