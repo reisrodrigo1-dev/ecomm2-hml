@@ -43,7 +43,7 @@ const ProductPmgOptionCard = ({
 	option,
 	discount,
 }: ProductPmgOptionCardProps) => {
-	const outOfStockSkus = ["OAB1F46SEM11TIPCMB", "OAB1F46FDS11TIPCMB"];
+	const outOfStockSkus = ["OAB1F46FDS11TIPCMB"];
 	const isOutOfStock = outOfStockSkus.includes(option.ProductChildSku);
 
 	return (

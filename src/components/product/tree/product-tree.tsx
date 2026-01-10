@@ -47,8 +47,9 @@ const ProductTree = () => {
 		(item) => item.ProductGroupId === productGroup.PMG,
 	);
 
-	const outOfStockSkus = ["OAB1F46SEM11TIPCMB", "OAB1F46FDS11TIPCMB"];
-	const isOutOfStock = selectedProduct && outOfStockSkus.includes(selectedProduct.ProductChildSku);
+	const outOfStockSkus = ["OAB1F46FDS11TIPCMB"];
+	const isOutOfStock =
+		selectedProduct && outOfStockSkus.includes(selectedProduct.ProductChildSku);
 
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
