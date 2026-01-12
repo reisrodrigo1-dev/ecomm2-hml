@@ -7,10 +7,10 @@ import { categoryEnumPOS } from "@/constants/pos/pos-data";
 
 export default function PosGraduacaoCoursePage() {
 	return (
-		<div className="bg-course-pos-primary">
+		<div className="col bg-course-pos-primary">
 			<BannerCarouselRender id={BannerId.POS} />
 
-			<div className="wrapper pt-5">
+			<div className="wrapper grow pt-5">
 				<section>
 					<CategoryTabs
 						mapItems={categoryEnumPOS}

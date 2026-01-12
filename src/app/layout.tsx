@@ -8,7 +8,6 @@ import { Header } from "../components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
 import { EventButton } from "@/components/special/event-button";
-import { PromoBar } from "@/components/special/promo-bar";
 import { WhatsappButton } from "@/components/special/whatsapp-button";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
@@ -110,8 +109,8 @@ export default function RootLayout({
 							{children}
 							<Analytics />
 							<SpeedInsights />
-							<ToggleSwitcher />
 							<EventButton type="mobile" />
+							<ToggleSwitcher />
 							<WhatsappButton />
 						</main>
 						<Footer />
