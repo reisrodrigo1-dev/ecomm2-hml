@@ -7,7 +7,7 @@ const categoriesOab2: Categories = {
 	 	categoryUrlKey: "oab-2-fase-reta-final",
 	 	frontendType: FrontendType.OAB_2,
 	 	urlKey: "OAB2",
-	 	color: "bg-course-oab-primary",
+		colors: { primary: "bg-course-oab-primary" },
 	 	title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	CURSOS: {
@@ -254,8 +254,9 @@ const recommendedCards: RecomendationCard[] = [
 ];
 
 const categoryEnumOAB2 = [
+	categoriesOab2.RETA,
 	categoriesOab2.CURSOS,
-	// categoriesOab2.RETA,
+
 	// categoriesOab2.RESOL_QUEST,
 	categoriesOab2.SIMULADOS,
 	categoriesOab2.MENTORIAS,
