@@ -140,24 +140,23 @@ const calendarOab: Record<"exame46", Calendar[]> = {
 			content: "Inicio das turmas do Extensivo 46",
 			day: "Inicio Imediato",
 			month: "Dez",
+		},	
+		{
+			id: 2,
+			content: "Edital",
+			day: "26",
+			month: "Jan"
 		},
-	
+		{
+			id: 3,
+			content: "Inicio das turmas do Intensivo OAB Semanal",
+			day: "26",
+			month: "Jan"
+		},
 		{
 			id: 4,
 			content: "Inicio das turmas do Regular OAB final de semana",
-			day: "10",
-			month: "Jan",
-		},
-		{
-			id: 5,
-			content: "Inicio das turmas do Intensivo OAB Semanal",
-			day: "12",
-			month: "Jan",
-		},
-		{
-			id: 6,
-			content: "Edital",
-			day: "29",
+			day: "31",
 			month: "Jan",
 		},
 		{
