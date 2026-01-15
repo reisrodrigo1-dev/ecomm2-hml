@@ -1,6 +1,15 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
+	 RETA: {
+	 	id: CategoryIds.RETA_FINAL,
+	 	name: "Reta Final",
+	 	categoryUrlKey: "oab-2-fase-reta-final",
+	 	frontendType: FrontendType.OAB_2,
+	 	urlKey: "OAB2",
+	 	color: "bg-course-oab-primary",
+	 	title: "COMECE SEUS ESTUDOS AGORA!",
+	},
 	CURSOS: {
 		id: CategoryIds.OAB_2_PAGE,
 		name: "CURSOS",
@@ -11,15 +20,7 @@ const categoriesOab2: Categories = {
 		colors: { primary: "bg-course-oab-primary" },
 		itemsPerView: 4,
 	},
-	// RETA: {
-	// 	id: CategoryIds.RETA_FINAL,
-	// 	name: "Reta Final",
-	// 	categoryUrlKey: "oab-2-fase-reta-final",
-	// 	frontendType: FrontendType.OAB_2,
-	// 	urlKey: "OAB2",
-	// 	color: "bg-course-oab-primary",
-	// 	title: "COMECE SEUS ESTUDOS AGORA!",
-	// },
+
 	// RESOL_QUEST: {
 	// 	id: CategoryIds.RESOL_QUEST,
 	// 	name: "Resolução de Questões",
