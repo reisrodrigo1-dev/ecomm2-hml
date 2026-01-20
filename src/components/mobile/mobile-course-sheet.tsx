@@ -1,5 +1,5 @@
 "use client";
-import { List } from "@phosphor-icons/react/dist/ssr";
+import { ListIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { MobileNavigationMenuRender } from "@/components/mobile/mobile-navigation-menu-render";
 import {
@@ -14,13 +14,13 @@ import {
 const MobileCourseSheet = () => {
 	const [open, setOpen] = useState(false);
 
-const MobileCourseSheet = (props: MobileCourseSheetProps) => {
-	const [open, setOpen] = useState(false);
-
 	return (
-		<Sheet open={open} onOpenChange={setOpen}>
+		<Sheet
+			open={open}
+			onOpenChange={setOpen}
+		>
 			<SheetTrigger>
-				<List
+				<ListIcon
 					className="opacity-45"
 					size={24}
 				/>

@@ -9,19 +9,14 @@ import {
 	HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { getCourseInfos } from "@/services/service-categories";
-import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
-import { useQuery } from "@tanstack/react-query";
-import { memo } from "react";
-import { SubCourseMenu } from "./sub-course-menu";
-import { toast } from "sonner";
 
 const CourseMenu = memo(() => {
 	const data = useQuery({
 		queryKey: ["course-info"],
 		queryFn: async () => {
-			const res = await getCourseInfos();
-			if (res.ok) return res.data;
-			toast.error(res.message);
+			const { data, ok } = await getCourseInfos();
+			if (!ok) return;
+			return data;
 		},
 		staleTime: Number.POSITIVE_INFINITY,
 	});
