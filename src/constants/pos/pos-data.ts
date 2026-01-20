@@ -4,7 +4,7 @@ const categoriesPos: Categories = {
 	POS: {
 		id: CategoryIds.POS_CURSOS,
 		name: "CURSO",
-		categoryUrlKey: "pos-graduacao",
+		categoryUrlKey: "",
 		frontendType: FrontendType.POS,
 		urlKey: "",
 		colors: { primary: "bg-course-pos-primary" },

@@ -1,22 +1,31 @@
-import { cn } from "@/lib/utils";
 import { Badge } from "../ui/badge";
+import { cn } from "@/lib/utils";
 
 interface DiscountBadgeProps {
 	specialPrice: number;
 	price: number;
+	isPmg: boolean;
 	className?: string;
 }
 
 const DiscountBadge = ({
+	isPmg,
 	price,
-	specialPrice,
 	className,
+	specialPrice,
 }: DiscountBadgeProps) => {
-	const discount = (((specialPrice - price) / price) * 100).toFixed();
+	const discount = (((specialPrice - price) / price) * 100 * -1).toFixed();
+
 	if (price <= 0) return null;
+
 	return (
 		<Badge className={cn(className, "bg-accent-primary")}>
-			{discount}% OFF
+			{isPmg && (
+				<span>
+					<strong>A partir de</strong> {discount} OFF*{" "}
+				</span>
+			)}
+			{!isPmg && `${discount}% OFF`}
 		</Badge>
 	);
 };

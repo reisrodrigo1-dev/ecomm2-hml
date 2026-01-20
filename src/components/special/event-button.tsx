@@ -17,12 +17,15 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 
 	if (type === "normal" && url)
 		return (
-			<Link href={url}>
+			<Link
+				href={url}
+				className="h-12.5 w-37.5"
+			>
 				<Image
 					alt="icon"
 					width={150}
 					height={50}
-					className="hidden max-h-12 max-w-37 rounded-lg border border-white/30 sm:block"
+					className="hidden size-full rounded-lg border border-white/30 sm:block"
 					src={data[0].BannerLargeURL ?? ""}
 				/>
 			</Link>

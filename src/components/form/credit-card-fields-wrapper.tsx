@@ -1,4 +1,6 @@
 "use client";
+import { AnimatePresence, motion } from "motion/react";
+import type { UseFormReturn } from "react-hook-form";
 import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { InputInstallments } from "@/components/form/input/input-installments";
@@ -8,8 +10,6 @@ import { useAddressId } from "@/hooks/handle-get-address";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { formatCardNumber, formatDate, formatDocument } from "@/lib/formatters";
 import { useModal } from "@/store/modal-store";
-import { AnimatePresence, motion } from "motion/react";
-import type { UseFormReturn } from "react-hook-form";
 
 interface CreditCardFieldsWrapperProps {
 	form: UseFormReturn<TCheckoutSchema>;
@@ -35,6 +35,8 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 		const formatted = formatDocument(e.target.value);
 		form.setValue("CPF", formatted);
 	};
+
+	const selectedAddressId = form.watch("AddressId");
 
 	return (
 		<AnimatePresence mode="sync">
@@ -133,6 +135,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							Selecione o número de parcelas
 						</h3>
 						<InputInstallments
+							addressId={selectedAddressId}
 							name={"qtyInstallment"}
 							control={form.control}
 							placeholder="Parcelas"

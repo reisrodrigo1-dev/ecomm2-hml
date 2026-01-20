@@ -1,4 +1,5 @@
 "use client";
+import type { Control, Path } from "react-hook-form";
 import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
 import {
@@ -8,18 +9,14 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { useCartData } from "@/hooks/handle-fetch-cart";
+import { useInstallments } from "@/hooks/query/handle-installments";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
-import { getAddressId } from "@/services/service-address";
-import { getInstallments } from "@/services/service-cart";
-import { useCoupon } from "@/store/coupon-store";
-import { useQuery } from "@tanstack/react-query";
-import type { Control, Path } from "react-hook-form";
 
 interface InputInstallmentsProps {
 	control: Control<TCheckoutSchema>;
 	name: Path<TCheckoutSchema>;
+	addressId: string;
 	label?: string;
 	placeholder?: string;
 	className?: string;
@@ -29,27 +26,9 @@ const InputInstallments = ({
 	control,
 	name,
 	className,
+	addressId,
 }: InputInstallmentsProps) => {
-	const { orderId } = useCartData();
-	const { couponName } = useCoupon();
-
-	const { data: addressId } = useQuery({
-		queryKey: ["get-address"],
-		queryFn: () => getAddressId(),
-	});
-
-	const { data, isLoading } = useQuery({
-		queryKey: ["installments"],
-		queryFn: async () => {
-			const res = await getInstallments({
-				// biome-ignore lint/style/noNonNullAssertion: <explanation>
-				orderId: orderId!,
-				coupon: couponName,
-			});
-			if (!res.ok) throw new Error(res.message);
-			return res.data;
-		},
-	});
+	const { isError, isLoading, data, error } = useInstallments(addressId);
 
 	return (
 		<FormField
@@ -59,8 +38,15 @@ const InputInstallments = ({
 			render={({ field }) => (
 				<FormItem className={className}>
 					<Select onValueChange={field.onChange}>
-						<SelectTrigger disabled={!addressId}>
-							<SelectValue placeholder={"Selecione o numero de parcelas."} />
+						<SelectTrigger disabled={!addressId || isError}>
+							{!addressId && (
+								<SelectValue
+									placeholder={"Selecione o endereço para ver as parcelas."}
+								/>
+							)}
+							{addressId && (
+								<SelectValue placeholder={"Selecione o numero de parcelas."} />
+							)}
 						</SelectTrigger>
 						<SelectContent>
 							{isLoading && <Spinner />}
@@ -73,6 +59,8 @@ const InputInstallments = ({
 								</SelectItem>
 							))}
 						</SelectContent>
+
+						{isError && <p className="text-red-700 text-xl">{error.message}</p>}
 					</Select>
 				</FormItem>
 			)}

@@ -248,7 +248,7 @@
 }
 
 @utility contain {
-	@apply flex w-full px-10 2xl:max-w-[1820px];
+	@apply flex w-full px-10 2xl:max-w-455;
 }
 
 @utility wrapper {

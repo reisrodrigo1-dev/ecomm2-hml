@@ -1,7 +1,7 @@
 "use server";
 
-import { api } from "@/lib/api";
 import { cache } from "react";
+import { api } from "@/lib/api";
 
 const getRedirect = cache(
 	async () =>

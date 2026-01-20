@@ -1,6 +1,15 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
+	RETA: {
+		id: CategoryIds.RETA_FINAL,
+		name: "Reta Final",
+		categoryUrlKey: "oab-2-fase-reta-final",
+		frontendType: FrontendType.OAB_2,
+		urlKey: "OAB2",
+		colors: { primary: "bg-course-oab-primary" },
+		title: "COMECE SEUS ESTUDOS AGORA!",
+	},
 	CURSOS: {
 		id: CategoryIds.OAB_2_PAGE,
 		name: "CURSOS",
@@ -11,15 +20,7 @@ const categoriesOab2: Categories = {
 		colors: { primary: "bg-course-oab-primary" },
 		itemsPerView: 4,
 	},
-	// RETA: {
-	// 	id: CategoryIds.RETA_FINAL,
-	// 	name: "Reta Final",
-	// 	categoryUrlKey: "oab-2-fase-reta-final",
-	// 	frontendType: FrontendType.OAB_2,
-	// 	urlKey: "OAB2",
-	// 	color: "bg-course-oab-primary",
-	// 	title: "COMECE SEUS ESTUDOS AGORA!",
-	// },
+
 	// RESOL_QUEST: {
 	// 	id: CategoryIds.RESOL_QUEST,
 	// 	name: "Resolução de Questões",
@@ -89,42 +90,32 @@ const oab2Slides = [
 
 const calendarOab2: Calendar[] = [
 	{
-		id: 3,
-		content: "Realização da 1ª fase (prova objetiva)",
-		day: "21",
-		month: "Dez",
-	},
-	{
-		id: 4,
-		content: "Início das turmas de 2a Fase Regular",
-		day: "22",
-		month: "Dez",
-	},
-	{
 		id: 5,
-		content: "Prazo recursal contra o gabarito preliminar da 1ª fase",
-		day: "23 a 26",
-		month: "Dez",
-	},
-	{
-		id: 6,
 		content:
 			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
 		day: "19",
 		month: "Jan",
 	},
 	{
-		id: 7,
+		id: 6,
 		content: "Resultado preliminar da 1ª fase",
 		day: "19",
 		month: "Jan",
 	},
+	{
+		id: 7,
+		content: "Início novas turmas RETA FINAL 2A FASE OAB",
+		day: "20",
+		month: "Jan",
+	},
+
 	{
 		id: 8,
 		content: "Prazo limite para pagamento de reaproveitamento",
 		day: "21",
 		month: "Jan",
 	},
+
 	{
 		id: 9,
 		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
@@ -263,7 +254,10 @@ const recommendedCards: RecomendationCard[] = [
 ];
 
 const categoryEnumOAB2 = [
+	categoriesOab2.RETA,
 	categoriesOab2.CURSOS,
+
+	// categoriesOab2.RESOL_QUEST,
 	categoriesOab2.SIMULADOS,
 	categoriesOab2.MENTORIAS,
 ];

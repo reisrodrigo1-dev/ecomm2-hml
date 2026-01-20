@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
 import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
+import { TeacherCategoryRender } from "@/components/teacher/teacher-categories/teacher-category-render";
 import { BannerId } from "@/constants/banners-data";
 import {
 	calendarOab,
@@ -12,7 +14,6 @@ import {
 	oabVideos,
 } from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
 		"Prepare-se de forma intensiva e eficaz para a 1ª Fase da Prova da OAB com o Meu Curso. Sucesso garantido na sua jornada jurídica. Inscreva-se!",
 };
 
-export default function CourseOab1Page() {
+export default async function CourseOab1Page() {
 	return (
-		<div>
+		<div className="col w-full items-center">
 			<h1 className="sr-only">
 				Preparação Completa para a Prova da OAB 1ª Fase
 			</h1>
@@ -40,10 +41,6 @@ export default function CourseOab1Page() {
 					/>
 				</section>
 				<section className="col justify-between gap-10 md:flex-row">
-					<Calendar
-						title="EXAME 45"
-						calendar={calendarOab.exame45}
-					/>
 					<Calendar
 						title="EXAME 46"
 						calendar={calendarOab.exame46}
@@ -75,6 +72,9 @@ export default function CourseOab1Page() {
 						)}
 					</CategoryTabs>
 				</section>
+			</div>
+			<TeacherCategoryRender slug={"cronograma150diasextensivooab46online"} />
+			<div className="col wrapper gap-20">
 				<section>
 					<CourseCarouselVideo videos={oabVideos} />
 				</section>

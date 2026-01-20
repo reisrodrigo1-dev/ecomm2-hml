@@ -25,7 +25,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 
 	return (
-		<div className="relative flex w-full max-w-105 flex-col gap-5 overflow-hidden rounded-2xl border border-accent-foreground/10 shadow-lg md:max-w-none md:flex-row">
+		<div className="relative flex w-full max-w-105 flex-col gap-5 rounded-2xl border border-accent-foreground/10 shadow-lg md:max-w-none md:flex-row">
 			<Button
 				variant={"ghost"}
 				onClick={handleDeleteItem}
@@ -33,7 +33,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 			>
 				<X size={18} />
 			</Button>
-			<picture className="relative w-full md:max-w-62.5">
+			<picture className="relative h-37.5 w-full md:max-w-62.5">
 				<Image
 					fill
 					className="object-fill md:object-fill"

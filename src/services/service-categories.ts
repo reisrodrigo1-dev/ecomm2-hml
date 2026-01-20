@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 const getProductsCategoriesByUrlKey = async (urlkey: string) =>
 	await api.get<CategoryPage[]>(`/ProductCategories/List?UrlKey=${urlkey}`, {
 		cacheable: "force-cache",
+		revalidate: 60 * 15, // 15 min
 	});
 
 const getCourseInfos = cache(async () => {

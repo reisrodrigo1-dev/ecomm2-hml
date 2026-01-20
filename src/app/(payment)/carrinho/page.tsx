@@ -10,7 +10,7 @@ export default function CarrinhoPage() {
 	const { products, isLoading } = useCartData();
 	const { resetCoupon, couponName } = useCoupon();
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+	// biome-ignore lint/correctness/useExhaustiveDependencies: <if coupon in dependencies, the effect gets in loop>
 	useEffect(() => {
 		if (couponName) resetCoupon();
 	}, []);

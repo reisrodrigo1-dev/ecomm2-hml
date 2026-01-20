@@ -1,4 +1,7 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { InputCheckboxCustom } from "@/components/form/input/input-checkbox-custom";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Spinner } from "@/components/special/spinner";
@@ -12,9 +15,6 @@ import {
 	type TRegisterAddressValidation,
 	registerAddressValidation,
 } from "@/lib/register-address-validation";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 
 const AddressForm = () => {
 	const form = useForm<TRegisterAddressValidation>({

@@ -1,3 +1,4 @@
+import { PencilLineIcon } from "@phosphor-icons/react/dist/ssr";
 import { BannerStripeForm } from "@/components/banner/banner-stripe-form";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +10,6 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { PencilLineIcon } from "@phosphor-icons/react/dist/ssr";
 
 const BannerStripeModal = async () => {
 	return (

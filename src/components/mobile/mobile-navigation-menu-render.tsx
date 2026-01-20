@@ -1,4 +1,7 @@
 "use client";
+import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
+import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import {
 	Accordion,
 	AccordionContent,
@@ -6,9 +9,6 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getCourseInfos } from "@/services/service-categories";
-import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
-import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 
 interface MobileNavigationMenuRenderProps {
 	onNavigate?: () => void;

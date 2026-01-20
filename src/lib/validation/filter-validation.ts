@@ -16,6 +16,7 @@ const filterValidation = z.object({
 			value: z.string(),
 		}),
 	),
+	search: z.string().optional(),
 });
 
 type FilterSchema = z.infer<typeof filterValidation>;

@@ -1,6 +1,7 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { productGroup } from "@/constants/products-data";
+import type { ProductChildren } from "@/types/product-children";
 
 function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
@@ -60,7 +61,7 @@ const selectPmg = ({
 					...item,
 					Selected: true,
 					SKU: item.ProductChildSku,
-					Children: item.Children.map((tmp) => ({
+					Children: item.Children.map((tmp: ProductChildren) => ({
 						...tmp,
 						SKU: tmp.ProductChildSku,
 						Selected: tmp.ProductChildSku === selectedSku,

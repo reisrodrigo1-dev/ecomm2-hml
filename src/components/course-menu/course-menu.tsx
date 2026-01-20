@@ -1,4 +1,8 @@
 "use client";
+import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
+import { useQuery } from "@tanstack/react-query";
+import { memo } from "react";
+import { SubCourseMenu } from "./sub-course-menu";
 import {
 	HoverCard,
 	HoverCardContent,
@@ -21,6 +25,7 @@ const CourseMenu = memo(() => {
 		},
 		staleTime: Number.POSITIVE_INFINITY,
 	});
+
 	return (
 		<div className="group">
 			<HoverCard

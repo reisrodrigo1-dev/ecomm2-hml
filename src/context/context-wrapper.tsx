@@ -16,9 +16,8 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 
 	return (
 		<ThemeProvider
-			attribute={"class"}
-			defaultTheme="white"
-			// enableSystem
+			attribute="class"
+			defaultTheme="light"
 		>
 			<SessionProvider>
 				<QueryClientProvider client={queryClient}>

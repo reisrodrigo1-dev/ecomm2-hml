@@ -1,38 +1,26 @@
+import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { PROTECTED_ROUTES, REDIRECT_ROUTES } from "@/routes";
 import { getRedirect } from "@/services/service-redirect";
-import { createId } from "@paralleldrive/cuid2";
-import { cookies } from "next/headers";
-import { NextResponse } from "next/server";
 
 export default auth(async (req) => {
 	const isLoggedIn = !!req.auth;
 	const { nextUrl } = req;
-	const cookiesStore = await cookies();
-	const searchCookieId = cookiesStore.get("search-cookie-id")?.value;
 	const requestHeaders = new Headers(req.headers);
 
 	requestHeaders.set("x-pathname", req.nextUrl.pathname);
 
-	if (!searchCookieId) {
-		const cookieId = createId();
-		cookiesStore.set({ name: "search-cookie-id", value: cookieId });
-	}
-
-	const redirectResponse = await getRedirect();
+	const redirects = await getRedirect();
 
 	const redirectLocal = REDIRECT_ROUTES.find(
 		(r) => nextUrl.pathname === r.FromUrl,
 	);
 
-	if (!redirectResponse.ok)
-		console.error(
-			"[Middleware] Erro ao buscar redirects:",
-			redirectResponse.message,
-		);
+	if (!redirects.ok)
+		console.error("[Middleware] Erro ao buscar redirects:", redirects.message);
 
-	const redirect = redirectResponse.ok
-		? redirectResponse.data?.find((r) => nextUrl.pathname === r.FromUrl)
+	const redirect = redirects.ok
+		? redirects.data?.find((r) => nextUrl.pathname === r.FromUrl)
 		: null;
 
 	const isPrivateRoute = PROTECTED_ROUTES.includes(nextUrl.pathname);

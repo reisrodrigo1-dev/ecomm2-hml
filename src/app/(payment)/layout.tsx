@@ -1,11 +1,11 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import type { ReactNode } from "react";
 import { CheckoutHeader } from "@/components/checkout/checkout-header";
 import { CheckoutSteps } from "@/components/checkout/checkout-steps";
 import { PaymentCard } from "@/components/payment/payment-card";
 import { PaymentSuccessModal } from "@/components/payment/payment-success/payment-success-modal";
 import { fetchCartItems } from "@/services/service-cart";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
 
 interface LayoutProps {
 	children: ReactNode;
@@ -29,7 +29,7 @@ export default async function Layout({ children }: LayoutProps) {
 				<CheckoutHeader />
 				<div>{children}</div>
 			</div>
-			<div className="col sticky top-25 w-full flex-1 items-center md:w-auto md:items-end ">
+			<div className="col sticky top-25 w-full flex-1 items-center md:w-auto md:items-end">
 				{!isMobile && <CheckoutSteps />}
 				<PaymentCard />
 			</div>

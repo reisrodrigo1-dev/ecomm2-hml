@@ -11,7 +11,11 @@ import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Skeleton } from "@/components/ui/skeleton";
-import { buyButtonText, colorMap } from "@/constants/products-data";
+import {
+	buyButtonText,
+	colorMap,
+	productGroup,
+} from "@/constants/products-data";
 import { useAddCartItem } from "@/hooks/handle-add-to-cart";
 import { cn } from "@/lib/utils";
 
@@ -22,9 +26,6 @@ interface ProductCardProps {
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
 	const { mutate: handleAddToCart, isPending } = useAddCartItem();
-
-	// const routePrefix =
-	// 	categoryUrlKeysMap[product.ApiEcommerceFrontEndTypes] || "default";
 
 	const route = `/produto/${product.URLKey}`;
 
@@ -39,6 +40,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			)}
 		>
 			<DiscountBadge
+				isPmg={product.ProductGroupId === productGroup.PMG}
 				price={product.Price}
 				specialPrice={product.SpecialPrice}
 				className="absolute top-2 left-2 z-10 m-1 shadow-md"

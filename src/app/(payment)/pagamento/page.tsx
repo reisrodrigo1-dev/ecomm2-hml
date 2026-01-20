@@ -1,4 +1,7 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
+import { useForm } from "react-hook-form";
 import { TypeSelector } from "@/components/checkout/checkout-type-selector";
 import { BilletAddressWrapper } from "@/components/form/billet-address-wrapper";
 import { CreditCardFieldsWrapper } from "@/components/form/credit-card-fields-wrapper";
@@ -10,10 +13,6 @@ import {
 	checkoutSchema,
 } from "@/lib/checkout-validation";
 import { useCoupon } from "@/store/coupon-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { BarcodeIcon, CreditCardIcon } from "@phosphor-icons/react/dist/ssr";
-
-import { useForm } from "react-hook-form";
 
 export default function CheckoutPage() {
 	const { data: res } = useFetchCart();
@@ -107,7 +106,7 @@ export default function CheckoutPage() {
 					</div>
 				)}
 				<CreditCardFieldsWrapper form={form} />
-				<BilletAddressWrapper form={form} />
+				{false && <BilletAddressWrapper form={form} />}
 			</form>
 		</Form>
 	);

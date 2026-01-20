@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 // import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const PromoBar = () => {
+	const pathname = usePathname();
 	const startDate = new Date("2025-12-13T00:01:01");
 	const now = new Date();
+
+	// Não mostrar na página ano-novo
+	if (pathname === "/ano-novo") return null;
 
 	// const [timeLeft, setTimeLeft] = useState({
 	// 	days: 0,
@@ -51,11 +56,10 @@ const PromoBar = () => {
 	return (
 		<div className="relative bg-linear-to-r/srgb from-[#9a121c] to-[#11868e] px-4 py-3 text-center text-white">
 			<div className="flex flex-col items-center justify-center gap-4 md:flex-row">
-				<span className="font-bold text-lg">INICIO IMEDIATO!</span>
+				{/* <span className="font-bold text-lg">INICIO IMEDIATO!</span>
 				<span className="text-sm md:text-base">
-					Você está a uma matrícula de assumir o controle da sua aprovação! 2ª
-					FASE OAB 45
-				</span>
+				Você está a uma matrícula de assumir o controle da sua aprovação! 2ª FASE OAB 45
+				</span> */}
 				{/* <div className="flex gap-2 text-sm">
 					<span>{timeLeft.days}d</span>
 					<span>{timeLeft.hours}h</span>

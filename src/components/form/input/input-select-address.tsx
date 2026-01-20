@@ -1,4 +1,7 @@
 "use client";
+import { SelectValue } from "@radix-ui/react-select";
+import { useQuery } from "@tanstack/react-query";
+import type { Control, Path } from "react-hook-form";
 import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
 import {
@@ -9,9 +12,6 @@ import {
 } from "@/components/ui/select";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { getAddress } from "@/services/service-address";
-import { SelectValue } from "@radix-ui/react-select";
-import { useQuery } from "@tanstack/react-query";
-import type { Control, Path } from "react-hook-form";
 
 interface InputSelectAddressProps {
 	control: Control<TCheckoutSchema>;
@@ -24,8 +24,6 @@ const InputSelectAddress = ({
 	control,
 	name,
 	className,
-	label,
-	placeholder,
 }: InputSelectAddressProps) => {
 	const {
 		data: addresses,

@@ -18,6 +18,7 @@ import {
 	FormItem,
 	FormLabel,
 } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 import {
 	type FilterSchema,
 	filterValidation,
@@ -26,18 +27,20 @@ import {
 const PRODUCTS_PER_PAGE = 6; // Definir quantos produtos por página
 
 export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
-	const [attProducts, posProducts, stepProducts] = items;
+	const [posProducts, attProducts, stepProducts] = items;
 	const [currentPage, setCurrentPage] = useState(1);
 
 	const [products] = useState([
-		{ ...categoriesFilter[0], qty: attProducts.length, products: attProducts },
-		{ ...categoriesFilter[1], qty: posProducts.length, products: posProducts },
+		{ ...categoriesFilter[0], qty: posProducts.length, products: posProducts },
+		{ ...categoriesFilter[1], qty: attProducts.length, products: attProducts },
 		{
 			...categoriesFilter[2],
 			qty: stepProducts.length,
 			products: stepProducts,
 		},
 	]);
+
+	console.log('Produtos recebidos:', { pos: posProducts.length, att: attProducts.length, steps: stepProducts.length });
 
 	const form = useForm<FilterSchema>({
 		resolver: zodResolver(filterValidation),
@@ -49,6 +52,7 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 				...sub,
 				selected: false,
 			})),
+			search: "",
 		},
 	});
 
@@ -86,8 +90,10 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 		.watch("subcategories")
 		.filter((sub) => sub.selected);
 
+	const searchTerm = form.watch("search") || "";
+
 	const filteredProducts = useMemo(() => {
-		return (
+		const result = (
 			products
 				// Filtra pelas categorias selecionadas ou mostra todas se nenhuma estiver selecionada
 				.filter(
@@ -105,19 +111,22 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 									return true;
 								}
 
-								// Verifica se qualquer categoria do produto corresponde a uma subcategoria selecionada
-								return product.Categories.some((category) =>
-									selectedSubcategories.some((sub) =>
-										category.CategoryName.toLocaleLowerCase().includes(
-											sub.value.toLowerCase(),
-										),
-									),
+								// Verifica se o nome do produto inclui qualquer subcategoria selecionada
+								return selectedSubcategories.some((sub) =>
+									product.Name.toLowerCase().includes(sub.value.toLowerCase()),
 								);
+							})
+							// Filtra pelo termo de busca no nome do produto
+							.filter((product) => {
+								if (!searchTerm) return true;
+								return product.Name.toLowerCase().includes(searchTerm.toLowerCase());
 							})
 					);
 				})
 		);
-	}, [products, selectedCategories, selectedSubcategories]);
+		console.log('filteredProducts length:', result.length, 'selectedCategories:', selectedCategories.map(c => c.value), 'selectedSubcategories:', selectedSubcategories.map(s => s.value), 'searchTerm:', searchTerm);
+		return result;
+	}, [products, selectedCategories, selectedSubcategories, searchTerm]);
 
 	// Calculando o total de páginas
 	const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
@@ -136,6 +145,28 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 			<div className="flex w-full items-start justify-center gap-20">
 				<section className="w-1/6">
 					<Form {...form}>
+						<div className="mb-4">
+							<FormField
+								control={form.control}
+								name="search"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="text-white">Buscar por nome</FormLabel>
+										<FormControl>
+											<Input
+												placeholder="Digite o nome do produto..."
+												className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+												{...field}
+												onChange={(e) => {
+													field.onChange(e);
+													setCurrentPage(1); // Resetar página ao buscar
+												}}
+											/>
+										</FormControl>
+									</FormItem>
+								)}
+							/>
+						</div>
 						<div className="mb-4 flex flex-col gap-2">
 							{products.map((item) => (
 								<FormField

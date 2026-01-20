@@ -73,7 +73,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 				<div className="flex flex-wrap justify-center gap-5 gap-y-10 md:justify-start">
 					{products.map((item) => (
 						<div
-							className="max-h-[380px]"
+							className="max-h-95"
 							key={item.ProductId}
 						>
 							<ProductCard product={item} />

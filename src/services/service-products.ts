@@ -1,12 +1,11 @@
 "use server";
 
+import { cookies } from "next/headers";
+import { cache } from "react";
 import type { CategoryIds } from "@/constants/categories-data";
 import { api } from "@/lib/api";
 import { removeDuplicateProducts } from "@/lib/utils";
-
 import serviceSession from "@/services/service-session";
-import { cookies } from "next/headers";
-import { cache } from "react";
 
 const getProducts = async (id: CategoryIds) =>
 	await api.get<ProductList[]>(

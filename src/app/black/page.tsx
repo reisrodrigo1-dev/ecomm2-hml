@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { CategoryIds } from "@/constants/categories-data";
 
 export const metadata: Metadata = {
-	title: "Promoções de Novembro - Ofertas Especiais em Cursos Jurídicos",
+	title: "Promoções de Dezembro - Ofertas Especiais em Cursos Jurídicos",
 	description:
 		"Aproveite todo o mês de novembro com ofertas especiais em cursos preparatórios para OAB, Pós-Graduação e Concursos Públicos. Categorias Diamante, Ouro, Prata e Bronze com descontos exclusivos!",
 };
@@ -65,9 +65,18 @@ function getNovemberProgress() {
 		dayInCurrentWeek = 1;
 		weekDays = 1;
 		progressPercentage = (dayOfMonth / 30) * 100;
+	} else if (dayOfMonth == 28) {
+		// SUPERBLACK: Dia 28 (28/11)
+		weekNumber = 4;
+		dayInCurrentWeek = 1;
+		weekDays = 1;
+		progressPercentage = (dayOfMonth / 30) * 100;
 	} else if (dayOfMonth >= 22 && dayOfMonth <= 30) {
 		// Semana BRONZE: Dias 22-27, 29-30 (22 à 30/11 exceto 28)
+		// Semana BRONZE: Dias 22-27, 29-30 (22 à 30/11 exceto 28)
 		weekNumber = 3;
+		dayInCurrentWeek = dayOfMonth <= 27 ? dayOfMonth - 21 : dayOfMonth - 22; // adjust for the missing day
+		weekDays = 9; // still 9 days total
 		dayInCurrentWeek = dayOfMonth <= 27 ? dayOfMonth - 21 : dayOfMonth - 22; // adjust for the missing day
 		weekDays = 9; // still 9 days total
 		progressPercentage = (dayOfMonth / 30) * 100;
@@ -115,6 +124,13 @@ function getNovemberProgress() {
 			icon: "⭐",
 			image: "/icons/bron.png",
 		},
+		{
+			name: "SUPER BLACK",
+			color: "from-red-600 to-black",
+			bgColor: "bg-red-600",
+			icon: "⭐",
+			image: "/icons/bron.png",
+		},
 	];
 
 	return {
@@ -134,6 +150,7 @@ const categories = [
 		name: "Pós-Graduação",
 		urlKey: "Pos-Graduacao",
 		categoryId: CategoryIds.POS_CURSOS,
+		categoryId: CategoryIds.POS_CURSOS,
 	},
 	{ name: "OAB 1ª Fase", urlKey: "OAB-1-Fase", categoryId: CategoryIds.OAB },
 	{ name: "OAB 2ª Fase", urlKey: "OAB-2-Fase", categoryId: CategoryIds.OAB_2 },
@@ -145,6 +162,7 @@ const categories = [
 	{
 		name: "Atualizações e Práticas",
 		urlKey: "atualizacao-e-pratica",
+		categoryId: CategoryIds.PRACT_BLACK,
 		categoryId: CategoryIds.PRACT_BLACK,
 	},
 ];
@@ -204,7 +222,10 @@ export default function BlackFridayPage() {
 			className="col w-full items-center relative"
 			style={{
 				backgroundColor: "#121212",
+			style={{
+				backgroundColor: "#121212",
 				scrollBehavior: "smooth",
+				scrollPaddingTop: "100px", // Compensa header mobile
 				scrollPaddingTop: "100px", // Compensa header mobile
 			}}
 		>
@@ -287,6 +308,35 @@ export default function BlackFridayPage() {
 								primeiro garante o melhor valor!
 							</p>
 						)}
+						{progressData.tierName === "SUPER BLACK" ? (
+							<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
+								<span className="text-red-500">DIA ÚNICO SUPER BLACK</span>
+								<br />
+								<span className="text-white">COM SUPER DESCONTOS!</span>
+								<br />
+								<span className="text-red-400">Aproveite agora!</span>
+							</h2>
+						) : (
+							<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
+								<span className="text-red-500">Quem chega primeiro</span>
+								<br />
+								<span className="text-white">garante a melhor condição.</span>
+								<br />
+								<span className="text-red-400">Matricule-se!</span>
+							</h2>
+						)}
+
+						{progressData.tierName === "SUPER BLACK" ? (
+							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
+								Hoje, 28 de novembro, é o dia único de novembro com super
+								descontos. Não perca essa oportunidade exclusiva!
+							</p>
+						) : (
+							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
+								Durante o mês de novembro, os preços mudam — e só quem age
+								primeiro garante o melhor valor!
+							</p>
+						)}
 
 						{/* Informações das Semanas */}
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
@@ -333,6 +383,8 @@ export default function BlackFridayPage() {
 
 						<div className="bg-red-900/30 border border-red-500/50 rounded-lg p-4 md:p-6">
 							<p className="text-red-300 font-bold text-base md:text-lg">
+								No mês de dezembro, os preços voltam ao normal, não perca as
+								oportunidades!
 								No mês de dezembro, os preços voltam ao normal, não perca as
 								oportunidades!
 							</p>
@@ -383,6 +435,7 @@ export default function BlackFridayPage() {
 							</div>
 						</div>
 
+						<div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs md:text-sm text-gray-300 mb-4">
 						<div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs md:text-sm text-gray-300 mb-4">
 							{progressData.allTiers?.map((tier, index) => (
 								<div
@@ -483,6 +536,8 @@ export default function BlackFridayPage() {
 					<div className="text-xs">Ofertas limitadas!</div>
 				</div>
 			</div>
+
+			<WheelClient />
 
 			<WheelClient />
 		</div>

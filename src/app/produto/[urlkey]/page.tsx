@@ -7,12 +7,14 @@ import { CourseAttributes } from "@/components/pages/attributes/course-attribute
 import { ProductAbout } from "@/components/product/about/product-about";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
+import { ProductPmgOptions } from "@/components/product/pmg-options/product-pmg-options";
 import { RecomendationCard } from "@/components/recomendation/recomendation-card";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { FrontendType } from "@/constants/categories-data";
 import { productsInfo } from "@/constants/common/commom-products-data";
 import { recommendedCards } from "@/constants/oab2/oab2-data";
+import { isPmg } from "@/lib/utils";
 import { getSingleProductBySlug } from "@/services/service-products";
 
 const getProduct = cache(
@@ -27,13 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { urlkey } = await params;
 
-	const { ok, data: product } = await getProduct({ urlkey });
-
-	if (!ok)
-		return {
-			title: "Produto não existe",
-			description: "Produto não existe",
-		};
+	const product = await getProduct({ urlkey });
 
 	return {
 		title: product.MetaTitle ?? product.Name,
@@ -48,9 +44,9 @@ export default async function PageProduct({
 }) {
 	const { urlkey } = await params;
 
-	const { ok, data: product } = await getProduct({ urlkey });
+	const product = await getProduct({ urlkey });
 
-	if (!ok) return redirect("/");
+	if (!product) return redirect("/");
 
 	const coordinator = product.CoordinatorName?.split(" ") || [];
 
@@ -66,6 +62,8 @@ export default async function PageProduct({
 		return item;
 	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
 
+	const pmg = isPmg(product);
+
 	return (
 		<div className="col w-full items-center">
 			<ProductHeader items={product} />
@@ -74,8 +72,15 @@ export default async function PageProduct({
 					<ProductCardFloating product={product} />
 				</div>
 				<div className="col w-auto gap-5">
+					{pmg && (
+						<p className="text-start text-muted-foreground text-xs">
+							* A porcentagem de desconto poderá variar conforme a modalidade de
+							curso selecionado no momento da escolha.
+						</p>
+					)}
 					<section className="col center justify-start gap-10 md:items-start">
 						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
+						{pmg && <ProductPmgOptions children={product.Children} />}
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead
