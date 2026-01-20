@@ -1,3 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
+import { toast } from "sonner";
 import {
 	calculateDiscount,
 	getEffectivePrice,
@@ -5,9 +8,6 @@ import {
 } from "@/lib/cart-utils";
 import { fetchCartItems } from "@/services/client/service-cart-client";
 import { useCoupon } from "@/store/coupon-store";
-import { useQuery } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
-import { toast } from "sonner";
 
 const useFetchCart = () => {
 	const { isPixSelected, DiscountAmount, pixDiscountPercentage } = useCoupon();
@@ -48,10 +48,8 @@ const useFetchCart = () => {
 		queryFn: async () => {
 			const { data } = session;
 			const fetchedProducts = await fetchCartItems({
-				// biome-ignore lint/style/noNonNullAssertion: <explanation>
-				customerId: data?.user.CustomerId!,
-				// biome-ignore lint/style/noNonNullAssertion: <explanation>
-				token: data?.user.Token!,
+				customerId: data?.user.CustomerId,
+				token: data?.user.Token,
 			});
 
 			if (!fetchedProducts.ok) {
@@ -59,9 +57,7 @@ const useFetchCart = () => {
 				return defaultErrorData;
 			}
 
-			if (!fetchedProducts?.data?.Products?.length) {
-				return defaultErrorData;
-			}
+			if (!fetchedProducts?.data?.Products?.length) return defaultErrorData;
 
 			const processedProducts = fetchedProducts.data.Products.map((item) =>
 				processProduct({ ...item, qty: 1 }),

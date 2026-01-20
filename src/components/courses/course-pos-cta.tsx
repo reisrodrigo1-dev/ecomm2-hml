@@ -1,11 +1,11 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
 import { Spinner } from "@/components/special/spinner";
 import { Typewriter } from "@/components/special/typewriter";
 import { Button } from "@/components/ui/button";
 import { buyButtonText } from "@/constants/products-data";
-import { useAddCartItem } from "@/hooks/handle-add-to-cart";
-import Image from "next/image";
-import Link from "next/link";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 
 interface CoursePosCtaProps {}
 

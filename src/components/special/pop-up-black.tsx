@@ -1,4 +1,6 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
 	Dialog,
@@ -7,8 +9,6 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import { eventStore } from "@/store/event-popup-store";
-import Image from "next/image";
-import Link from "next/link";
 
 interface PopUpBlackProps {}
 

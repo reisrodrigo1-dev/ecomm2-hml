@@ -20,7 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
-import { useAddCartItem } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 import { cn, priceBr, selectPmg } from "@/lib/utils";
 import { useProductTree } from "@/store/product-tree-store";
 import type { ProductChildren } from "@/types/product-children";

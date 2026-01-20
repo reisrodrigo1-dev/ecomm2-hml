@@ -8,8 +8,8 @@ import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
-import { useAddressDetails } from "@/hooks/handle-address-details";
 import { useRegisterAddress } from "@/hooks/mutation/handle-register-address";
+import { useAddressDetails } from "@/hooks/query/handle-address-details";
 import { formatCEP } from "@/lib/formatters";
 import {
 	type TRegisterAddressValidation,

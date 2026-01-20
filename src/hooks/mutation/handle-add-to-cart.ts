@@ -1,3 +1,8 @@
+import { sendGTMEvent } from "@next/third-parties/google";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { toast } from "sonner";
 import { CartError } from "@/errors";
 import { useCartData } from "@/hooks/handle-fetch-cart";
 import { isPmg } from "@/lib/utils";
@@ -5,11 +10,6 @@ import { addCartItemService } from "@/services/service-cart";
 import { getSingleProductBySlug } from "@/services/service-products";
 import { useModal } from "@/store/modal-store";
 import { useProductTree } from "@/store/product-tree-store";
-import { sendGTMEvent } from "@next/third-parties/google";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 
 interface AddToCartParams {
 	URLKey: string;

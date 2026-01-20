@@ -3,7 +3,7 @@ import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
 import { Sku } from "@/components/SKU/sku";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
-import { useAddCartItem } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 import { priceBr } from "@/lib/utils";
 
 interface ProductCardFloatingProps {

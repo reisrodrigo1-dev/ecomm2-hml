@@ -16,7 +16,7 @@ import {
 	colorMap,
 	productGroup,
 } from "@/constants/products-data";
-import { useAddCartItem } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 import { cn } from "@/lib/utils";
 
 interface ProductCardProps {
