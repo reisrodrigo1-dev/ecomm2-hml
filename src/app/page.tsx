@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
@@ -7,7 +8,6 @@ import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { categoriesHome } from "@/constants/home/home-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Início",
@@ -38,7 +38,7 @@ export default async function Home() {
 				<h2 className="font-bold text-4xl text-muted-foreground">
 					Motivos para aderir
 				</h2>
-				<div className="col w-full flex-wrap items-center justify-center gap-2 sm:flex-row sm:justify-between">
+				<div className="col w-full justify-center gap-2 sm:flex-row sm:gap-5">
 					{motivesToBuy.map((item) => (
 						<MotivesToBuyCard
 							title={item.title}
