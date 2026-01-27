@@ -245,6 +245,70 @@ const ProductSelectionSection: React.FC = () => {
 
   return (
     <section className="bg-slate-50 py-16 px-4">
+      <style>{`
+        @keyframes fadeInScale {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        
+        @keyframes slideInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        @keyframes slideInRight {
+          from {
+            opacity: 0;
+            transform: translateX(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+        
+        @keyframes pulse-button {
+          0%, 100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.05);
+          }
+        }
+        
+        .animate-products {
+          animation: fadeInScale 0.5s ease-out;
+        }
+        
+        .animate-authority {
+          animation: fadeInScale 0.6s ease-out 0.1s both;
+        }
+        
+        .button-selected {
+          animation: pulse-button 0.4s ease-out;
+        }
+        
+        .modality-button {
+          transition: all 0.3s ease-out;
+        }
+        
+        .modality-button:active {
+          animation: pulse-button 0.3s ease-out;
+        }
+      `}</style>
+      
       <div className="max-w-7xl mx-auto">
         {/* Exam Selector */}
         <div className="mb-8 text-center">
@@ -256,10 +320,10 @@ const ProductSelectionSection: React.FC = () => {
               <button
                 key={exam.id}
                 onClick={() => setSelectedExam(exam.id)}
-                className={`px-6 py-3 rounded-full font-semibold transition-colors ${
+                className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
                   selectedExam === exam.id
-                    ? 'bg-red-600 text-white'
-                    : 'bg-white text-slate-700 border-2 border-slate-200 hover:border-red-600'
+                    ? 'bg-red-600 text-white shadow-lg button-selected'
+                    : 'bg-white text-slate-700 border-2 border-slate-200 hover:border-red-600 hover:shadow-md'
                 }`}
               >
                 {exam.label}
@@ -269,18 +333,18 @@ const ProductSelectionSection: React.FC = () => {
         </div>
 
         {/* Course Features */}
-        <div className="bg-white rounded-2xl p-8 mb-8 border border-slate-200">
+        <div className="bg-white rounded-2xl p-8 mb-8 border border-slate-200 animate-authority">
           <h3 className="text-xl font-bold text-slate-900 mb-6 text-center">Quando o assunto é OAB, nós dominamos</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
+            <div className="text-center hover:scale-105 transition-transform duration-300">
               <div className="text-4xl font-bold text-red-600 mb-2">+85.000</div>
               <div className="text-sm text-slate-600">APROVADOS NA OAB</div>
             </div>
-            <div className="text-center">
+            <div className="text-center hover:scale-105 transition-transform duration-300">
               <div className="text-4xl font-bold text-red-600 mb-2">+7 anos</div>
               <div className="text-sm text-slate-600">TRABALHANDO COM O EXAME DA ORDEM</div>
             </div>
-            <div className="text-center">
+            <div className="text-center hover:scale-105 transition-transform duration-300">
               <div className="text-4xl font-bold text-red-600 mb-2">+120 mil</div>
               <div className="text-sm text-slate-600">LIVROS VENDIDOS PELA EDITORA JUSPODIVM</div>
             </div>
@@ -294,10 +358,10 @@ const ProductSelectionSection: React.FC = () => {
             <button
               key={modality.id}
               onClick={() => setSelectedModality(modality.id)}
-              className={`px-6 py-3 rounded-full font-semibold transition-colors ${
+              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 modality-button ${
                 selectedModality === modality.id
-                  ? 'bg-red-600 text-white'
-                  : 'bg-white text-slate-700 border-2 border-slate-200 hover:border-red-600'
+                  ? 'bg-red-600 text-white shadow-lg button-selected'
+                  : 'bg-white text-slate-700 border-2 border-slate-200 hover:border-red-600 hover:shadow-md'
               }`}
             >
               {modality.label}
@@ -318,13 +382,19 @@ const ProductSelectionSection: React.FC = () => {
             ];
 
             return (
-            <div key={product.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+            <div 
+              key={product.id} 
+              className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-xl hover:scale-105 transition-all duration-300 animate-products"
+              style={{
+                animationDelay: `${index * 0.1}s`
+              }}
+            >
               {/* Header */}
               <div className="mb-4">
                 <div className="flex items-start justify-between mb-2">
                   <h3 className="font-bold text-slate-900 text-sm flex-1">{product.title}</h3>
                   <div className="text-right flex-shrink-0 ml-2">
-                    <div className="inline-block bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold">
+                    <div className="inline-block bg-red-100 text-red-600 px-2 py-1 rounded text-xs font-bold animate-pulse">
                       -{product.discount}%
                     </div>
                   </div>
@@ -339,7 +409,7 @@ const ProductSelectionSection: React.FC = () => {
                 <p className="text-xs font-semibold text-slate-900 mb-3">O que você encontra:</p>
                 <div className="grid grid-cols-2 gap-2">
                   {productFeatures.map((feature, idx) => (
-                    <div key={idx} className="text-center">
+                    <div key={idx} className="text-center hover:scale-110 transition-transform duration-200">
                       <div className="text-lg font-bold text-red-600">{feature.value}</div>
                       <div className="text-xs text-slate-600">{feature.label}</div>
                     </div>
@@ -369,7 +439,7 @@ const ProductSelectionSection: React.FC = () => {
               </div>
 
               {/* CTA Button */}
-              <button className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors text-sm">
+              <button className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 hover:shadow-lg active:scale-95 text-sm">
                 Garantir Matrícula
               </button>
             </div>
@@ -378,13 +448,13 @@ const ProductSelectionSection: React.FC = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center bg-white rounded-2xl p-8 border border-slate-200">
+        <div className="text-center bg-white rounded-2xl p-8 border border-slate-200 animate-products" style={{ animationDelay: '0.3s' }}>
           <p className="text-slate-700 text-lg mb-4">
             Antecipe-se, organize seus estudos desde já e assegure o seu melhor desempenho na 1ª fase com confiança.
           </p>
           <div className="flex justify-center gap-1 mb-4">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+              <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400 hover:scale-125 transition-transform duration-200" style={{ transitionDelay: `${i * 0.1}s` }} />
             ))}
           </div>
           <p className="text-sm text-slate-600">
