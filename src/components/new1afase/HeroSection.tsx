@@ -8,7 +8,7 @@ const HeroSection: React.FC = () => {
         @keyframes slideInDown {
           from {
             opacity: 0;
-            transform: translateY(-30px);
+            transform: translateY(-30px); 
           }
           to {
             opacity: 1;
