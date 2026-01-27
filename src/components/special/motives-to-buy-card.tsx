@@ -5,10 +5,8 @@ interface MotivesToBuyCardProps {
 
 const MotivesToBuyCard = ({ content, title }: MotivesToBuyCardProps) => {
 	return (
-		<div className="col aspect-square max-w-[260px] items-center justify-center gap-5 rounded-4xl border border-muted bg-accent p-6">
-			<h2 className="text-center font-black text-muted-foreground text-xl">
-				{title}
-			</h2>
+		<div className="col aspect-square max-w-65 items-center justify-center gap-5 rounded-4xl border border-muted bg-accent p-6">
+			<h2 className="text-center font-black text-white text-xl">{title}</h2>
 			<p className="text-justify font-light text-sm">{content}</p>
 		</div>
 	);
