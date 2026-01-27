@@ -5,9 +5,16 @@ interface MotivesToBuyCardProps {
 
 const MotivesToBuyCard = ({ content, title }: MotivesToBuyCardProps) => {
 	return (
-		<div className="col aspect-square max-w-65 items-center justify-center gap-5 rounded-4xl border border-muted bg-accent p-6">
-			<h2 className="text-center font-black text-white text-xl">{title}</h2>
-			<p className="text-justify font-light text-sm">{content}</p>
+		<div className="col w-37 gap-2 rounded-lg border border-muted bg-accent p-3">
+			<div className="relative">
+				<span className="-top-5 -left-3 absolute z-10 pl-0.5 font-bold text-3xl">
+					□
+				</span>
+				<h2 className="relative z-30 bg-red-800 p-2 text-center font-black text-white text-xl">
+					{title}
+				</h2>
+			</div>
+			<p className="text-center font-semibold text-lg">{content}</p>
 		</div>
 	);
 };
