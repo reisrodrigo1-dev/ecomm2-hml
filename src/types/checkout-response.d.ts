@@ -1,4 +1,4 @@
-interface OpenPixResponse {
+interface CheckoutResponse {
 	OrderId: number;
 	PaymentLink?: string | null;
 	QrCodeImage?: string | null;

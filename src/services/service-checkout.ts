@@ -7,7 +7,7 @@ const PAYMENT_BRAIN_TREE_ID = 2;
 
 interface IPaymentResponse {
 	error?: string | null;
-	data?: OpenPixResponse | null;
+	data?: CheckoutResponse | null;
 }
 
 const paymentService = async ({

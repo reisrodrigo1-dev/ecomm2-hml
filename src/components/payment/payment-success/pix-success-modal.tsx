@@ -12,7 +12,7 @@ import { ArrowLeft, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 
-type DataRequest = OpenPixResponse & { frontendType: FrontendType };
+type DataRequest = CheckoutResponse & { frontendType: FrontendType };
 
 interface PixModalProps {
 	open: boolean;

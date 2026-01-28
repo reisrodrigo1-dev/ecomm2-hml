@@ -12,7 +12,7 @@ import { FrontendType } from "@/constants/categories-data";
 import { ArrowLeft, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
-type DataRequest = OpenPixResponse & { frontendType: FrontendType };
+type DataRequest = CheckoutResponse & { frontendType: FrontendType };
 
 interface FreeModalProps {
 	open: boolean;
