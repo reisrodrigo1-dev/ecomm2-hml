@@ -4,7 +4,7 @@ const motivesToBuy: { title: string; content: string }[] = [
 		content: "de aprovação no último exame da OAB",
 	},
 	{
-		title: "+160 mil",
+		title: "+180 mil",
 		content: "alunos já estudaram na nossa plataforma",
 	},
 	{

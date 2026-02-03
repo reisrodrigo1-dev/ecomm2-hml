@@ -344,10 +344,6 @@ const ProductSelectionSection: React.FC = () => {
               <div className="text-4xl font-bold text-red-600 mb-2">+7 anos</div>
               <div className="text-sm text-slate-600">TRABALHANDO COM O EXAME DA ORDEM</div>
             </div>
-            <div className="text-center hover:scale-105 transition-transform duration-300">
-              <div className="text-4xl font-bold text-red-600 mb-2">+120 mil</div>
-              <div className="text-sm text-slate-600">LIVROS VENDIDOS PELA EDITORA JUSPODIVM</div>
-            </div>
           </div>
         </div>
 

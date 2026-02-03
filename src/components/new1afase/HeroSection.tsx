@@ -99,11 +99,12 @@ const HeroSection: React.FC = () => {
         <button className="bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-8 rounded-full text-lg mb-12 transition-all duration-300 hover-scale animate-slide-in-up-delay hover:shadow-lg">
           Garantir Vaga Agora
         </button>
+        {/* Dashboard Mockup - comentado
         <div className="bg-gray-200 rounded-2xl shadow-xl p-8 max-w-2xl mx-auto animate-float">
           <p className="text-slate-500">Plataforma MeuCurso - Dashboard Mockup</p>
-          {/* Placeholder for MeuCurso platform mockup */}
           <div className="bg-gray-300 h-64 rounded-lg mt-4 hover-scale"></div>
         </div>
+        */}
       </div>
     </section>
   );
