@@ -127,7 +127,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 								{priceBr(product.Price)}
 							</p>
 							<p className="text-xl font-semibold text-slate-700">
-								ou em 12x de <span className="font-bold text-red-600">{priceBr(product.SpecialPrice / 12)}</span>
+								12x de <span className="font-bold text-red-600">{priceBr(product.SpecialPrice / 12)}</span>
 							</p>
 							<p className="text-lg font-semibold text-slate-900">
 								{priceBr(product.SpecialPrice)}
