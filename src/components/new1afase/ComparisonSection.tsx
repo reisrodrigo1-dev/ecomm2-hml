@@ -9,7 +9,6 @@ const ComparisonSection: React.FC = () => {
   ];
 
   const meucurso = [
-    'Inteligência Artificial (BIPE)',
     'Rota de Estudo Individual',
     'Corpo Docente de Referência',
     'Simulados com Diagnóstico'
