@@ -1,13 +1,23 @@
 import {
+	EnvelopeIcon,
+	PhoneIcon,
+	VoicemailIcon,
+	WhatsappLogoIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
 	HelpAccordion,
 	HelpAccordionItem,
 } from "@/components/help/help-accordion";
 import { HelpCard } from "@/components/help/help-card";
 import { Separator } from "@/components/ui/separator";
-import { address, attendants, contacts, faqArray } from "@/constants/help-data";
-import { Envelope, Phone, Voicemail } from "@phosphor-icons/react/dist/ssr";
-import type { Metadata } from "next";
-import Link from "next/link";
+import {
+	address,
+	attendants,
+	faqArray,
+	institutional,
+} from "@/constants/help-data";
 
 export const dynamic = "force-static";
 
@@ -38,71 +48,121 @@ export default async function CentralDeAjudaPage() {
 					</div>
 				</div>
 				<div className="col gap-10 md:flex-row">
-					<HelpCard title="Contato">
-						<div className="col gap-3 [&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:underline [&_svg]:text-accent-primary">
+					<HelpCard title="Atendimento Online">
+						<div className="col gap-3 [&_a]:flex [&_a]:items-center [&_a]:gap-2">
 							<Link
 								target="_blank"
-								href={`mailto:${contacts.ouvidoria}`}
+								href={attendants.online.whatsapp.contact}
 							>
-								<Voicemail
+								<WhatsappLogoIcon
 									weight="light"
+									color="green"
 									size={24}
 								/>
-								{""}
-								{contacts.ouvidoria}
+								{attendants.online.whatsapp.text}
 							</Link>
 							<Link
 								target="_blank"
-								href={`mailto:${contacts.email}`}
+								href={attendants.online.email.contact}
+								className="underline"
 							>
-								<Envelope
+								<EnvelopeIcon
 									weight="light"
+									className="fill-accent-primary"
 									size={24}
 								/>{" "}
-								{contacts.email}
+								{attendants.online.email.text}
 							</Link>
 							<Link
 								target="_blank"
-								href={`tel:${contacts.tel.value}`}
+								href={attendants.online.tel.contact}
+								className="underline"
 							>
-								<Phone
+								<PhoneIcon
 									weight="light"
 									size={24}
 								/>
-								{contacts.tel.displayed}
+								{attendants.online.tel.text}
 							</Link>
 						</div>
 					</HelpCard>
 					<HelpCard title="Atendimento Presencial">
-						<p>{attendants.presencial.dia_util}</p>
-						<p>{attendants.presencial.other}</p>
-						<p>Domingo: Não há funcionamento</p>
+						<div className="text-center">
+							<p>Unidade São Paulo</p>
+							<Link
+								className="underline"
+								href={address.mapLink}
+								target="_blank"
+							>
+								Rua Luis Coelho, 340 | Consolação | São Paulo
+							</Link>
+						</div>
+						<div className="col w-full px-10 text-sm">
+							<p className="mb-5 max-w-60">
+								A loja do MeuCurso está a poucos metros das Estações do Metro
+								Consolação (linha verde) e Paulista (linha amarela).
+							</p>
+							<p>Horário de atendimento da Loja</p>
+							<p>{attendants.presencial.dia_util}</p>
+							<p>{attendants.presencial.other}</p>
+						</div>
 					</HelpCard>
-					<HelpCard title="Atendimento Online">
-						<p>{attendants.online.dia_util}</p>
-						<p>{attendants.online.other}</p>
-						<p>Domingo: Não há funcionamento</p>
-					</HelpCard>
-					<HelpCard title="Loja">
-						<p>Unidade São Paulo</p>
-						<Link
-							className="underline"
-							href={address.mapLink}
-							target="_blank"
-						>
-							Rua Luis Coelho, 340 - São Paulo
-						</Link>
+					<HelpCard
+						title="Canais Institucionais"
+						className="max-w-90"
+					>
+						<p className="text-sm">
+							Canais destinados a assuntos com a Diretoria e Coordernações,
+							Assesoria de Imprensa e Parcerias Institucionais
+						</p>
+						<div className="col gap-3 [&_a]:flex [&_a]:w-max [&_a]:items-center [&_a]:gap-2">
+							<Link
+								target="_blank"
+								href={institutional.parcerias.contact}
+							>
+								<WhatsappLogoIcon
+									weight="light"
+									color="green"
+									size={24}
+								/>
+								{institutional.parcerias.text}
+							</Link>
+
+							<Link
+								target="_blank"
+								href={institutional.pedagogic.contact}
+							>
+								<WhatsappLogoIcon
+									weight="light"
+									color="green"
+									size={24}
+								/>
+								{institutional.pedagogic.text}
+							</Link>
+							<Link
+								target="_blank"
+								className="underline"
+								href={institutional.ouvidoria.contact}
+							>
+								<VoicemailIcon
+									weight="light"
+									className="fill-accent-primary"
+									size={24}
+								/>
+								{institutional.ouvidoria.text}
+							</Link>
+						</div>
 					</HelpCard>
 				</div>
 			</div>
 			<Separator />
-			<div className="col items-center justify-center gap-10 px-4 py-20 text-center ">
+			<div className="col items-center justify-center gap-10 px-4 py-20 text-center">
 				<h2 className="font-bold text-3xl text-accent-primary">
 					FAQ
 					<Separator />
 				</h2>
 				<div>
-					<div className="w-[300px] rounded-lg bg-neutral-500/5 px-4 shadow-lg md:w-[850px] dark:bg-neutral-700/20">
+					<div className="w-75 rounded-lg bg-neutral-500/5 px-4 shadow-lg md:w-212.5 dark:bg-neutral-700/20">
 						<HelpAccordion>
 							{faqArray.map((item) => (
 								<HelpAccordionItem
