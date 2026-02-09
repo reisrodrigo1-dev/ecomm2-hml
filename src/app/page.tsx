@@ -4,6 +4,7 @@ import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
+import { PopUp } from "@/components/special/pop-up";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { categoriesHome } from "@/constants/home/home-data";
@@ -56,7 +57,7 @@ export default async function Home() {
 					ecommerce: { page_type: "home" },
 				}}
 			/>
-			{/* <PopUpBlack /> */}
+			<PopUp />
 		</div>
 	);
 }

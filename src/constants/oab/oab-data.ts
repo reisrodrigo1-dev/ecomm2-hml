@@ -118,17 +118,17 @@ const oabVideos = [
 	{
 		id: 1,
 		img: "https://campanhas.meucurso.com.br/thumb_oa1-01.jpg",
-		link: "https://youtube.com/watch?v=FK7WRfIvIxc",
+		link: "https://youtube.com/embed/FK7WRfIvIxc",
 	},
 	{
 		id: 2,
 		img: "https://campanhas.meucurso.com.br/thumb_oa1-02.jpg",
-		link: "https://www.youtube.com/watch?v=0jubwKSQmsE",
+		link: "https://www.youtube.com/embed/0jubwKSQmsE",
 	},
 	{
 		id: 3,
 		img: "https://campanhas.meucurso.com.br/thumb_oa1-03.jpg",
-		link: "https://www.youtube.com/live/PoZgX5WoBWk",
+		link: "https://www.youtube.com/embed/PoZgX5WoBWk",
 	},
 ];
 

@@ -192,7 +192,7 @@ const categories: Categories = {
 		id: CategoryIds.DESTAQUES,
 		name: "DESTAQUES",
 		urlKey: "destaques-HOME",
-		categoryUrlKey: "destaques-HOME",
+		categoryUrlKey: "",
 		colors: { primary: "bg-course-oab-primary" },
 		frontendType: 0,
 	},
