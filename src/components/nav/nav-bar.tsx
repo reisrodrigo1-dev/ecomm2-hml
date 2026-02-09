@@ -6,7 +6,9 @@ import { type ReactNode, useEffect, useState } from "react";
 
 export default function NavbarWithScroll({
 	children,
-}: { children: ReactNode }) {
+}: {
+	children: ReactNode;
+}) {
 	const [scrolled, setScrolled] = useState(false);
 	const pathname = usePathname();
 
@@ -25,7 +27,7 @@ export default function NavbarWithScroll({
 	}, []);
 
 	return (
-		<div className="relative flex justify-center">
+		<div className="relative flex justify-center z-90">
 			<AnimatePresence initial={false}>
 				{isProductPage && (
 					<motion.header
