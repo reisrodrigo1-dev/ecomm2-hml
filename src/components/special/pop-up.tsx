@@ -18,24 +18,28 @@ const PopUp = () => {
 			onOpenChange={toggleOpen}
 		>
 			<DialogContent
-				className={`h-100 gap-0 border-0 bg-[url(/popup/popup.svg)] bg-center bg-contain bg-no-repeat sm:max-w-200`}
+				className={`max-w-[95vw] min-h-[300px] sm:min-h-[400px] gap-0 border-0 bg-[url(/popup/popup.svg)] bg-center bg-contain bg-no-repeat sm:max-w-200 p-2 sm:p-8 flex flex-col`}
 			>
 				<DialogTitle hidden>PopUp Carnaval</DialogTitle>
 
-				<div className="flex justify-around self-end font-semibold text-white sm:gap-20">
+				{/* Espaço para a imagem */}
+				<div className="flex-1"></div>
+
+				{/* Botões na parte inferior */}
+				<div className="flex flex-col gap-2 sm:flex-row sm:justify-around justify-center items-center font-semibold text-white sm:gap-20 mt-4">
 					<DialogClose asChild>
 						<Button
-							size={"lg"}
-							className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-4 py-2 text-black"
+							size={"sm"}
+							className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-4 sm:py-2 text-black text-[10px] sm:text-base w-full sm:w-auto max-w-[280px] h-8 sm:h-10"
 						>
-							<Link href={"/categorias/oab-1-fase-46%C2%B0-exame"}>
+							<Link href={"/categorias/oab-1-fase-46%C2%B0-exame"} className="text-center leading-tight">
 								Compre um curso e ganhe um treino de questões!
 							</Link>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
-						<Button className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-4 py-2 text-black">
-							<Link href={"/categorias/pos-graduacao-promo"}>Pós por 999!</Link>
+						<Button className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-4 sm:py-2 text-black text-[10px] sm:text-base w-full sm:w-auto max-w-[280px] h-8 sm:h-10">
+							<Link href={"/categorias/pos-graduacao-promo"} className="text-center">Pós por 999!</Link>
 						</Button>
 					</DialogClose>
 				</div>
