@@ -30,15 +30,15 @@ const PopUp = () => {
 					<DialogClose asChild>
 						<Button
 							size={"sm"}
-							className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-4 sm:py-2 text-black text-[10px] sm:text-base w-full sm:w-auto max-w-[280px] h-8 sm:h-10"
+							className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-8 sm:py-4 text-black text-[10px] sm:text-sm w-full sm:w-auto sm:max-w-[420px] h-8 sm:h-auto sm:min-h-[60px] whitespace-normal"
 						>
-							<Link href={"/categorias/oab-1-fase-46%C2%B0-exame"} className="text-center leading-tight">
+							<Link href={"/categorias/oab-1-fase-46%C2%B0-exame"} className="text-center leading-tight block">
 								Compre um curso e ganhe um treino de questões!
 							</Link>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
-						<Button className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-4 sm:py-2 text-black text-[10px] sm:text-base w-full sm:w-auto max-w-[280px] h-8 sm:h-10">
+						<Button className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-6 sm:py-4 text-black text-[10px] sm:text-base w-full sm:w-auto sm:max-w-[180px] h-8 sm:h-auto sm:min-h-[60px]">
 							<Link href={"/categorias/pos-graduacao-promo"} className="text-center">Pós por 999!</Link>
 						</Button>
 					</DialogClose>
