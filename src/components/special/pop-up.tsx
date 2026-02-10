@@ -30,7 +30,7 @@ const PopUp = () => {
 					<DialogClose asChild>
 						<Button
 							size={"sm"}
-							className="h-8 w-full whitespace-normal rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 text-[10px] text-black sm:h-auto sm:min-h-[60px] sm:w-auto sm:max-w-[420px] sm:px-8 sm:py-4 sm:text-sm"
+							className="h-8 w-full whitespace-normal rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 text-[10px] text-black sm:h-auto sm:min-h-15 sm:w-auto sm:max-w-105 sm:px-8 sm:py-4 sm:text-sm"
 						>
 							<Link
 								href={"/categorias/oab-1-fase-46%C2%B0-exame"}
@@ -41,7 +41,7 @@ const PopUp = () => {
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
-						<Button className="h-8 w-full rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 text-[10px] text-black sm:h-auto sm:min-h-[60px] sm:w-auto sm:max-w-[180px] sm:px-6 sm:py-4 sm:text-base">
+						<Button className="h-8 w-full rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 text-[10px] text-black sm:h-auto sm:min-h-15 sm:w-auto sm:max-w-45 sm:px-6 sm:py-4 sm:text-base">
 							<Link
 								href={"/categorias/pos-graduacao-promo"}
 								className="text-center"
