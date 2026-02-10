@@ -18,7 +18,7 @@ const PopUp = () => {
 			onOpenChange={toggleOpen}
 		>
 			<DialogContent
-				className={`max-w-[95vw] min-h-[300px] sm:min-h-[400px] gap-0 border-0 bg-[url(/popup/popup.svg)] bg-center bg-contain bg-no-repeat sm:max-w-200 p-2 sm:p-8 flex flex-col`}
+				className={`flex min-h-75 max-w-[95vw] flex-col gap-0 border-0 bg-[url(/popup/popup.svg)] bg-center bg-cover bg-no-repeat p-2 sm:min-h-100 sm:max-w-200 sm:bg-contain sm:p-8`}
 			>
 				<DialogTitle hidden>PopUp Carnaval</DialogTitle>
 
@@ -26,20 +26,28 @@ const PopUp = () => {
 				<div className="flex-1"></div>
 
 				{/* Botões na parte inferior */}
-				<div className="flex flex-col gap-2 sm:flex-row sm:justify-around justify-center items-center font-semibold text-white sm:gap-20 mt-4">
+				<div className="mt-4 flex flex-col items-center justify-center gap-2 font-semibold text-white sm:flex-row sm:justify-around sm:gap-20">
 					<DialogClose asChild>
 						<Button
 							size={"sm"}
-							className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-8 sm:py-4 text-black text-[10px] sm:text-sm w-full sm:w-auto sm:max-w-[420px] h-8 sm:h-auto sm:min-h-[60px] whitespace-normal"
+							className="h-8 w-full whitespace-normal rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 text-[10px] text-black sm:h-auto sm:min-h-[60px] sm:w-auto sm:max-w-[420px] sm:px-8 sm:py-4 sm:text-sm"
 						>
-							<Link href={"/categorias/oab-1-fase-46%C2%B0-exame"} className="text-center leading-tight block">
+							<Link
+								href={"/categorias/oab-1-fase-46%C2%B0-exame"}
+								className="block text-center leading-tight"
+							>
 								Compre um curso e ganhe um treino de questões!
 							</Link>
 						</Button>
 					</DialogClose>
 					<DialogClose asChild>
-						<Button className="rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 sm:px-6 sm:py-4 text-black text-[10px] sm:text-base w-full sm:w-auto sm:max-w-[180px] h-8 sm:h-auto sm:min-h-[60px]">
-							<Link href={"/categorias/pos-graduacao-promo"} className="text-center">Pós por 999!</Link>
+						<Button className="h-8 w-full rounded-md border border-[#77530a] bg-linear-to-r from-[#77530a] via-[#ffd277] to-[#77530a] px-2 py-1 text-[10px] text-black sm:h-auto sm:min-h-[60px] sm:w-auto sm:max-w-[180px] sm:px-6 sm:py-4 sm:text-base">
+							<Link
+								href={"/categorias/pos-graduacao-promo"}
+								className="text-center"
+							>
+								Pós por 999!
+							</Link>
 						</Button>
 					</DialogClose>
 				</div>
