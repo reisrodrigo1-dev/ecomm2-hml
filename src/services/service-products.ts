@@ -13,8 +13,9 @@ const getProducts = async (id: CategoryIds): Promise<ProductList[]> => {
 		{ cacheable: "force-cache", revalidate: 3600 }, // 1 Hour
 	);
 
+	// Retorna array vazio se não há produtos, permitindo que o componente trate adequadamente
 	if (response.length <= 0)
-		throw new Error(`Categorias de produtos ${id} não foram encontrados.`);
+		return [];
 
 	return response;
 };
