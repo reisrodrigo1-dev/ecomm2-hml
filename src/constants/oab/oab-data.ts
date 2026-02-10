@@ -13,6 +13,30 @@ const categoriesOab: Categories = {
 		itemsPerView: 4,
 	},
 
+	Exame47: {
+		id: CategoryIds.OAB_EXAME_47,
+		name: "EXAME - 47",
+		categoryUrlKey: "OAB-1-Fase-47-Exame",
+		frontendType: FrontendType.OAB,
+		urlKey: "OAB",
+		colors: { primary: "bg-course-oab-primary" },
+		title: "COMECE SEUS ESTUDOS AGORA!",
+		active: true,
+		itemsPerView: 4,
+	},
+
+	Exame48: {
+		id: CategoryIds.OAB_EXAME_48,
+		name: "EXAME - 48",
+		categoryUrlKey: "OAB-1-Fase-48-Exame",
+		frontendType: FrontendType.OAB,
+		urlKey: "OAB",
+		colors: { primary: "bg-course-oab-primary" },
+		title: "COMECE SEUS ESTUDOS AGORA!",
+		active: true,
+		itemsPerView: 4,
+	},
+
 	EVENTOS: {
 		id: CategoryIds.OAB_EVENT,
 		name: "EVENTOS",

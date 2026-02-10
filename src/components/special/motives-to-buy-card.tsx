@@ -5,13 +5,17 @@ interface MotivesToBuyCardProps {
 
 const MotivesToBuyCard = ({ content, title }: MotivesToBuyCardProps) => {
 	return (
-		<div className="col w-37 gap-2 rounded-lg border border-muted bg-accent p-3">
+		<div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 min-h-[140px] w-full sm:w-auto sm:min-w-[200px]">
 			<div className="relative">
-				<h2 className="relative z-30 bg-red-800 p-2 text-center font-black text-white text-xl">
-					{title}
-				</h2>
+				<div className="bg-red-600 rounded-lg px-3 py-2 sm:px-4 sm:py-3 shadow-md">
+					<h2 className="text-center font-black text-white text-lg sm:text-xl lg:text-2xl leading-tight">
+						{title}
+					</h2>
+				</div>
 			</div>
-			<p className="text-center font-semibold text-lg">{content}</p>
+			<p className="text-center font-medium text-gray-700 text-sm sm:text-base leading-relaxed">
+				{content}
+			</p>
 		</div>
 	);
 };

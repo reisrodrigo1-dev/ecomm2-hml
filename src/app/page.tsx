@@ -36,10 +36,13 @@ export default async function Home() {
 					)}
 				</CategoryTabs>
 
-				<h2 className="font-bold text-4xl text-muted-foreground">
-					Motivos para aderir
-				</h2>
-				<div className="col w-full justify-center gap-2 sm:flex-row sm:gap-5">
+				<div className="text-center mb-6">
+					<h2 className="font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-800 mb-2">
+						Motivos para aderir
+					</h2>
+					<p className="text-gray-600 text-sm sm:text-base">Veja por que somos a melhor escolha para sua preparação</p>
+				</div>
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6 w-full">
 					{motivesToBuy.map((item) => (
 						<MotivesToBuyCard
 							title={item.title}
