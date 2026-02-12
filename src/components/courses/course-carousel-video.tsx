@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/carousel";
 
 interface CourseCarouselVideoProps {
-	videos: { id: number; img: string; link: string }[];
+	videos: { id: number; img?: string; link: string }[];
 	title?: string;
 }
 
