@@ -1,6 +1,5 @@
 import {
 	EnvelopeIcon,
-	PhoneIcon,
 	VoicemailIcon,
 	WhatsappLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -72,17 +71,6 @@ export default async function CentralDeAjudaPage() {
 									size={24}
 								/>{" "}
 								{attendants.online.email.text}
-							</Link>
-							<Link
-								target="_blank"
-								href={attendants.online.tel.contact}
-								className="underline"
-							>
-								<PhoneIcon
-									weight="light"
-									size={24}
-								/>
-								{attendants.online.tel.text}
 							</Link>
 						</div>
 					</HelpCard>

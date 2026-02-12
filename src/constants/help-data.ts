@@ -14,11 +14,6 @@ const attendants = {
 			text: "contato@meucurso.com.br",
 			underline: true,
 		},
-		tel: {
-			contact: "tel:1142004460",
-			text: "(11) 4200-4460",
-			underline: true,
-		},
 		dia_util: "2ª a 6ª - das 9h00 às 20h00",
 		other: "Sábado - das 9h00 às 13h00",
 	},
