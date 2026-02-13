@@ -1,3 +1,5 @@
+import type { HTMLInputTypeAttribute, InputHTMLAttributes } from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
 import {
 	FormControl,
 	FormField,
@@ -7,8 +9,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import type { HTMLInputTypeAttribute, InputHTMLAttributes } from "react";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 interface InputFormCustomProps<T extends FieldValues>
 	extends InputHTMLAttributes<HTMLInputElement> {

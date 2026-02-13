@@ -1,12 +1,14 @@
+import { headers } from "next/headers";
+import type { ReactNode } from "react";
 import { Blog } from "@/components/blog/blog";
 import { TestimonyCarousel } from "@/components/testimony/testimony-carousel";
 import { blogByUrl } from "@/constants/blog.data";
-import { headers } from "next/headers";
-import type { ReactNode } from "react";
 
 export default async function CourseLayout({
 	children,
-}: { children: ReactNode }) {
+}: {
+	children: ReactNode;
+}) {
 	const headerList = await headers();
 	const pathSegment = headerList.get("x-pathname")?.split("/").pop();
 

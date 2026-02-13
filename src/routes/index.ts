@@ -1,6 +1,8 @@
 const PROTECTED_ROUTES = ["/pagamento", "/carrinho"];
 const REQUIRED_ORDER_ID_ROUTES = ["/carrinho", "/pagamento"];
 
+const PROTECTED_ROUTES_ADMIN = ["/admin"];
+
 const REDIRECT_ROUTES: Redirect[] = [
 	{
 		FromUrl: "/cursos/atualizacao-e-pratica",
@@ -20,4 +22,9 @@ const REDIRECT_ROUTES: Redirect[] = [
 	},
 ];
 
-export { PROTECTED_ROUTES, REQUIRED_ORDER_ID_ROUTES, REDIRECT_ROUTES };
+export {
+	REDIRECT_ROUTES,
+	PROTECTED_ROUTES,
+	PROTECTED_ROUTES_ADMIN,
+	REQUIRED_ORDER_ID_ROUTES,
+};
