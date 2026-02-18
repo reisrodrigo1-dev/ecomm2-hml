@@ -92,6 +92,12 @@ const calendarOab: Record<"exame46", Calendar[]> = {
 			id: 2,
 		},
 		{
+			content: "Início Cronograma 70 dias 1ª Fase OAB",
+			day: "23",
+			month: "Fev",
+			id: 20,
+		},
+		{
 			content: "Início Cronograma 60 dias 1ª Fase OAB",
 			day: "02",
 			month: "Mar",
