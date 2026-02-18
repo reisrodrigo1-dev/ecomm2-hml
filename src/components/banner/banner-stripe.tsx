@@ -3,8 +3,9 @@ import Link from "next/link";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
 const BannerStripe = async () => {
-	const url = "/resolucaoquestoes";
-	const image = "/tripa/TRIPA.png";
+	const url =
+		"https://lps.meucurso.com.br/2faseoab?_gl=1*bfthmh*_gcl_au*NDc2MjUxNzIwLjE3NjkwMTg1NjU";
+	const image = "/tripa/TRIPA.svg";
 
 	return (
 		<Link
