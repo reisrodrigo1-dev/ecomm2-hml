@@ -97,7 +97,6 @@ const onlineAttendantArray: InfoChild[] = [
 const contacstArray: InfoChild[] = [
 	{ infoTitle: `Email: ${contacts.email}` },
 	{ infoTitle: `Ouvidoria: ${contacts.ouvidoria}` },
-	{ infoTitle: `Telefone: ${contacts.tel.displayed}` },
 ];
 
 const help: InfoChild[] = [
