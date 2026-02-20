@@ -15,6 +15,7 @@ export const EspelhoMC = () => {
 //teste
 
 
+
   const selectedArea = useMemo(() => { 
 
     return espelhoMCData.find((area) => area.id === selectedAreaId);
