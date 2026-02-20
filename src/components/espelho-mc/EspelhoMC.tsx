@@ -12,7 +12,7 @@ export const EspelhoMC = () => {
   const [scores, setScores] = useState<EspelhoScores>({});
 
 
-//teste
+//teste 
 
 
 
