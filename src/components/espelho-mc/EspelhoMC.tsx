@@ -11,7 +11,12 @@ export const EspelhoMC = () => {
   const [selectedAreaId, setSelectedAreaId] = useState<string | null>(null);
   const [scores, setScores] = useState<EspelhoScores>({});
 
-  const selectedArea = useMemo(() => {
+
+//teste
+
+
+  const selectedArea = useMemo(() => { 
+
     return espelhoMCData.find((area) => area.id === selectedAreaId);
   }, [selectedAreaId]);
 
