@@ -5,9 +5,9 @@ import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
 import { ButtonLead } from "@/components/buttons/button-lead";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { ProductAbout } from "@/components/product/about/product-about";
-import { ProductPmgOptions } from "@/components/product/pmg-options/product-pmg-options";
 import { ProductCardFloating } from "@/components/product/card/product-card-floating";
 import { ProductHeader } from "@/components/product/header/product-header";
+import { ProductPmgOptions } from "@/components/product/pmg-options/product-pmg-options";
 import { RecomendationCard } from "@/components/recomendation/recomendation-card";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
@@ -46,7 +46,7 @@ export default async function PageProduct({
 
 	const product = await getProduct({ urlkey });
 
-	if (!product) return redirect("/");
+	if (!product || !product.Active) return redirect("/");
 
 	const coordinator = product.CoordinatorName?.split(" ") || [];
 
