@@ -16,7 +16,7 @@ export const AreaSelector = ({
   return (
     <div className="w-full">
       <h2 className="text-sm font-semibold text-gray-300 mb-3 px-4 md:px-0">
-        Selecione a Área do Direito
+        Selecione a Área da 2ª Fase:
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 px-4 md:px-0">
         {areas.map((area) => (
