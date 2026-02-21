@@ -77,7 +77,7 @@ export const EspelhoMC = () => {
         ) : (
           <div className="bg-white rounded-xl shadow-lg p-12 text-center">
             <p className="text-xl text-gray-600">
-              👉 Selecione uma área do direito para começar
+              👉 Selecione uma área na 2ª Fase para começar
             </p>
           </div>
         )}
