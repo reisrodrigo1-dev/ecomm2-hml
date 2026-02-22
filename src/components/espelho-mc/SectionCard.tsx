@@ -28,13 +28,13 @@ export const SectionCard = ({
         </h3>
         <div className="text-right">
           <span className="text-sm text-gray-600">Pontuação:</span>
-          <p className="text-xl md:text-2xl font-bold text-blue-600">
+          <p className="text-xl md:text-2xl font-bold text-red-600">
             {sectionScore.toFixed(2)} / {section.maxScore.toFixed(2)}
           </p>
         </div>
       </div>
 
-      <div className={`space-y-3 md:space-y-4 ${isQuestion ? 'border-l-4 border-blue-300 pl-4' : ''}`}>
+      <div className={`space-y-3 md:space-y-4 ${isQuestion ? 'border-l-4 border-red-300 pl-4' : ''}`}>
         {section.items.map((item) => (
           <ItemRow
             key={item.id}

@@ -10,7 +10,7 @@ export const ScoreStickyBar = ({ totalScore, maxScore }: ScoreStickyBarProps) =>
   const percentage = (totalScore / maxScore) * 100;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t-2 border-blue-600 shadow-2xl">
+    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t-2 border-red-600 shadow-2xl">
       <div className="max-w-7xl mx-auto px-4 py-4 md:py-5 flex items-center justify-between">
         <div className="flex items-center gap-6 flex-1">
           <div>

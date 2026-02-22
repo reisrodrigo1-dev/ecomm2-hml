@@ -26,7 +26,7 @@ export const ItemRow = ({
             onClick={() => onScoreChange(option)}
             className={`px-3 md:px-4 py-2 md:py-2 rounded-full text-sm font-medium transition-all duration-200 ${
               selectedScore === option
-                ? 'bg-blue-600 text-white shadow-md scale-105'
+                ? 'bg-red-600 text-white shadow-md scale-105'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >
