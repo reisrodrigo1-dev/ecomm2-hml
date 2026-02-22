@@ -14,9 +14,12 @@ export const ScoreStickyBar = ({ totalScore, maxScore }: ScoreStickyBarProps) =>
       <div className="max-w-7xl mx-auto px-4 py-4 md:py-5 flex items-center justify-between">
         <div className="flex items-center gap-6 flex-1">
           <div>
-            <p className="text-xs md:text-sm text-gray-400 mb-1">Sua Nota</p>
+            <p className="text-xs md:text-sm text-gray-400 mb-1">Nota provável:</p>
             <p className="text-2xl md:text-3xl font-bold text-white">
               {totalScore.toFixed(2)} / {maxScore.toFixed(2)}
+            </p>
+            <p className="text-[10px] md:text-xs text-gray-300 mt-2 max-w-xl">
+              O cálculo é elaborado com base no espelho extraoficial preparado pelos professores do MeuCurso e corresponde a uma probabilidade. Acompanhe a publicação do gabarito oficial para obter o resultado real.
             </p>
           </div>
 
