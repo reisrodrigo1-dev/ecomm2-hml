@@ -1,15 +1,6 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
-	 RETA: {
-	 	id: CategoryIds.RETA_FINAL,
-	 	name: "Reta Final",
-	 	categoryUrlKey: "oab-2-fase-reta-final",
-	 	frontendType: FrontendType.OAB_2,
-	 	urlKey: "OAB2",
-		colors: { primary: "bg-course-oab-primary" },
-	 	title: "COMECE SEUS ESTUDOS AGORA!",
-	},
 	CURSOS: {
 		id: CategoryIds.OAB_2_PAGE,
 		name: "CURSOS",
@@ -101,15 +92,10 @@ const calendarOab2: Calendar[] = [
 		content: "Resultado preliminar da 1ª fase",
 		day: "19",
 		month: "Jan",
-	},{
-		id: 7,
-		content: "Início novas turmas RETA FINAL 2A FASE OAB",
-		day: "20",
-		month: "Jan",
 	},
 
 	{
-		id: 8,
+		id: 7,
 		content: "Prazo limite para pagamento de reaproveitamento",
 		day: "21",
 		month: "Jan",
@@ -117,23 +103,28 @@ const calendarOab2: Calendar[] = [
 	
 
 	{
-		id: 9,
+		id: 8,
 		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
 		day: "30",
 		month: "Jan",
 	},
 	{
-		id: 10,
+		id: 9,
 		content: "Realização da 2ª fase (prova prático-profissional)",
 		day: "22",
 		month: "Fev",
 	},
 	{
-		id: 11,
+		id: 10,
 		content:
 			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
 		day: "22",
 		month: "Fev",
+	},{
+		id: 11,
+		content: "Inicio turmas de REPESCAGEM para 2ª fase",
+		day: "03",
+		month: "Mar",
 	},
 ];
 
@@ -254,7 +245,6 @@ const recommendedCards: RecomendationCard[] = [
 ];
 
 const categoryEnumOAB2 = [
-	categoriesOab2.RETA,
 	categoriesOab2.CURSOS,
 
 	// categoriesOab2.RESOL_QUEST,
