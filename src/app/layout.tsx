@@ -11,6 +11,7 @@ import { EventButton } from "@/components/special/event-button";
 import { WhatsappButton } from "@/components/special/whatsapp-button";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
+import { Clarity } from "@/scripts/clarity";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -108,6 +109,7 @@ export default function RootLayout({
 						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
 							<Analytics />
+							<Clarity />
 							<SpeedInsights />
 							<EventButton type="mobile" />
 							<ToggleSwitcher />
