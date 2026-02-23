@@ -80,6 +80,13 @@ export const EspelhoMC = () => {
           />
         </div>
 
+        {/* Piece Info */}
+        {selectedArea && (
+          <div className="mb-8 w-full bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-600 rounded-lg p-4 md:p-6">
+            <p className="text-sm md:text-base text-gray-700"><span className="font-semibold">Peça Prático-Profissional:</span> <span className="text-red-700 font-bold">{selectedArea.piece}</span></p>
+          </div>
+        )}
+
         {/* Sections Content */}
         <div className="w-full">
           {selectedArea ? (

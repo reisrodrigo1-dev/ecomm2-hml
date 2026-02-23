@@ -14,6 +14,7 @@ export interface EspelhoSection {
 export interface EspelhoArea {
   id: string;
   name: string;
+  piece: string;
   sections: EspelhoSection[];
 }
 

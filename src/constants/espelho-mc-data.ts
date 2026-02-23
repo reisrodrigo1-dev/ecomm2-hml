@@ -4,10 +4,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "constitucional",
     name: "Constitucional",
+    piece: "Inicial - Mandado de Segurança",
     sections: [
       {
         id: "constitucional_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "c_p_1", description: "1. A petição deve ser endereçada ao Juízo Cível da Comarca X ou ao Juízo de Fazenda Pública da Comarca X", options: [0.00, 0.10] },
@@ -83,10 +84,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "civil",
     name: "Civil",
+    piece: "Inicial - Ação de Interdição",
     sections: [
       {
         id: "civil_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "c_p_1", description: "1. A peça deve ser endereçada para Vara Cível ou Família ou Órfãos, Sucessões e Interditos da Comarca de Aracaju/SE", options: [0.00, 0.10] },
@@ -170,10 +172,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "empresarial",
     name: "Empresarial",
+    piece: "Inicial - Ação de Falência",
     sections: [
       {
         id: "empresarial_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "e_p_1", description: "1. A peça deve ser apresentada para ....... Vara Cível de Ponta Grossa/PR", options: [0.00, 0.20] },
@@ -246,10 +249,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "tributario",
     name: "Tributário",
+    piece: "Inicial - Mandado de Segurança",
     sections: [
       {
         id: "tributario_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "t_p_1", description: "1. Vara Federal da Seção Judiciária de São Paulo (0,10)", options: [0.00, 0.10] },
@@ -283,7 +287,7 @@ export const espelhoMCData: EspelhoArea[] = [
         maxScore: 1.25,
         items: [
           { id: "t_q1_a", description: "A. Não.  A cobrança do ITBI sobre a transferência do imóvel nesta incorporação não está correta, porque o ITBI não incide sobre a transmissão de bens ou direitos incorporados ao patrimônio de pessoa jurídica em realização de capital, nem sobre a transmissão de bens ou direitos decorrente de fusão, incorporação, cisão ou extinção de pessoa jurídica", options: [0.00, 0.40] },
-          { id: "t_q1_b", description: "conforme o Art. 156, § 2º, inciso I, da CRFB/88 ou art. 36, II, do CTN  (0,10)", options: [0.00, 0.20] },
+          { id: "t_q1_b", description: "conforme o Art. 156, § 2º, inciso I, da CRFB/88 ou art. 36, II, do CTN  (0,10)", options: [0.00, 0.10] },
           { id: "t_q1_c", description: `B. Sim. A cobrança do IPTU em face da incorporadora é válida, porque os créditos tributários relativos a impostos, cujo fato gerador seja a propriedade, o domínio útil ou a posse de bens imóveis, e, bem assim, os relativos a taxas pela prestação de serviços referentes a tais bens, ou às contribuições de melhoria, subrogam se na pessoa dos respectivos adquirentes, salvo quando a prova de sua quitação constar do título ou Sim. A pessoa jurídica de direito privado que resultar de fusão, transformação ou incorporação de outra  ou em outra é responsável pelos tributos devidos até a data do ato pelas pessoas jurídicas de direito privado  fusionadas, transformadas ou incorporadas`, options: [0.00, 0.55] },
           { id: "t_q1_d", description: "Art. 130, caput, do CTN ou art. 132, do CTN", options: [0.00, 0.10] }
         ]
@@ -326,10 +330,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "administrativo",
     name: "Administrativo",
+    piece: "Contestação",
     sections: [
       {
         id: "administrativo_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "a_p_1", description: "1. Juízo da Vara Única da Comarca do Município Alfa", options: [0.00, 0.10] },
@@ -403,10 +408,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "trabalho",
     name: "Trabalho",
+    piece: "Recurso Ordinário Adesivo",
     sections: [
       {
         id: "trabalho_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "t_p_1", description: "1. Elaboração de um Recurso Ordinário Adesivo interporto perante o juízo da 100ª Vara do Trabalho de Recife, PE (0,10) e com razões recursais ao TRT de Pernambuco (0,10)", options: [0.00, 0.10, 0.20] },
@@ -484,10 +490,11 @@ export const espelhoMCData: EspelhoArea[] = [
   {
     id: "penal",
     name: "Penal",
+    piece: "Memoriais",
     sections: [
       {
         id: "penal_peca",
-        title: "Peça Prático-Profissional",
+        title: "",
         maxScore: 5.00,
         items: [
           { id: "p_p_1", description: "1. Endereçamento: Vara Criminal da comarca de Flores/CB", options: [0.00, 0.10] },
