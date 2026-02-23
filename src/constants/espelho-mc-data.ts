@@ -487,7 +487,7 @@ export const espelhoMCData: EspelhoArea[] = [
     sections: [
       {
         id: "penal_peca",
-        title: "Peça Prático-Profissional (Apelação)",
+        title: "Peça Prático-Profissional ",
         maxScore: 5.00,
         items: [
           { id: "p_p_1", description: "1. Endereçamento: Vara Criminal da comarca de Flores/CB", options: [0.00, 0.10] },
