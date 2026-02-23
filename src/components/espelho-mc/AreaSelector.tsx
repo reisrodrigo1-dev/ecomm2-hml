@@ -27,7 +27,7 @@ export const AreaSelector = ({
             onClick={() => onAreaChange(area.id)}
             className={`py-2 md:py-3 px-2 md:px-4 rounded-lg font-medium text-sm md:text-base transition-all duration-200 ${
               selectedAreaId === area.id
-                ? 'bg-red-600 text-white shadow-lg scale-105'
+                ? 'bg-red-600 text-white shadow-lg ring-2 ring-red-400'
                 : 'bg-gray-700 text-gray-200 hover:bg-gray-600'
             }`}
           >
