@@ -407,30 +407,30 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Peça Prático-Profissional",
         maxScore: 5.00,
         items: [
-          { id: "t_p_1", description: "1. Elaboração de Recurso Ordinário Adesivo perante Vara do Trabalho", options: [0.00, 0.10, 0.20] },
-          { id: "t_p_2", description: "2. Indicação de súmula ou dispositivo aplicável", options: [0.00, 0.10] },
-          { id: "t_p_3", description: "3. Nome e qualificação das partes", options: [0.00, 0.20] },
-          { id: "t_p_4", description: "4. Tempestividade do recurso", options: [0.00, 0.10] },
-          { id: "t_p_5", description: "5. Preparo e depósito recursal quando cabível", options: [0.00, 0.20] },
-          { id: "t_p_6", description: "6. Alegação sobre contagem da prescrição", options: [0.00, 0.40] },
-          { id: "t_p_7", description: "Art. 7º, XXIX / Art. 11 CLT / Súmula 308", options: [0.00, 0.10] },
-          { id: "t_p_8", description: "7. Juntada de documento novo", options: [0.00, 0.30] },
-          { id: "t_p_9", description: "Súmula 8 TST", options: [0.00, 0.10] },
-          { id: "t_p_10", description: "8. Reforma quanto às horas extras", options: [0.00, 0.40] },
-          { id: "t_p_11", description: "Art. 7º, XIII / Art. 58 CLT", options: [0.00, 0.10] },
-          { id: "t_p_12", description: "9. Reforma por equiparação salarial", options: [0.00, 0.40] },
-          { id: "t_p_13", description: "Art. 5º / Art. 457 / Art. 461", options: [0.00, 0.10] },
-          { id: "t_p_14", description: "10. Reforma quanto a comissões sobre vendas parceladas", options: [0.00, 0.40] },
-          { id: "t_p_15", description: "Art. 466 CLT", options: [0.00, 0.10] },
-          { id: "t_p_16", description: "11. Pedido de indenização por dano moral", options: [0.00, 0.40] },
-          { id: "t_p_17", description: "Fundamentos e legislação correlata", options: [0.00, 0.10] },
-          { id: "t_p_18", description: "12. Sustentar que justa causa não afasta verbas rescisórias", options: [0.00, 0.40] },
-          { id: "t_p_19", description: "Art. 467 / Art. 477 CLT", options: [0.00, 0.10] },
-          { id: "t_p_20", description: "13. Majoração de honorários advocatícios", options: [0.00, 0.40] },
-          { id: "t_p_21", description: "Art. 791-A CLT", options: [0.00, 0.10] },
-          { id: "t_p_22", description: "Conhecimento do recurso", options: [0.00, 0.10] },
-          { id: "t_p_23", description: "Provimento para reformar a sentença", options: [0.00, 0.10] },
-          { id: "t_p_24", description: "Local, Data, Advogado e OAB", options: [0.00, 0.10] }
+          { id: "t_p_1", description: "1. Elaboração de um Recurso Ordinário Adesivo interporto perante o juízo da 100ª Vara do Trabalho de Recife, PE (0,10) e com razões recursais ao TRT de Pernambuco (0,10)", options: [0.00, 0.10, 0.20] },
+          { id: "t_p_2", description: "2. Indicação da Súmula 283 do TST ou Art. 997, §1º, do CPC", options: [0.00, 0.10] },
+          { id: "t_p_3", description: "3. Nome e qualificação das partes: Plinio Souza (recorrente) e Sapataria Conforto dos Pés Ltda. (recorrida)", options: [0.00, 0.10, 0.20] },
+          { id: "t_p_4", description: "4. Indicação da tempestividade, por ser respeitado o prazo legal de 8 dias.", options: [0.00, 0.10] },
+          { id: "t_p_5", description: "5. Preparo: ausência de custas (beneficiário da justiça gratuita - 0,10) e depósito recursal (empregado-recorrente - 0,10).", options: [0.00, 0.10, 0.20] },
+          { id: "t_p_6", description: "6. Alegar que a prescrição é contada da data do ajuizamento da ação e não da data da citação (0,5)", options: [0.00, 0.40] },
+          { id: "t_p_7", description: "Art. 7º, XXIX, da CRFB/1988 OU Art. 11 da CLT OU Súmula 308, I, do TST.", options: [0.00, 0.10] },
+          { id: "t_p_8", description: "7. Requerimento de juntada de documento novo conhecido após a sentença para comprovação do dano moral.", options: [0.00, 0.30] },
+          { id: "t_p_9", description: "Súmula 8 do TST.", options: [0.00, 0.10] },
+          { id: "t_p_10", description: "8. Requerimento de reforma da sentença quanto às horas extras, pois a jornada do recorrente ultrapassava 44 horas semanais.", options: [0.00, 0.40] },
+          { id: "t_p_11", description: "Art. 7º, XIII, da CRFB/1988 OU Art. 58 da CLT.", options: [0.00, 0.10] },
+          { id: "t_p_12", description: "9. Requerimento de reforma da sentença para deferir a equiparação salarial, vez que a diferenciação no percentual das comissões viola a isonomia.", options: [0.00, 0.40] },
+          { id: "t_p_13", description: "Art. 5º da CRFB/1988 OU Art. 7, XXX, da CRFB/1988 OU Art. 457, §1º, da CLT OU Art. 461 da CLT.", options: [0.00, 0.10] },
+          { id: "t_p_14", description: "10. Requerimento de reforma da sentença quanto ao pagamento das comissões sobre as vendas parceladas.", options: [0.00, 0.40] },
+          { id: "t_p_15", description: "Art. 466, §1º, da CLT OU Art. 466, §2º, da CLT.", options: [0.00, 0.10] },
+          { id: "t_p_16", description: "11. Requerer pagamento de indenização por dano moral em razão do tratamento vexatório recebido.", options: [0.00, 0.40] },
+          { id: "t_p_17", description: "Art. 186 do CC OU Art. 187 do CC OU Art. 927 do CC OU Art. 5º, X, da CRFB/1988 OU Art. 223-B da CLT OU Art. 223-C da CLT OU Art. 223-E da CLT.", options: [0.00, 0.10] },
+          { id: "t_p_18", description: "12. Sustentar que a alegação de justa causa não afasta a controvérsia com relação às verbas rescisórias.", options: [0.00, 0.40] },
+          { id: "t_p_19", description: "Art. 467 da CLT OU Art. 477, §8º, da CLT.", options: [0.00, 0.10] },
+          { id: "t_p_20", description: "13. Requerimento de reforma da sentença para majoração dos honorários advocatícios da parte autora para 15% e reforma dos honorários da ré.", options: [0.00, 0.40] },
+          { id: "t_p_21", description: "Art. 791-A da CLT.", options: [0.00, 0.10] },
+          { id: "t_p_22", description: "11. Conhecimento do recurso", options: [0.00, 0.10] },
+          { id: "t_p_23", description: "12. Provimento para reformar a sentença", options: [0.00, 0.10] },
+          { id: "t_p_24", description: "13. Local, Data, Advogado e OAB (0,10)", options: [0.00, 0.10] }
         ]
       },
       {
@@ -449,10 +449,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 2",
         maxScore: 1.25,
         items: [
-          { id: "t_q2_a", description: "A. Alegação de abandono de emprego ou justa causa", options: [0.00, 0.40] },
-          { id: "t_q2_b", description: "Art. 482 CLT / Súmula 32 TST", options: [0.00, 0.20] },
-          { id: "t_q2_c", description: "B. Prescrição parcial quinquenal", options: [0.00, 0.55] },
-          { id: "t_q2_d", description: "Art. 7º XXIX / Art. 11 CLT", options: [0.00, 0.10] }
+          { id: "t_q2_a", description: "A. Sustentar  que é ilegal fixar limite de idade máximo para a contratação.", options: [0.00, 0.50] },
+          { id: "t_q2_b", description: "Art. 27 da Lei nº 10.741/2003 (Estatuto da Pessoa Idosa) OU Art. 373-A, I, da CLT OU Art. 7º, XXX, da CRFB/88 OU Art. 1º da Lei nº 9.029/1995.", options: [0.00, 0.10] },
+          { id: "t_q2_c", description: "B. Deverão ser aduzidas razões finais no prazo de 10 minutos.", options: [0.00, 0.55] },
+          { id: "t_q2_d", description: "Art. 850 da CLT.", options: [0.00, 0.10] }
         ]
       },
       {
@@ -460,10 +460,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 3",
         maxScore: 1.25,
         items: [
-          { id: "t_q3_a", description: "A. Dispensa da dirigente sindical foi ilícita", options: [0.00, 0.50] },
-          { id: "t_q3_b", description: "Súmula 379 TST", options: [0.00, 0.10] },
-          { id: "t_q3_c", description: "B. Recurso de revista ao TST", options: [0.00, 0.55] },
-          { id: "t_q3_d", description: "Art. 896 CLT", options: [0.00, 0.10] }
+          { id: "t_q3_a", description: "A. Trata-se do instituto da culpa recíproca.", options: [0.00, 0.50] },
+          { id: "t_q3_b", description: "Art. 484 da CLT OU Súmula 14 do TST.", options: [0.00, 0.10] },
+          { id: "t_q3_c", description: "B. Deverão ser apresentados Embargos à Execução.", options: [0.00, 0.55] },
+          { id: "t_q3_d", description: "Art. 884 da CLT.", options: [0.00, 0.10] }
         ]
       },
       {
@@ -471,10 +471,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 4",
         maxScore: 1.25,
         items: [
-          { id: "t_q4_a", description: "A. Impenhorabilidade de recursos públicos transferidos ao hospital", options: [0.00, 0.55] },
-          { id: "t_q4_b", description: "Art. 833 CPC", options: [0.00, 0.10] },
-          { id: "t_q4_c", description: "B. Agravo de petição como recurso contra decisão da execução", options: [0.00, 0.50] },
-          { id: "t_q4_d", description: "Art. 897 CLT", options: [0.00, 0.10] }
+          { id: "t_q4_a", description: "A. Deverá ser apresentada Exceção de Incompetência Territorial.", options: [0.00, 0.50] },
+          { id: "t_q4_b", description: "Art. 800 da CLT.", options: [0.00, 0.10] },
+          { id: "t_q4_c", description: "B. Alegar que Pedro integra categoria diferenciada como motorista.", options: [0.00, 0.55] },
+          { id: "t_q4_d", description: "Art. 511, §3º, da CLT OU Súmula 374 do TST.", options: [0.00, 0.10] }
         ]
       }
     ]
