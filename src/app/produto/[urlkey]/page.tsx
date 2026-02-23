@@ -46,7 +46,7 @@ export default async function PageProduct({
 
 	const product = await getProduct({ urlkey });
 
-	if (!product || !product.Active) return redirect("/");
+	if (!product) return redirect("/");
 
 	const coordinator = product.CoordinatorName?.split(" ") || [];
 
