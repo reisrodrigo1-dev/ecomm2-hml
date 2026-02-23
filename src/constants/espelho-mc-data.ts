@@ -483,7 +483,65 @@ export const espelhoMCData: EspelhoArea[] = [
   },
   {
     id: "penal",
-    name: "Penal - Em Breve",
-    sections: []
+    name: "Penal",
+    sections: [
+      {
+        id: "penal_peca",
+        title: "Peça Prático-Profissional (Apelação)",
+        maxScore: 5.00,
+        items: [
+          { id: "p_p_1", description: "1. Endereçamento: Vara Criminal da comarca de Flores/CB", options: [0.00, 0.10] },
+          { id: "p_p_2", description: "2. Fundamento legal de interposição: Art. 593, I, do CPP", options: [0.00, 0.10] },
+          { id: "p_p_3", description: "3. Tempestividade: Prazo de 5 dias", options: [0.00, 0.10] },
+          { id: "p_p_4", description: "4. Razões ao Tribunal de Justiça / Egrégio Tribunal", options: [0.00, 0.10] },
+          { id: "p_p_5", description: "5. Preliminar: Nulidade por ausência de citação pessoal (0,50) + Art. 564, III, e, CPP (0,10)", options: [0.00, 0.55] },
+          { id: "p_p_6", description: "6. Mérito: Absolvição por insuficiência de provas (0,50) + Art. 386, V ou VII, CPP (0,10)", options: [0.00, 0.55] },
+          { id: "p_p_7", description: "7. Subsidiária: Desclassificação para furto tentado (0,50) + Art. 14, II, CP (0,10)", options: [0.00, 0.55] },
+          { id: "p_p_8", description: "8. Pena-base: Fixação no mínimo legal / Bons antecedentes", options: [0.00, 0.55] },
+          { id: "p_p_9", description: "9. Afastamento da reincidência (0,40) + Súmula 444 STJ (0,10)", options: [0.00, 0.55] },
+          { id: "p_p_10", description: "10. Regime inicial aberto (0,30) + Art. 33, § 2º, 'c', CP (0,10)", options: [0.00, 0.45] },
+          { id: "p_p_11", description: "11. Substituição da pena privativa de liberdade por restritiva de direitos", options: [0.00, 0.45] },
+          { id: "p_p_12", description: "12. Pedidos: Provimento do recurso e anulação do processo (Preliminar)", options: [0.00, 0.35] },
+          { id: "p_p_13", description: "13. Pedidos: Absolvição ou redução de pena (Mérito)", options: [0.00, 0.35] },
+          { id: "p_p_14", description: "14. Local, data, advogado e OAB", options: [0.00, 0.25] }
+        ]
+      },
+      {
+        id: "penal_q1",
+        title: "Questão 1",
+        maxScore: 1.25,
+        items: [
+          { id: "p_q1_a", description: "A. Sim. Suspensão condicional do processo (Art. 89 Lei 9099)", options: [0.00, 0.55, 0.65] },
+          { id: "p_q1_b", description: "B. Não. Retratação deve ser antes da sentença (Art. 342, §2, CP)", options: [0.00, 0.50, 0.60] }
+        ]
+      },
+      {
+        id: "penal_q2",
+        title: "Questão 2",
+        maxScore: 1.25,
+        items: [
+          { id: "p_q2_a", description: "A. Crime impossível / Ineficácia absoluta (Art. 17 CP)", options: [0.00, 0.55, 0.65] },
+          { id: "p_q2_b", description: "B. Ilegalidade do flagrante / Não configuração (Art. 302 CPP)", options: [0.00, 0.50, 0.60] }
+        ]
+      },
+      {
+        id: "penal_q3",
+        title: "Questão 3",
+        maxScore: 1.25,
+        items: [
+          { id: "p_q3_a", description: "A. Extinção da punibilidade / Prescrição (Art. 107, IV CP)", options: [0.00, 0.55, 0.65] },
+          { id: "p_q3_b", description: "B. Vedação à reformatio in pejus indireta (Art. 617 CPP)", options: [0.00, 0.25, 0.30, 0.50, 0.60] }
+        ]
+      },
+      {
+        id: "penal_q4",
+        title: "Questão 4",
+        maxScore: 1.25,
+        items: [
+          { id: "p_q4_a", description: "A. Progressão de regime 40% (Art. 112, V, LEP)", options: [0.00, 0.10, 0.45, 0.55, 0.65] },
+          { id: "p_q4_b", description: "B. Trabalho do preso sem regime CLT (Art. 28, §2, LEP)", options: [0.00, 0.50, 0.60] }
+        ]
+      }
+    ]
   }
 ];
