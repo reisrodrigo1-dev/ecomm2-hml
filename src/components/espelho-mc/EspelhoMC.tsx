@@ -1,20 +1,33 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSession } from 'next-auth/react';
 import { EspelhoArea, EspelhoScores, EspelhoSection } from '@/types/espelho';
 import { espelhoMCData } from '@/constants/espelho-mc-data';
+import { useModal } from '@/store/modal-store';
 import { AreaSelector } from './AreaSelector';
 import { SectionCard } from './SectionCard';
 import { ScoreStickyBar } from './ScoreStickyBar';
 
 export const EspelhoMC = () => {
+  const { data: session } = useSession();
+  const { isLoginModalOpen, handleLoginModalOpen } = useModal();
   const [selectedAreaId, setSelectedAreaId] = useState<string | null>(null);
   const [scores, setScores] = useState<EspelhoScores>({});
+  const [pendingAreaId, setPendingAreaId] = useState<string | null>(null);
 
 
 //teste 
 
 
+
+  useEffect(() => {
+    if (session?.user && pendingAreaId) {
+      setSelectedAreaId(pendingAreaId);
+      setScores({});
+      setPendingAreaId(null);
+    }
+  }, [session?.user, pendingAreaId]);
 
   const selectedArea = useMemo(() => { 
 
@@ -26,6 +39,11 @@ export const EspelhoMC = () => {
   }, [scores]);
 
   const handleAreaChange = (areaId: string) => {
+    if (!session?.user) {
+      setPendingAreaId(areaId);
+      handleLoginModalOpen();
+      return;
+    }
     setSelectedAreaId(areaId);
     setScores({});
   };
