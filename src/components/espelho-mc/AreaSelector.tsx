@@ -13,13 +13,15 @@ export const AreaSelector = ({
   selectedAreaId,
   onAreaChange
 }: AreaSelectorProps) => {
+  const sortedAreas = [...areas].sort((a, b) => a.name.localeCompare(b.name));
+
   return (
     <div className="w-full">
       <h2 className="text-sm font-semibold text-gray-300 mb-3 px-4 md:px-0">
         Selecione a Área da 2ª Fase:
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 px-4 md:px-0">
-        {areas.map((area) => (
+        {sortedAreas.map((area) => (
           <button
             key={area.id}
             onClick={() => onAreaChange(area.id)}

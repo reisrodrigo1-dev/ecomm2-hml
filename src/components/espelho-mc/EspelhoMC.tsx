@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { EspelhoArea, EspelhoScores } from '@/types/espelho';
+import { EspelhoArea, EspelhoScores, EspelhoSection } from '@/types/espelho';
 import { espelhoMCData } from '@/constants/espelho-mc-data';
 import { AreaSelector } from './AreaSelector';
 import { SectionCard } from './SectionCard';
@@ -43,7 +43,7 @@ export const EspelhoMC = () => {
       <div className="sticky top-0 z-40 bg-gradient-to-r from-gray-900 to-gray-800 border-b-4 border-red-600 shadow-xl">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-            Calculadora Espelho OAB
+            Calculadora Espelho OAB 2ª Fase 45
           </h1>
           <p className="text-gray-300 text-sm md:text-base">
             2ª Fase - Avalie sua prova prático-profissional
@@ -65,7 +65,7 @@ export const EspelhoMC = () => {
         {/* Sections Content */}
         {selectedArea ? (
           <div>
-            {selectedArea.sections.map((section) => (
+            {selectedArea.sections.map((section: EspelhoSection) => (
               <SectionCard
                 key={section.id}
                 section={section}
