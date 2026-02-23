@@ -336,19 +336,21 @@ export const espelhoMCData: EspelhoArea[] = [
           { id: "a_p_2", description: "2. Réu (contestante)", options: [0.00, 0.10] },
           { id: "a_p_3", description: "3. Autor (contestado)", options: [0.00, 0.10] },
           { id: "a_p_4", description: "5. Tempestividade da defesa", options: [0.00, 0.10] },
-          { id: "a_p_5", description: "6. Art. 335 CPC", options: [0.00, 0.10] },
-          { id: "a_p_6", description: "7. Ilegitimidade passiva de Matheus (teoria da dupla garantia)", options: [0.00, 0.50] },
-          { id: "a_p_7", description: "8. Art. 37 §6º CF", options: [0.00, 0.10] },
-          { id: "a_p_8", description: "9. Exclusão do réu da relação jurídica processual", options: [0.00, 0.20] },
-          { id: "a_p_9", description: "10. Art. 485 VI CPC", options: [0.00, 0.10] },
-          { id: "a_p_10", description: "11. Município não ostenta responsabilidade civil (exposição de fundamento)", options: [0.00, 1.20] },
-          { id: "a_p_11", description: "12. Inexistência de nexo de causalidade ou excludente da responsabilidade", options: [0.00, 1.20] },
-          { id: "a_p_12", description: "13. Inexistência de solidariedade entre Município e Sociedade ABC", options: [0.00, 0.40] },
-          { id: "a_p_13", description: "14. Acolhimento da preliminar", options: [0.00, 0.20] },
-          { id: "a_p_14", description: "15. Total improcedência dos pedidos do autor", options: [0.00, 0.30] },
-          { id: "a_p_15", description: "16. Condenação em custas e honorários sucumbenciais", options: [0.00, 0.10, 0.20] },
-          { id: "a_p_16", description: "17. Produção de prova testemunhal e documental", options: [0.00, 0.10] },
-          { id: "a_p_17", description: "18. Local, data, advogado e OAB", options: [0.00, 0.10] }
+          { id: "a_p_5", description: "6. Art. 335, caput, do Código de Processo Civil.", options: [0.00, 0.10] },
+          { id: "a_p_6", description: "7. Ilegitimidade passiva de Matheus. À luz da teoria da dupla garantia, agasalhada pela jurisprudência do Supremo Tribunal Federal, no âmbito do Tema 940, a ação por danos causados por agente público deve ser ajuizada contra o Estado, sendo parte ilegítima para a ação o autor do ato, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa.", options: [0.00, 0.50] },
+          { id: "a_p_7", description: "Art. 485, inciso VI, do Código de Processo Civil e art. 37, §6º, da CF", options: [0.00, 0.10] },
+          { id: "a_p_8", description: "8. Muito embora a responsabilidade civil do Estado seja objetiva, a responsabilização dos agentes públicos pressupõe a comprovação do dolo ou da culpa", options: [0.00, 0.70] },
+          { id: "a_p_9", description: "Art. 37, §6º, da CRFB/88.", options: [0.00, 0.10] },
+          { id: "a_p_10", description: "9. A responsabilidade civil do Estado, embora objetiva, não está sujeita, como regra geral – aplicável ao caso em análise – à teoria do risco integral, mas sim à teoria do risco administrativo", options: [0.00, 0.60] },
+          { id: "a_p_11", description: "Art. 37, §6º, da CRFB/88.", options: [0.00, 0.10] },
+          { id: "a_p_12", description: "10. João não se desincumbiu do ônus probatório previsto em lei, juntando aos autos, apenas, fotografias do seu braço, que continha diminutos cortes. Não há, portanto, comprovação efetiva dos danos materiais, estéticos e morais suportados.", options: [0.00, 0.60] },
+          { id: "a_p_13", description: "Art. 373, inciso I, do Código de Processo Civil.", options: [0.00, 0.10] },
+          { id: "a_p_14", description: "11. A título subsidiário, em caso de condenação, o valor da indenização deverá ser atenuado, já que o evento danoso foi fruto, concomitantemente, das condutas imprudentes de Matheus, que conduzia o veículo automotor em excesso de velocidade, e de João, que avançou o sinal vermelho de trânsito, no cruzamento das vias de rolamento. Tem-se, portanto, a ocorrência de uma concausa para o advento do sinistro, a qual, embora não exclua o nexo de causalidade, atenua-o, reduzindo o quantum indenizatório", options: [0.00, 0.60] },
+          { id: "a_p_15", description: "Art. 945 do Código Civil.", options: [0.00, 0.10] },
+          { id: "a_p_16", description: "14. Requer o acolhimento da preliminar de ilegitimidade passiva (0,20), com a extinção do processo sem a resolução de mérito em relação ao réu Matheus (0,10), nos termos do Art. 485, inciso VI, do Código de Processo Civil (0,10). Subsidiariamente, o examinando(a) deve postular pela improcedência dos pedidos constantes da petição inicial (0,3).", options: [0.00, 0.20, 0.30, 0.40, 0.70] },
+          { id: "a_p_17", description: "15. Produção de prova documental e pericial, em especial para demonstrar a inexistência de qualquer dano estético.", options: [0.00, 0.10] },
+          { id: "a_p_18", description: "16. Condenação do autor ao pagamento de honorários advocatícios de sucumbência, na forma do Art. 85, caput, do Código de Processo Civil.", options: [0.00, 0.10] },
+          { id: "a_p_19", description: "20. Local, data, nome e OAB (0,10)", options: [0.00, 0.10] }
         ]
       },
       {
@@ -356,10 +358,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 1",
         maxScore: 1.25,
         items: [
-          { id: "a_q1_a", description: "A. Sim. Autarquia possui autonomia gerencial e pode firmar contrato de gestão", options: [0.00, 0.50] },
-          { id: "a_q1_b", description: "Art. 37 §8º / Lei 9.649/1998", options: [0.00, 0.10] },
-          { id: "a_q1_c", description: "B. Vantagem consistente em margem de preferência em licitação", options: [0.00, 0.55] },
-          { id: "a_q1_d", description: "Art. 75 §2º Lei 14.133/2021", options: [0.00, 0.10] }
+          { id: "a_q1_a", description: "A. Sim. O recurso administrativo tramitará, no máximo, por três instâncias administrativas", options: [0.00, 0.50] },
+          { id: "a_q1_b", description: "Art. 57 da Lei nº 9.784/1999.", options: [0.00, 0.10] },
+          { id: "a_q1_c", description: "B. Não. O recurso administrativo não tem efeito suspensivo automático, podendo ser atribuído de ofício ou a pedido, caso haja justo receio de prejuízo de difícil ou incerta reparação", options: [0.00, 0.55] },
+          { id: "a_q1_d", description: "Art. 61, caput e parágrafo único, da Lei nº 9.784/1999.", options: [0.00, 0.10] }
         ]
       },
       {
@@ -367,10 +369,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 2",
         maxScore: 1.25,
         items: [
-          { id: "a_q2_a", description: "A. Não. Excesso de poder da autoridade fiscal municipal", options: [0.00, 0.55] },
-          { id: "a_q2_b", description: "Art. 2º Lei 4.717/1965", options: [0.00, 0.10] },
-          { id: "a_q2_c", description: "B. Não. Competência é irrenunciável e exercida pelos órgãos administrativos", options: [0.00, 0.50] },
-          { id: "a_q2_d", description: "Art. 11 Lei 9.784/1999", options: [0.00, 0.10] }
+          { id: "a_q2_a", description: "A. O Estado Alfa empregará o termo de colaboração para celebrar a parceria desejada com determinada organização da sociedade civil, por se tratar do instrumento utilizado para a consecução de finalidades de interesse público e recíproco, propostas pela Administração Pública, e que envolvam a transferência de recursos financeiros", options: [0.00, 0.55] },
+          { id: "a_q2_b", description: "Art. 2º, inciso VII, ou do Art. 16, caput, ambos da Lei no 13.019/2014.", options: [0.00, 0.10] },
+          { id: "a_q2_c", description: "B. Não. A organização da sociedade civil Beta poderá celebrar a parceria com o Estado Alfa, pois as irregularidades que ensejaram a rejeição das contas foram sanadas, sendo certo que os débitos estão em situação regular de parcelamento junto ao Poder Público ou a organização da sociedade civil Beta não poderá celebrar a parceria com o Estado Alfa, pois, embora tenha sanado as irregularidades não quitou os débitos, tendo apenas parcelado-os.", options: [0.00, 0.50] },
+          { id: "a_q2_d", description: "Art. 39, inciso IV, alínea a, e § 4º, da Lei no 13.019/2014.", options: [0.00, 0.10] }
         ]
       },
       {
@@ -378,10 +380,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 3",
         maxScore: 1.25,
         items: [
-          { id: "a_q3_a", description: "A. Terras tradicionalmente ocupadas por indígenas são bens da União", options: [0.00, 0.50] },
-          { id: "a_q3_b", description: "Art. 20, XI CF", options: [0.00, 0.10] },
-          { id: "a_q3_c", description: "B. Inalienabilidade e indisponibilidade das terras indígenas", options: [0.00, 0.55] },
-          { id: "a_q3_d", description: "Art. 231 §4º CF", options: [0.00, 0.10] }
+          { id: "a_q3_a", description: "A. Não. Como Lucas é contrário ao tombamento do bem móvel que lhe pertence, o Poder Público poderá efetivar o tombamento compulsório, na forma do Art. 8º ou do Art. 6º ou art. 9º, do Decreto-Lei no 25/1937.", options: [0.00, 0.50] },
+          { id: "a_q3_b", description: "Art. 18 da Lei  nº 13.019/2014.", options: [0.00, 0.10] },
+          { id: "a_q3_c", description: "B. Sim. O bem tombado pode sair do país para fins de intercâmbio cultural, por curto prazo e sem trânsferência de domínio, a juízo do Conselho Consultivo do Patrimônio Cultural do Iphan", options: [0.00, 0.55] },
+          { id: "a_q3_d", description: "Art. 14 do Decreto-lei no 25/1937.", options: [0.00, 0.10] }
         ]
       },
       {
@@ -389,10 +391,10 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 4",
         maxScore: 1.25,
         items: [
-          { id: "a_q4_a", description: "A. Estado pode utilizar sistema de registro de preços e firmar ata", options: [0.00, 0.55] },
-          { id: "a_q4_b", description: "Art. 82 Lei 14.133/2021", options: [0.00, 0.10] },
-          { id: "a_q4_c", description: "B. Prazo de vigência da ata pode ser de 1 ano e prorrogável", options: [0.00, 0.50] },
-          { id: "a_q4_d", description: "Art. 84 Lei 14.133/2021", options: [0.00, 0.10] }
+          { id: "a_q4_a", description: "A. Não. Caso os equipamentos só possam ser fornecidos por produtor exclusivo, estar-se-á diante de uma situação de inexigibilidade de licitação", options: [0.00, 0.50] },
+          { id: "a_q4_b", description: "Art. 74, inciso I, da Lei no 14.133/2021.", options: [0.00, 0.10] },
+          { id: "a_q4_c", description: "B. Em se tratando de contratação direta indevida, Caio, agente público responsável pela contratação, e João Santos, contratado, responderão solidariamente pelo dano causado ao erário, sem prejuízo de outras sanções legais cabíveis", options: [0.00, 0.55] },
+          { id: "a_q4_d", description: "Art. 73 da Lei no 14.133/2021.", options: [0.00, 0.10] }
         ]
       }
     ]
