@@ -491,19 +491,19 @@ export const espelhoMCData: EspelhoArea[] = [
         maxScore: 5.00,
         items: [
           { id: "p_p_1", description: "1. Endereçamento: Vara Criminal da comarca de Flores/CB", options: [0.00, 0.10] },
-          { id: "p_p_2", description: "2. Fundamento legal de interposição: Art. 593, I, do CPP", options: [0.00, 0.10] },
-          { id: "p_p_3", description: "3. Tempestividade: Prazo de 5 dias", options: [0.00, 0.10] },
-          { id: "p_p_4", description: "4. Razões ao Tribunal de Justiça / Egrégio Tribunal", options: [0.00, 0.10] },
-          { id: "p_p_5", description: "5. Preliminar: Nulidade por ausência de citação pessoal (0,50) + Art. 564, III, e, CPP (0,10)", options: [0.00, 0.50, 0.60] },
-          { id: "p_p_6", description: "6. Mérito: Absolvição por insuficiência de provas (0,50) + Art. 386, V ou VII, CPP (0,10)", options: [0.00, 0.50, 0.60] },
-          { id: "p_p_7", description: "7. Subsidiária: Desclassificação para furto tentado (0,50) + Art. 14, II, CP (0,10)", options: [0.00, 0.50, 0.60] },
-          { id: "p_p_8", description: "8. Pena-base: Fixação no mínimo legal / Bons antecedentes", options: [0.00, 0.40, 0.50] },
-          { id: "p_p_9", description: "9. Afastamento da reincidência (0,40) + Súmula 444 STJ (0,10)", options: [0.00, 0.40, 0.50] },
-          { id: "p_p_10", description: "10. Regime inicial aberto (0,30) + Art. 33, § 2º, 'c', CP (0,10)", options: [0.00, 0.30, 0.40] },
-          { id: "p_p_11", description: "11. Substituição da pena privativa de liberdade por restritiva de direitos", options: [0.00, 0.30, 0.40] },
-          { id: "p_p_12", description: "12. Pedidos: Provimento do recurso e anulação do processo (Preliminar)", options: [0.00, 0.30] },
-          { id: "p_p_13", description: "13. Pedidos: Absolvição ou redução de pena (Mérito)", options: [0.00, 0.40, 0.60] },
-          { id: "p_p_14", description: "14. Local, data, advogado e OAB", options: [0.00, 0.10] }
+          { id: "p_p_2", description: "2. Fundamento legal: Art. 403, §3º ou 404, parágrafo único do CPP", options: [0.00, 0.10] },
+          { id: "p_p_3", description: "3. Tempestividade: 5 dias", options: [0.00, 0.10] },
+          { id: "p_p_4", description: "4. Indicação dos artigos 403, §3º ou 404 parágrafo único do CPP", options: [0.00, 0.10] },
+          { id: "p_p_5", description: "5. Mérito: Tentativa - Causa de diminuição (0,30) + Ausência de inversão da posse (0,30)", options: [0.00, 0.20, 0.30, 0.50, 0.60] },
+          { id: "p_p_5_fund", description: "5.1. Fundamento Tentativa: Iter criminis interrompido (0,10) + Art. 14, II, CP ou Súmula 582 STJ (0,10) + Desclassificação (0,10)", options: [0.00, 0.10, 0.20, 0.30] },
+          { id: "p_p_6", description: "6. Afastamento majorante arma de fogo (0,30) + Simulacro ou Crime Impossível art. 17 CP (0,20)", options: [0.00, 0.20, 0.30, 0.50] },
+          { id: "p_p_7", description: "7. Pena-base no mínimo / Afastamento maus antecedentes (0,20) + Já utilizado para agravar (0,10) + Súmula 241 STJ (0,10)", options: [0.00, 0.10, 0.20, 0.30, 0.40] },
+          { id: "p_p_8", description: "8. Atenuante Idade (0,20) + Art. 65, I CP (0,10)", options: [0.00, 0.10, 0.20, 0.30] },
+          { id: "p_p_9", description: "9. Atenuante Confissão (0,20) + Art. 65, III, 'd' CP (0,10)", options: [0.00, 0.10, 0.20, 0.30] },
+          { id: "p_p_10", description: "10. Regime inicial semiaberto (0,20) + Art. 33, §2º, 'b' CP ou Súmula 269 STJ (0,10)", options: [0.00, 0.10, 0.20, 0.30] },
+          { id: "p_p_11", description: "11. Suspensão Condicional da Pena / Sursis (0,20) + Art. 77, I CP ou Súmula 499 STF (0,10)", options: [0.00, 0.10, 0.20, 0.30] },
+          { id: "p_p_pedidos", description: "12. Pedidos: Afastamento majorante, Tentativa, Pena-base mínima, Atenuantes, Regime e Sursis", options: [0.00, 0.20, 0.40, 0.60, 0.80, 1.00] },
+          { id: "p_p_14", description: "13. Prazo: 9 de fevereiro de 2026 (0,10) + Local, Data, Nome e OAB (0,10)", options: [0.00, 0.10, 0.20] }
         ]
       },
       {
@@ -511,8 +511,8 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 1",
         maxScore: 1.25,
         items: [
-          { id: "p_q1_a", description: "A. Sim. Suspensão condicional do processo (Art. 89 Lei 9099)", options: [0.00, 0.55, 0.65] },
-          { id: "p_q1_b", description: "B. Não. Retratação deve ser antes da sentença (Art. 342, §2, CP)", options: [0.00, 0.50, 0.60] }
+          { id: "p_q1_a", description: "A. Aberratio Delicti / Lesão Corporal Culposa (0,30) + Concurso Formal Perfeito (0,20) + Art. 70 ou 74 CP (0,10)", options: [0.00, 0.10, 0.25, 0.30, 0.50, 0.60] },
+          { id: "p_q1_b", description: "B. Ilegitimidade MP (Dano) (0,30) + Ação Penal Privada (0,25) + Art. 167 CP ou 564, II, CPP (0,10)", options: [0.00, 0.10, 0.25, 0.30, 0.40, 0.55, 0.65] }
         ]
       },
       {
@@ -520,8 +520,8 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 2",
         maxScore: 1.25,
         items: [
-          { id: "p_q2_a", description: "A. Crime impossível / Ineficácia absoluta (Art. 17 CP)", options: [0.00, 0.55, 0.65] },
-          { id: "p_q2_b", description: "B. Ilegalidade do flagrante / Não configuração (Art. 302 CPP)", options: [0.00, 0.50, 0.60] }
+          { id: "p_q2_a", description: "A. Nulidade falta de contrarrazões (0,55) + Súmula 707 STF ou Art. 5, LV CF (0,10)", options: [0.00, 0.10, 0.20, 0.30, 0.55, 0.65] },
+          { id: "p_q2_b", description: "B. Atipicidade ou Desclassificação Estelionato / Analogia in malam partem", options: [0.00, 0.25, 0.30, 0.50, 0.60] }
         ]
       },
       {
@@ -529,8 +529,8 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 3",
         maxScore: 1.25,
         items: [
-          { id: "p_q3_a", description: "A. Extinção da punibilidade / Prescrição (Art. 107, IV CP)", options: [0.00, 0.55, 0.65] },
-          { id: "p_q3_b", description: "B. Vedação à reformatio in pejus indireta (Art. 617 CPP)", options: [0.00, 0.25, 0.30, 0.50, 0.60] }
+          { id: "p_q3_a", description: "A. Irretroatividade lei mais gravosa (0,55) + Art. 2, parágrafo único CP ou Art. 5, XL CF (0,10)", options: [0.00, 0.10, 0.20, 0.30, 0.50, 0.55, 0.65] },
+          { id: "p_q3_b", description: "B. Reformatio in pejus indireta (0,50) + Art. 617 CPP (0,10)", options: [0.00, 0.10, 0.25, 0.30, 0.50, 0.60] }
         ]
       },
       {
@@ -538,8 +538,8 @@ export const espelhoMCData: EspelhoArea[] = [
         title: "Questão 4",
         maxScore: 1.25,
         items: [
-          { id: "p_q4_a", description: "A. Progressão de regime 40% (Art. 112, V, LEP)", options: [0.00, 0.10, 0.45, 0.55, 0.65] },
-          { id: "p_q4_b", description: "B. Trabalho do preso sem regime CLT (Art. 28, §2, LEP)", options: [0.00, 0.50, 0.60] }
+          { id: "p_q4_a", description: "A. Progressão regime semiaberto 40% (0,55) + Art. 112, V da LEP (0,10)", options: [0.00, 0.10, 0.45, 0.55, 0.65] },
+          { id: "p_q4_b", description: "B. Petição simples ao Juízo da Execução (0,50) + Art. 66, III, 'b' da LEP (0,10)", options: [0.00, 0.10, 0.40, 0.50, 0.60] }
         ]
       }
     ]
