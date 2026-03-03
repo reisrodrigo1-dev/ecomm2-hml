@@ -36,7 +36,7 @@ export default async function CourseOab1Page() {
 						button={{ link: "#cursos", title: "QUERO COMEÇAR MEUS ESTUDOS!" }}
 						video={{
 							title: "OAB 1 FASE",
-							url: "https://www.youtube.com/embed/0YnUTzNMovg",
+							url: "https://www.youtube.com/embed/fMt7IEfUqTw",
 						}}
 					/>
 				</section>

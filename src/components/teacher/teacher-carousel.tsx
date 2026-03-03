@@ -3,20 +3,43 @@ import { TeacherCard } from "@/components/teacher/teacher-card";
 import { colorMap } from "@/constants/products-data";
 
 interface TeacherCarouselProps {
-	teachers: Teacher[];
+	data: { Teachers: Teacher[]; CoordinatorName?: string | null };
 	ApiEcommerceFrontEndTypes: Product["ApiEcommerceFrontEndTypes"];
 }
 
 const TeacherCarousel = ({
-	teachers,
+	data,
 	ApiEcommerceFrontEndTypes,
 }: TeacherCarouselProps) => {
 	const color =
 		colorMap[ApiEcommerceFrontEndTypes].teacher ?? colorMap[0].teacher;
 
+	const coordinator = data.CoordinatorName?.split(" ") || [];
+
+	const formattedTeachers = data.Teachers.map((item) => {
+		if (!coordinator.length) return item;
+
+		const isCoordinator = coordinator.every((name) =>
+			item.Name.toLowerCase().includes(name.toLowerCase()),
+		);
+
+		if (isCoordinator) return { ...item, IsCoordinator: true };
+
+		return item;
+	}).sort((a, b) => {
+		const getPriority = (item: typeof a) => {
+			if (item.IsCoordinator) return 0;
+			if (item.Name.toLowerCase().includes("darlan")) return 1;
+			if (item.Name.toLowerCase().includes("marco")) return 2;
+			return 3;
+		};
+
+		return getPriority(a) - getPriority(b);
+	});
+
 	return (
 		<div className="flex max-w-290 flex-wrap gap-5">
-			{teachers.map((item) => (
+			{formattedTeachers.map((item) => (
 				<TeacherCard
 					key={item.TeacherId}
 					openOverView={false}

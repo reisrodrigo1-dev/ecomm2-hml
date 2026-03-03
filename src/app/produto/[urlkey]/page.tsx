@@ -48,20 +48,6 @@ export default async function PageProduct({
 
 	if (!product) return redirect("/");
 
-	const coordinator = product.CoordinatorName?.split(" ") || [];
-
-	const formattedTeachers = product.Teachers.map((item) => {
-		if (!coordinator.length) return item;
-
-		const isCoordinator = coordinator.every((name) =>
-			item.Name.toLowerCase().includes(name.toLowerCase()),
-		);
-
-		if (isCoordinator) return { ...item, IsCoordinator: true };
-
-		return item;
-	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
-
 	const pmg = isPmg(product);
 
 	return (
@@ -109,7 +95,7 @@ export default async function PageProduct({
 								</p>
 								<TeacherCarousel
 									ApiEcommerceFrontEndTypes={product.ApiEcommerceFrontEndTypes}
-									teachers={formattedTeachers}
+									data={{ ...product }}
 								/>
 							</div>
 						)}
