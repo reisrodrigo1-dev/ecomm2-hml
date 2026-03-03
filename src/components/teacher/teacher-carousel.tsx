@@ -30,7 +30,7 @@ const TeacherCarousel = ({
 		const getPriority = (item: typeof a) => {
 			if (item.IsCoordinator) return 0;
 			if (item.Name.toLowerCase().includes("darlan")) return 1;
-			if (item.Name.toLowerCase().includes("marco")) return 2;
+			if (item.Name.toLowerCase().includes("marco antonio")) return 2;
 			return 3;
 		};
 
