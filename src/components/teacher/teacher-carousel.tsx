@@ -34,7 +34,12 @@ const TeacherCarousel = ({
 			return 3;
 		};
 
-		return getPriority(a) - getPriority(b);
+		const pa = getPriority(a);
+		const pb = getPriority(b);
+
+		if (pa !== pb) return pa - pb;
+
+		return a.Name.localeCompare(b.Name);
 	});
 
 	return (
