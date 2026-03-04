@@ -39,6 +39,7 @@ const Calendar = ({
 								className={cn(
 									"bg-background",
 									item.highlighted && "bg-neutral-200 dark:bg-neutral-800",
+									item.expired && "line-through brightness-95 text-gray-300",
 								)}
 							>
 								<TableCell>

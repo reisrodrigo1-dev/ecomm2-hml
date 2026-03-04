@@ -17,7 +17,7 @@ const categoriesFilter = [
 ];
 
 const subCategoriesFilter = [
-	{ value: "administrativo", title: "Administrativo", selected: false },
+	// { value: "administrativo", title: "Administrativo", selected: false },
 	{ value: "ambiental", title: "Ambiental", selected: false },
 	{ value: "civil", title: "Civil", selected: false },
 	{ value: "consumidor", title: "Consumidor", selected: false },

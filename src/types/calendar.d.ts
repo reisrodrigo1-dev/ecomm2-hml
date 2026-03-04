@@ -5,4 +5,5 @@ interface Calendar {
 	link?: string;
 	month?: Month | null;
 	highlighted?: boolean;
+	expired?: boolean;
 }
