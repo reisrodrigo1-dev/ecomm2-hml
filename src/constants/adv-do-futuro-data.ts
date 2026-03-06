@@ -29,7 +29,7 @@ const subCategoriesFilter = [
 	{ value: "publico", title: "Público", selected: false },
 	{ value: "trabalhista", title: "Trabalhista", selected: false },
 	{ value: "medico", title: "Médico", selected: false },
-	{ value: "competencias", title: "Competências Emocionais", selected: false },
+	// { value: "competencias", title: "Competências Emocionais", selected: false },
 ];
 
 export { categoriesFilter, subCategoriesFilter };
