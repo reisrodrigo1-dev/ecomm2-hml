@@ -12,6 +12,7 @@ import { WhatsappButton } from "@/components/special/whatsapp-button";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { Clarity } from "@/scripts/clarity";
+import SemanaConsumidorBanner from "@/components/special/semana-consumidor-banner";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -104,9 +105,9 @@ export default function RootLayout({
 			>
 				<ContextWrapper>
 					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
-						{/* <PromoBar /> */}
+						<SemanaConsumidorBanner />
 						<Header />
-						<main className="col relative min-h-screen flex-1 items-center">
+						<main className="col relative min-h-screen flex-1 items-center pb-20">
 							{children}
 							<Analytics />
 							<Clarity />

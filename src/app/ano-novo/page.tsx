@@ -55,7 +55,7 @@ export default function AnoNovoPage() {
 			{
 				title: "Quais formas de pagamento são aceitas?",
 				content:
-					"Aceitamos cartão de crédito (parcelado em até 12x), boleto bancário e PIX com desconto adicional.",
+					"Aceitamos cartão de crédito (parcelado em até 12x) e PIX.",
 			},
 		],
 	};
