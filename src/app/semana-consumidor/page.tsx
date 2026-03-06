@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function SemanaConsumidorPage() {
   return (
-    <div className="col w-full items-center justify-center gap-0 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+    <div className="flex flex-col w-full min-h-screen gap-0 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
       {/* Hero Section */}
       <HeroSection />
 
@@ -102,8 +102,8 @@ export default async function SemanaConsumidorPage() {
       {/* CTA Section */}
       <ScrollReveal direction="up" delay={0.2}>
         <section className="w-full bg-gradient-to-r from-purple-900 via-pink-900 to-blue-900 py-20">
-          <div className="px-4">
-            <div className="flex flex-col items-center justify-center text-center">
+          <div className="w-full px-4">
+            <div className="w-full flex flex-col items-center justify-center text-center">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 max-w-5xl">
               Não Perca Essa Oportunidade!
             </h2>
@@ -131,9 +131,9 @@ export default async function SemanaConsumidorPage() {
 
       {/* FAQ Section */}
       <ScrollReveal direction="up" delay={0.2}>
-        <section className="w-full bg-gradient-to-b from-slate-900 to-slate-950 py-16">
-          <div className="px-4">
-            <div className="flex flex-col items-center">
+        <section className="w-full flex-1 bg-gradient-to-b from-slate-900 to-slate-950 py-16">
+          <div className="w-full px-4">
+            <div className="w-full flex flex-col items-center">
             <h2 className="text-4xl font-bold text-center mb-12">
               <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                 Dúvidas Frequentes
