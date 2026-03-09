@@ -108,7 +108,7 @@ export default async function SemanaConsumidorPage() {
               Não Perca Essa Oportunidade!
             </h2>
             <p className="text-lg text-gray-200 mb-10 max-w-3xl">
-              Semana do Consumidor válida até 15 de março de 2026. Aproveite os melhores descontos do ano e dê o próximo passo em sua carreira jurídica.
+              Semana do Consumidor válida até 15 de março de 2026. Aproveite os melhores descontos do ano e dê o próximo passo em sua carreira.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
