@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function SemanaConsumidorPage() {
   return (
-    <div className="flex flex-col w-full min-h-screen gap-0 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+    <div className="flex flex-col w-full gap-0 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
       {/* Hero Section */}
       <HeroSection />
 

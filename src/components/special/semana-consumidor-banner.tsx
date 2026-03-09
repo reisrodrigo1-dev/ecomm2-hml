@@ -50,7 +50,7 @@ const SemanaConsumidorBanner: React.FC = () => {
             ⚡ SEMANA DO CONSUMIDOR
           </span>
           <span className="hidden sm:inline text-gray-100 font-medium text-sm md:text-base">
-            Até 60% OFF em todos os cursos
+            Até 60% OFF 
           </span>
         </div>
 
