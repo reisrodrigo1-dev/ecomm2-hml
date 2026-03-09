@@ -27,7 +27,7 @@ const SemanaConsumidorBanner: React.FC = () => {
   if (!isVisible || !isCampaignActive) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-30 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 shadow-lg">
+    <div className="semana-consumidor-banner left-0 right-0 z-30 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 shadow-lg">
       <style>{`
         @keyframes pulse-banner {
           0%, 100% {
@@ -40,6 +40,21 @@ const SemanaConsumidorBanner: React.FC = () => {
 
         .banner-container {
           animation: pulse-banner 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 767px) {
+          .semana-consumidor-banner {
+            position: fixed;
+            top: 60px;
+            bottom: auto;
+          }
+        }
+
+        @media (min-width: 768px) {
+          .semana-consumidor-banner {
+            position: fixed;
+            bottom: 0;
+          }
         }
       `}</style>
 
@@ -55,7 +70,7 @@ const SemanaConsumidorBanner: React.FC = () => {
         </div>
 
         {/* Centro - Contador e botão */}
-        <div className="flex items-center gap-3 whitespace-nowrap">
+        <div className="flex items-center gap-3 whitespace-nowrap w-full md:w-auto justify-center md:justify-end order-last md:order-none">
           <div className="hidden sm:block">
             <div className="text-xs md:text-sm text-gray-100">
               <span className="font-bold">09 a 15 de março</span>
