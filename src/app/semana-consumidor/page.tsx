@@ -48,7 +48,7 @@ export default async function SemanaConsumidorPage() {
                 OAB - Exame de Ordem
               </h3>
               <ProductCarouselRender
-                category={CategoryIds.OAB}
+                category={CategoryIds.OAB_SEMANA_CONSUMIDOR}
                 categoryUrlKey="oab-1-fase"
                 itemsPerView={4}
               />
@@ -76,7 +76,7 @@ export default async function SemanaConsumidorPage() {
                 Concursos Públicos
               </h3>
               <ProductCarouselRender
-                category={CategoryIds.CONT}
+                category={CategoryIds.CONT_SEMANA_CONSUMIDOR}
                 categoryUrlKey="concursos-publicos"
                 itemsPerView={4}
               />
