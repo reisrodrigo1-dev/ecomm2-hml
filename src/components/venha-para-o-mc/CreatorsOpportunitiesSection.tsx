@@ -30,7 +30,8 @@ const CreatorsOpportunitiesSection: React.FC<CreatorsOpportunitiesSectionProps> 
       benefits: [
         'Aulas em cursos livres',
         'Aulas em cursos de pós-graduação',
-        'Aulas em cursos de graduação (não apenas no Direito)',
+        'Aulas em cursos de graduação (Direito, Educação e Gestão)',
+        'Aulas em preparatórios para OAB e Concursos Públicos'
       ],
       formUrl: professorFormUrl
     },
