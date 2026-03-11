@@ -15,8 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function VenhaParaoMCPage() {
-  // URL do formulário Google Forms integrado
+  // URLs dos formulários Google Forms integrados
   const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd2MccpFrNnB6xCu5HS17QXOSG9fratcdsmBUsHwlJcYzti-g/viewform?embedded=true";
+  const formUrl2 = "https://docs.google.com/forms/d/e/1FAIpQLSepfB5a6licsCvqLqbOvPSWiRE80XirK9jYrLdBUykr2xa9dA/viewform?embedded=true";
 
   return (
     <div className="col w-full items-center justify-center gap-0">
@@ -35,9 +36,7 @@ export default function VenhaParaoMCPage() {
       <ScrollReveal direction="down" delay={0.2}>
         <RegistrationForm 
           formUrl={formUrl}
-          title="Faça seu Cadastro"
-          description="Complete o formulário abaixo para iniciar sua jornada conosco"
-          buttonText="Fale Conosco no WhatsApp"
+          formUrl2={formUrl2}
         />
       </ScrollReveal>
 
