@@ -5,6 +5,7 @@ import TestimonialsSection from "@/components/new1afase/TestimonialsSection";
 import ComparisonSection from "@/components/new1afase/ComparisonSection";
 import FAQSection from "@/components/new1afase/FAQSection";
 import ScrollReveal from "@/components/new1afase/ScrollReveal";
+import ChatboxWidget from "@/components/new1afase/ChatboxWidget";
 import { TeacherCategoryRender } from "@/components/teacher/teacher-categories/teacher-category-render";
 import { ProductSelector } from "@/components/new1afase/ProductSelector";
 import { getProducts, getSingleProductBySlug } from "@/services/service-products";
@@ -46,6 +47,7 @@ export default async function New1aFasePage() {
 
   return (
     <div className="col w-full items-center justify-center gap-0">
+      <ChatboxWidget />
       <HeroSection />
 
       <div className="col wrapper gap-10 py-16">
