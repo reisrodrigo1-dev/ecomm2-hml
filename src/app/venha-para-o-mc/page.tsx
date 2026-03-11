@@ -35,8 +35,9 @@ export default function VenhaParaoMCPage() {
       <ScrollReveal direction="down" delay={0.2}>
         <RegistrationForm 
           formUrl={formUrl}
-          title="Quero Ser Professor/Tutor/Conteudista"
-          description="Preencha o formulário e nossa equipe de consultores entrará em contato para entender melhor sua área de expertise e criar a melhor estratégia para você"
+          title="Faça seu Cadastro"
+          description="Complete o formulário abaixo para iniciar sua jornada conosco"
+          buttonText="Fale Conosco no WhatsApp"
         />
       </ScrollReveal>
 

@@ -63,14 +63,10 @@ const HeroSection: React.FC = () => {
       
       <div className="w-full text-center">
         <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 animate-slide-in-down">
-          Venham para o{' '}
-          <span className="text-red-600 animate-shimmer inline-block">MeuCurso</span>
+          Venha fazer parte do Time de Professores, Tutores e Conteudistas do <span className="text-red-600">MeuCurso Educacional</span>
         </h1>
-        <p className="text-lg md:text-xl text-slate-600 mb-8 max-w-3xl mx-auto animate-slide-in-up">
-          Compartilhe seu conhecimento e ganhe como <span className="font-semibold text-slate-900">Professor, Tutor ou Conteudista</span> de uma das maiores plataformas educacionais do Brasil
-        </p>
-        <p className="text-base md:text-lg text-slate-500 max-w-3xl mx-auto animate-slide-in-up-delay">
-          Alcance milhares de alunos, monetize seu expertise e escale seu negócio educacional
+        <p className="text-lg md:text-xl text-slate-600 mb-8 max-w-4xl mx-auto animate-slide-in-up">
+          O MeuCurso Educacional está em crescimento e sempre em busca de <span className="font-semibold text-slate-900">NOVOS TALENTOS</span> para aulas em curso preparatório, graduação, produção de conteúdo ou cursos independentes.
         </p>
       </div>
     </section>

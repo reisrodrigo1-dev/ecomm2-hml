@@ -14,37 +14,34 @@ const CreatorsOpportunitiesSection: React.FC = () => {
     {
       type: 'professor',
       title: 'Professor',
-      description: 'Lecione em turmas online ou presenciais com apoio técnico completo',
+      description: 'Lecione em diferentes formatos e níveis educacionais',
       icon: <Users className="w-10 h-10 text-red-600" />,
       benefits: [
-        'Lecione ao vivo ou em aulas gravadas',
-        'Suporte administrativo incluso',
-        'Acesso a ferramentas de avaliação',
-        'Comunidade de professores'
+        'Aulas em cursos livres',
+        'Aulas em cursos de pós-graduação',
+        'Aulas em cursos de graduação (não apenas no Direito)',
       ]
     },
     {
       type: 'tutor',
-      title: 'Tutor',
-      description: 'Ofereça mentorias, plantões de dúvidas e acompanhamento individual',
+      title: 'Tutores e Conteudistas',
+      description: 'Ofereça apoio e crie conteúdo de qualidade',
       icon: <BookOpen className="w-10 h-10 text-red-600" />,
       benefits: [
-        'Agenda flexível de atendimentos',
-        'Comunicação direta com alunos',
-        'Ferramentas de gestão de sessões',
-        'Certificado de tutoria ao aluno'
+        'Apoio aos alunos (dúvidas e acompanhamento)',
+        'Gravações de conteúdo',
+        'Produção de materiais de aulas'
       ]
     },
     {
       type: 'conteudista',
-      title: 'Conteudista',
-      description: 'Crie materiais, apostilas, vídeos e conteúdo multimídia inovador',
+      title: 'Produtores de Cursos Autônomos',
+      description: 'Venda seus cursos e potencialize seu alcance',
       icon: <Lightbulb className="w-10 h-10 text-red-600" />,
       benefits: [
-        'Ferramentas de criação integradas',
-        'Editor de conteúdo completo',
-        'Disponibilize seu trabalho para venda',
-        'Remuneração por acesso'
+        'Cursos e ebooks já produzidos',
+        'Divulgação para a base de alunos MeuCurso',
+        'Traga seu curso para a Plataforma de vendas e potencialize suas vendas'
       ]
     }
   ];
@@ -53,10 +50,10 @@ const CreatorsOpportunitiesSection: React.FC = () => {
     <section className="bg-slate-50 py-16 px-4 w-full">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 text-center mb-4">
-          Escolha Sua Forma de<span className="text-red-600"> Contribuir</span>
+          Conheça as Oportunidades
         </h2>
         <p className="text-center text-slate-600 mb-12 max-w-3xl mx-auto">
-          Na plataforma MeuCurso, você encontra a forma perfeita para compartilhar seu conhecimento e monetizar sua expertise
+          Escolha o formato que mais se adequa ao seu perfil e comece a compartilhar seu conhecimento
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

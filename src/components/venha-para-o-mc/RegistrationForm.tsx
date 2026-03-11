@@ -6,12 +6,14 @@ interface RegistrationFormProps {
   formUrl?: string;
   title?: string;
   description?: string;
+  buttonText?: string;
 }
 
 const RegistrationForm: React.FC<RegistrationFormProps> = ({
   formUrl,
-  title = 'Venha para o MeuCurso',
-  description = 'Preencha o formulário abaixo e em breve um de nossos consultores entrará em contato com você'
+  title = 'Faça seu Cadastro',
+  description = 'Preencha o formulário e nossa equipe entrará em contato com você',
+  buttonText = 'Fale Conosco no WhatsApp'
 }) => {
   return (
     <section className="bg-white py-16 px-4 w-full">
@@ -48,7 +50,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({
               href="https://wa.me/5511999999999?text=Olá%20MeuCurso!%20Gostaria%20de%20saber%20mais%20sobre%20oportunidades%20de%20criadores%20de%20conteúdo"
               className="mt-6 inline-block bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-8 rounded-full transition-colors duration-300"
             >
-              Fale Conosco no WhatsApp
+              {buttonText}
             </a>
           </div>
         )}
