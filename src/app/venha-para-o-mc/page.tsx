@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/venha-para-o-mc/HeroSection";
+import VideoSection from "@/components/venha-para-o-mc/VideoSection";
 import CreatorsOpportunitiesSection from "@/components/venha-para-o-mc/CreatorsOpportunitiesSection";
 import RegistrationForm from "@/components/venha-para-o-mc/RegistrationForm";
-import ConectaEducaHeroSection from "@/components/venha-para-o-mc/ConectaEducaHeroSection";
-import ConectaEducaComparisonSection from "@/components/venha-para-o-mc/ConectaEducaComparisonSection";
-import ConectaEducaBenefitsSection from "@/components/venha-para-o-mc/ConectaEducaBenefitsSection";
-import ConectaEducaCTASection from "@/components/venha-para-o-mc/ConectaEducaCTASection";
+// import ConectaEducaHeroSection from "@/components/venha-para-o-mc/ConectaEducaHeroSection";
+// import ConectaEducaComparisonSection from "@/components/venha-para-o-mc/ConectaEducaComparisonSection";
+// import ConectaEducaBenefitsSection from "@/components/venha-para-o-mc/ConectaEducaBenefitsSection";
+// import ConectaEducaCTASection from "@/components/venha-para-o-mc/ConectaEducaCTASection";
 import ScrollReveal from "@/components/new1afase/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -24,6 +25,10 @@ export default function VenhaParaoMCPage() {
       <HeroSection />
 
       <ScrollReveal direction="up" delay={0.2}>
+        <VideoSection />
+      </ScrollReveal>
+
+      <ScrollReveal direction="up" delay={0.2}>
         <CreatorsOpportunitiesSection />
       </ScrollReveal>
 
@@ -36,10 +41,10 @@ export default function VenhaParaoMCPage() {
       </ScrollReveal>
 
       {/* DIVISOR VISUAL */}
-      <div className="w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent my-8" />
+      <div className="w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent my-0" />
 
-      {/* PARTE 2: CONECTAEDUCA */}
-
+      {/* PARTE 2: CONECTAEDUCA - COMENTADO */}
+      {/* 
       <ScrollReveal direction="up" delay={0.2}>
         <ConectaEducaHeroSection />
       </ScrollReveal>
@@ -55,6 +60,7 @@ export default function VenhaParaoMCPage() {
       <ScrollReveal direction="down" delay={0.2}>
         <ConectaEducaCTASection />
       </ScrollReveal>
+      */}
     </div>
   );
 }
