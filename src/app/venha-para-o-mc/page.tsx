@@ -16,8 +16,9 @@ export const metadata: Metadata = {
 
 export default function VenhaParaoMCPage() {
   // URLs dos formulários Google Forms integrados
-  const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd2MccpFrNnB6xCu5HS17QXOSG9fratcdsmBUsHwlJcYzti-g/viewform?embedded=true";
-  const formUrl2 = "https://docs.google.com/forms/d/e/1FAIpQLSepfB5a6licsCvqLqbOvPSWiRE80XirK9jYrLdBUykr2xa9dA/viewform?embedded=true";
+  const professorFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd2MccpFrNnB6xCu5HS17QXOSG9fratcdsmBUsHwlJcYzti-g/viewform?embedded=true";
+  const conteudistasFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSd2MccpFrNnB6xCu5HS17QXOSG9fratcdsmBUsHwlJcYzti-g/viewform?embedded=true";
+  const criadorFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSepfB5a6licsCvqLqbOvPSWiRE80XirK9jYrLdBUykr2xa9dA/viewform?embedded=true";
 
   return (
     <div className="col w-full items-center justify-center gap-0">
@@ -30,13 +31,17 @@ export default function VenhaParaoMCPage() {
       </ScrollReveal>
 
       <ScrollReveal direction="up" delay={0.2}>
-        <CreatorsOpportunitiesSection />
+        <CreatorsOpportunitiesSection 
+          professorFormUrl={professorFormUrl}
+          conteudistasFormUrl={conteudistasFormUrl}
+          criadorFormUrl={criadorFormUrl}
+        />
       </ScrollReveal>
 
       <ScrollReveal direction="down" delay={0.2}>
         <RegistrationForm 
-          formUrl={formUrl}
-          formUrl2={formUrl2}
+          formUrl={professorFormUrl}
+          formUrl2={criadorFormUrl}
         />
       </ScrollReveal>
 

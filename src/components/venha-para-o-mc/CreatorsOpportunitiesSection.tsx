@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, BookOpen, Lightbulb, Check } from 'lucide-react';
+import { Users, BookOpen, Lightbulb, Check, ArrowRight } from 'lucide-react';
 
 interface OpportunitiesData {
   type: 'professor' | 'tutor' | 'conteudista';
@@ -7,9 +7,20 @@ interface OpportunitiesData {
   description: string;
   icon: React.ReactNode;
   benefits: string[];
+  formUrl?: string;
 }
 
-const CreatorsOpportunitiesSection: React.FC = () => {
+interface CreatorsOpportunitiesSectionProps {
+  professorFormUrl?: string;
+  conteudistasFormUrl?: string;
+  criadorFormUrl?: string;
+}
+
+const CreatorsOpportunitiesSection: React.FC<CreatorsOpportunitiesSectionProps> = ({
+  professorFormUrl,
+  conteudistasFormUrl,
+  criadorFormUrl
+}) => {
   const opportunities: OpportunitiesData[] = [
     {
       type: 'professor',
@@ -20,7 +31,8 @@ const CreatorsOpportunitiesSection: React.FC = () => {
         'Aulas em cursos livres',
         'Aulas em cursos de pós-graduação',
         'Aulas em cursos de graduação (não apenas no Direito)',
-      ]
+      ],
+      formUrl: professorFormUrl
     },
     {
       type: 'tutor',
@@ -31,7 +43,8 @@ const CreatorsOpportunitiesSection: React.FC = () => {
         'Apoio aos alunos (dúvidas e acompanhamento)',
         'Gravações de conteúdo',
         'Produção de materiais de aulas'
-      ]
+      ],
+      formUrl: conteudistasFormUrl
     },
     {
       type: 'conteudista',
@@ -42,7 +55,8 @@ const CreatorsOpportunitiesSection: React.FC = () => {
         'Cursos e ebooks já produzidos',
         'Divulgação para a base de alunos MeuCurso',
         'Traga seu curso para a Plataforma de vendas e potencialize suas vendas'
-      ]
+      ],
+      formUrl: criadorFormUrl
     }
   ];
 
@@ -71,7 +85,7 @@ const CreatorsOpportunitiesSection: React.FC = () => {
               <p className="text-slate-600 text-center mb-6">
                 {opp.description}
               </p>
-              <div className="space-y-3">
+              <div className="space-y-3 mb-8">
                 {opp.benefits.map((benefit, idx) => (
                   <div key={idx} className="flex items-start">
                     <Check className="w-5 h-5 text-red-600 mr-3 mt-0.5 flex-shrink-0" />
@@ -79,6 +93,18 @@ const CreatorsOpportunitiesSection: React.FC = () => {
                   </div>
                 ))}
               </div>
+              
+              {opp.formUrl && (
+                <a
+                  href={opp.formUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105"
+                >
+                  Fazer Cadastro
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
           ))}
         </div>

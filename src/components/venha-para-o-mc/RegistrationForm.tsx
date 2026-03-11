@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 
 interface RegistrationFormProps {
   formUrl?: string;
@@ -14,7 +15,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({
   return (
     <section className="bg-white py-16 px-4 w-full">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
             Faça seu Cadastro
           </h2>
@@ -23,49 +24,53 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* Primeira Coluna - Professores/Conteudistas */}
-          <div className="flex flex-col">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6 text-center lg:text-left">
+          <div className="flex flex-col items-center text-center lg:text-left lg:items-start">
+            <h3 className="text-2xl font-bold text-slate-900 mb-6">
               Professores/Conteudistas
             </h3>
+            <p className="text-slate-600 mb-8 max-w-sm">
+              Compartilhe seu conhecimento através de aulas, tutoria ou produção de conteúdo de qualidade
+            </p>
             {formUrl ? (
-              <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-lg flex-1">
-                <iframe
-                  src={formUrl}
-                  width="100%"
-                  height="900"
-                  frameBorder="0"
-                  style={{ display: 'block', minHeight: '900px' }}
-                  className="rounded-2xl"
-                />
-              </div>
+              <a
+                href={formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-8 rounded-full text-lg transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                Preencher Formulário
+                <ArrowRight className="w-5 h-5" />
+              </a>
             ) : (
-              <div className="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-12 text-center">
-                <p className="text-slate-500">Formulário não configurado</p>
+              <div className="bg-slate-50 text-slate-500 py-4 px-8 rounded-full">
+                Formulário não configurado
               </div>
             )}
           </div>
 
           {/* Segunda Coluna - Criadores de Conteúdo */}
-          <div className="flex flex-col">
-            <h3 className="text-2xl font-bold text-slate-900 mb-6 text-center lg:text-left">
+          <div className="flex flex-col items-center text-center lg:text-left lg:items-start">
+            <h3 className="text-2xl font-bold text-slate-900 mb-6">
               Criadores de Conteúdo
             </h3>
+            <p className="text-slate-600 mb-8 max-w-sm">
+              Traga seus cursos e produtos digitais para nossa plataforma de vendas
+            </p>
             {formUrl2 ? (
-              <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-lg flex-1">
-                <iframe
-                  src={formUrl2}
-                  width="100%"
-                  height="900"
-                  frameBorder="0"
-                  style={{ display: 'block', minHeight: '900px' }}
-                  className="rounded-2xl"
-                />
-              </div>
+              <a
+                href={formUrl2}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-8 rounded-full text-lg transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                Preencher Formulário
+                <ArrowRight className="w-5 h-5" />
+              </a>
             ) : (
-              <div className="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-12 text-center">
-                <p className="text-slate-500">Formulário não configurado</p>
+              <div className="bg-slate-50 text-slate-500 py-4 px-8 rounded-full">
+                Formulário não configurado
               </div>
             )}
           </div>
