@@ -53,7 +53,7 @@ const RegistrationForm: React.FC<RegistrationFormProps> = ({
           {/* Segunda Coluna - Criadores de Conteúdo */}
           <div className="flex flex-col items-center text-center lg:text-left lg:items-start">
             <h3 className="text-2xl font-bold text-slate-900 mb-6">
-              Criadores de Conteúdo
+              Produtores de Conteúdo
             </h3>
             <p className="text-slate-600 mb-8 max-w-sm">
               Traga seus cursos e produtos digitais para nossa plataforma de vendas
