@@ -75,7 +75,7 @@ const CreatorsOpportunitiesSection: React.FC<CreatorsOpportunitiesSectionProps> 
           {opportunities.map((opp, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-shadow duration-300"
+              className="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between h-full"
             >
               <div className="mb-6 flex justify-center">
                 {opp.icon}
