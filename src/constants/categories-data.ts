@@ -101,7 +101,7 @@ const categories: Categories = {
 		name: "OAB 1ª FASE", // Category Name
 		urlKey: "oab", // Category URL KEY
 		frontendType: FrontendType.OAB, // Frontend Type
-		categoryUrlKey: "oab-1-fase-destaques", // Url who is used in 'ver mais' in product carousels
+		categoryUrlKey: "", // Url who is used in 'ver mais' in product carousels
 		courseUrl: "/cursos/cursos-oab-1fase",
 		colors: {
 			primary: "bg-course-oab-primary",
