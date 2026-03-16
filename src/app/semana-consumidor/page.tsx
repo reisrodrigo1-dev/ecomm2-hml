@@ -9,7 +9,7 @@ import { CategoryIds } from "@/constants/categories-data";
 export const metadata: Metadata = {
   title: "Semana do Consumidor - Descontos em Cursos Jurídicos | MeuCurso",
   description:
-    "Aproveite a Semana do Consumidor (09-15 de março) com descontos de até 60% em cursos de OAB, Pós-Graduação, Concursos Públicos e muito mais!",
+    "Aproveite a Semana do Consumidor (09-16 de março) com descontos de até 60% em cursos de OAB, Pós-Graduação, Concursos Públicos e muito mais!",
 };
 
 export default async function SemanaConsumidorPage() {
@@ -108,7 +108,7 @@ export default async function SemanaConsumidorPage() {
               Não Perca Essa Oportunidade!
             </h2>
             <p className="text-lg text-gray-200 mb-10 max-w-3xl">
-              Semana do Consumidor válida até 15 de março de 2026. Aproveite os melhores descontos do ano e dê o próximo passo em sua carreira.
+              Semana do Consumidor válida até 16 de março de 2026. Aproveite os melhores descontos do ano e dê o próximo passo em sua carreira.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -145,7 +145,7 @@ export default async function SemanaConsumidorPage() {
                 {
                   question: "Até quando a promoção Semana do Consumidor é válida?",
                   answer:
-                    "A promoção é válida de 09 a 15 de março de 2026. No dia 16 de março, os preços retornam aos valores regulares.",
+                    "A promoção é válida de 09 a 16 de março de 2026. No dia 17 de março, os preços retornam aos valores regulares.",
                 },
                 {
                   question: "Posso combinar o desconto com cupons?",

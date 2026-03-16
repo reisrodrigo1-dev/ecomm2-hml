@@ -12,7 +12,7 @@ const SemanaConsumidorBanner: React.FC = () => {
     const checkCampaignActive = () => {
       const now = new Date();
       const campaignStart = new Date(2026, 2, 9, 0, 0, 0); // 09/03/2026 00:00
-      const campaignEnd = new Date(2026, 2, 16, 0, 0, 0); // 16/03/2026 00:00
+      const campaignEnd = new Date(2026, 2, 16, 23, 59, 59); // 16/03/2026 23:59:59
 
       const isActive = now >= campaignStart && now < campaignEnd;
       setIsCampaignActive(isActive);
@@ -73,7 +73,7 @@ const SemanaConsumidorBanner: React.FC = () => {
         <div className="flex items-center gap-3 whitespace-nowrap w-full md:w-auto justify-center md:justify-end order-last md:order-none">
           <div className="hidden sm:block">
             <div className="text-xs md:text-sm text-gray-100">
-              <span className="font-bold">09 a 15 de março</span>
+              <span className="font-bold">09 a 16 de março</span>
             </div>
           </div>
 

@@ -22,9 +22,9 @@ const CountdownTimer: React.FC = () => {
 
   useEffect(() => {
     const calculateTimeRemaining = () => {
-      const promoEnd = new Date('2026-03-15T23:59:59').getTime();
+      const promoEnd = new Date('2026-03-16T23:59:59').getTime();
       const now = new Date().getTime();
-      const difference = promoEnd - now;
+      const difference = promoEnd - now; // Updated promo end date
 
       if (difference > 0) {
         const days = Math.floor(difference / (1000 * 60 * 60 * 24));
@@ -122,11 +122,14 @@ const CountdownTimer: React.FC = () => {
           {/* Motivational text */}
           <div className="text-center">
             <p className="text-gray-300 text-sm md:text-base mb-4">
-              Não perca essa oportunidade de ouro! Oferta válida até <span className="font-bold text-pink-300">15 de março de 2026</span>
+              Prorrogamos até <span className="font-bold text-pink-300">16/03/2026 23:59</span>. { /* mensagem da prorrogação */}
+              {timeRemaining.days === 0 && (timeRemaining.hours < 24) ? (
+                <span className="ml-2 font-bold text-yellow-300">Últimas horas!</span>
+              ) : null}
             </p>
             <div className="inline-block bg-gradient-to-r from-purple-600/50 to-pink-600/50 border border-purple-400/50 rounded-lg px-6 py-3">
               <p className="text-purple-200 font-semibold">
-                🔥 Promoção Válida de 09 a 15 de Março
+                🔥 Promoção Válida de 09 a 16 de Março
               </p>
             </div>
           </div>

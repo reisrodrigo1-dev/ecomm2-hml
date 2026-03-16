@@ -137,7 +137,7 @@ const HeroSection: React.FC = () => {
                 Aproveite descontos incríveis em nossos cursos
           </p>
           <p className="text-lg md:text-xl text-purple-300 font-semibold">
-            De 09 a 15 de março de 2026
+            De 09 a 16 de março de 2026
           </p>
         </div>
 
