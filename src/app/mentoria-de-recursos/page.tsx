@@ -300,7 +300,7 @@ export default function MentoriaPage() {
 										key={di}
 										className={cn("text-center font-bold text-white")}
 									>
-										{item.price}
+										{item.priceSub}
 									</TableCell>
 								))}
 							</TableRow>
