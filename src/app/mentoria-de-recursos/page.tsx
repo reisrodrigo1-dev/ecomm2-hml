@@ -24,8 +24,6 @@ export const metadata: Metadata = {
 		"Descubra nossa seleção completa de cursos jurídicos. Pós-Graduação, OAB 1ª e 2ª Fase, Concursos Públicos e Atualizações.",
 };
 
-// ─── Pricing Table Data ───────────────────────────────────────────────────────
-
 const plans = [
 	{
 		name: "Plataforma Gratuita",
@@ -310,18 +308,33 @@ export default function MentoriaPage() {
 									Produtos
 								</TableCell>
 								<TableCell className={cn("text-center font-bold text-white")}>
-									<Link
-										target="_blank"
-										href={"https://aluno.meucurso.com.br"}
+									<Button
+										asChild
+										className="bg-green-500/80"
 									>
-										Recurso (Plataforma Gratuita)
-									</Link>
+										<Link
+											target="_blank"
+											href={"https://aluno.meucurso.com.br"}
+										>
+											Recurso (Plataforma Gratuita)
+										</Link>
+									</Button>
 								</TableCell>
 								<TableCell className={cn("text-center font-bold text-white")}>
-									<a href={"#ia-pro"}>Comprar Agora</a>
+									<Button
+										asChild
+										className="bg-green-500/80"
+									>
+										<a href={"#ia-pro"}>Comprar Agora</a>
+									</Button>
 								</TableCell>
 								<TableCell className={cn("text-center font-bold text-white")}>
-									<a href={"#premium"}>Comprar Agora</a>
+									<Button
+										asChild
+										className="bg-green-500/80"
+									>
+										<a href={"#premium"}>Comprar Agora</a>
+									</Button>
 								</TableCell>
 							</TableRow>
 						</TableBody>
