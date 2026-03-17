@@ -270,15 +270,15 @@ export default function MentoriaPage() {
 									>
 										<div className="flex flex-col items-center gap-1.5">
 											{plan.badge && (
-												<Badge className="bg-white/20 text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-white/20">
+												<Badge className="bg-white/20 font-semibold text-[10px] text-white uppercase tracking-wider hover:bg-white/20">
 													{plan.badge}
 												</Badge>
 											)}
-											<span className="text-sm font-bold leading-tight">
+											<span className="font-bold text-sm leading-tight">
 												{plan.name}
 											</span>
 											<div className="mt-1">
-												<span className="text-xl font-black">{plan.price}</span>
+												<span className="font-black text-xl">{plan.price}</span>
 												{plan.priceSub && (
 													<p className="mt-0.5 text-[10px] text-white/50">
 														{plan.priceSub}
@@ -291,16 +291,16 @@ export default function MentoriaPage() {
 							</TableRow>
 
 							{/* Descriptions */}
-							<TableRow className="border-b border-white/10 hover:bg-transparent">
-								<TableHead className="bg-white/5 py-3 text-xs font-semibold uppercase tracking-wider text-white/50">
+							<TableRow className="border-white/10 border-b hover:bg-transparent">
+								<TableHead className="bg-white/5 py-3 font-semibold text-white/50 text-xs uppercase tracking-wider">
 									Sobre o plano
 								</TableHead>
 								{plans.map((plan, i) => (
 									<TableHead
 										key={i}
 										className={cn(
-											"py-3 text-center align-top text-xs font-normal leading-relaxed text-white/60",
-											plan.highlight ? "bg-red-800/20" : "bg-white/[0.03]",
+											"py-3 text-center align-top font-normal text-white/60 text-xs leading-relaxed",
+											plan.highlight ? "bg-red-800/20" : "bg-white/3",
 										)}
 									>
 										{plan.description}
@@ -315,8 +315,8 @@ export default function MentoriaPage() {
 								<TableRow
 									key={fi}
 									className={cn(
-										"border-b border-white/10 transition-colors",
-										fi % 2 === 0 ? "bg-white/[0.02]" : "bg-white/[0.05]",
+										"border-white/10 border-b transition-colors",
+										fi % 2 === 0 ? "bg-white/2" : "bg-white/5",
 									)}
 								>
 									<TableCell className="py-3 text-sm font-medium text-white/70">
@@ -333,7 +333,6 @@ export default function MentoriaPage() {
 								</TableRow>
 							))}
 
-							{/* Details row */}
 							<TableRow className="border-white/20 border-t-2 hover:bg-transparent">
 								<TableCell className="bg-white/5 py-3 font-semibold text-white/50 text-xs uppercase tracking-wider">
 									Informações relevantes

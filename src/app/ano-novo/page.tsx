@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { AccordionMarkdown } from "@/components/accordion/faq";
+import { FAQ } from "@/components/accordion/faq";
 import { Blog } from "@/components/blog/blog";
 import { DiscountCard } from "@/components/special/discount-card";
-import { Fireworks } from "@/components/special/fireworks";
 import { ProductsSection } from "@/components/special/products-section";
 import { Button } from "@/components/ui/button";
 
@@ -230,7 +229,7 @@ export default function AnoNovoPage() {
 
 			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5 py-12">
 				<Blog isDarkBackground />
-				<AccordionMarkdown
+				<FAQ
 					className="w-full text-white"
 					items={anoNovoData.accordion}
 				/>
