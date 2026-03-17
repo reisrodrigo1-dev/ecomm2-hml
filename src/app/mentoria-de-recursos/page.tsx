@@ -39,7 +39,7 @@ const plans = [
 		description:
 			"Espelho de correção e prova analisados por uma IA especializada em recursos 2ª fase OAB. Analisa as chances e elabora a minuta do recurso que é revisada pelos professores.",
 		price: "R$ 279",
-		priceSub: "R$ 299 no site",
+		priceSub: "R$ 299",
 		highlight: true,
 		badge: "Recomendada",
 	},
@@ -48,7 +48,7 @@ const plans = [
 		description:
 			"Serviço premium com remessa dos arquivos, elaboração da minuta e contato direto com professor.",
 		price: "R$ 449",
-		priceSub: "R$ 499 no site",
+		priceSub: "R$ 499",
 		highlight: false,
 		badge: null,
 	},
