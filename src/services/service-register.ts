@@ -1,7 +1,7 @@
 "use server";
-import { API_URL } from "@/env";
+import { API_URL } from "@/env/server";
 import { getToken } from "@/lib/api";
-import type { RegisterSchemaType } from "@/lib/form-validation";
+import type { RegisterSchemaType } from "@/lib/validation/form-validation";
 
 interface Data extends RegisterSchemaType {
 	Token: string;

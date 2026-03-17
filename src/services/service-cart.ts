@@ -1,6 +1,6 @@
 "use server";
 import { cookies } from "next/headers";
-import { API_URL } from "@/env";
+import { API_URL } from "@/env/server";
 import { api } from "@/lib/api";
 import { logout } from "@/services/service-auth";
 import serviceSession from "@/services/service-session";

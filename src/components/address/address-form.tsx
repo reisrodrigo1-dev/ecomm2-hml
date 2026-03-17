@@ -12,11 +12,11 @@ import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
 import { useAddressId } from "@/hooks/handle-get-address";
 import { formatCEP } from "@/lib/formatters";
+import { translateApiError } from "@/lib/translate-api-error";
 import {
 	type TRegisterAddressValidation,
 	registerAddressValidation,
-} from "@/lib/register-address-validation";
-import { translateApiError } from "@/lib/translate-api-error";
+} from "@/lib/validation/register-address-validation";
 import {
 	getAddressDetails,
 	registerNewAddress,

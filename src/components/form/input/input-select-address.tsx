@@ -10,7 +10,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 } from "@/components/ui/select";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 import { getAddress } from "@/services/service-address";
 
 interface InputSelectAddressProps {

@@ -1,4 +1,11 @@
 import { drizzle } from "drizzle-orm/postgres-js";
+import * as relations from "./relations";
+import * as schema from "./schema";
+import { DATABASE_URL } from "@/env/server";
 
-// biome-ignore lint/style/noNonNullAssertion: <pra não bugar>
-export const db = drizzle(process.env.DATABASE_URL!);
+export * from "./relations";
+export * from "./schema";
+
+export const db = drizzle(DATABASE_URL, {
+	schema: { ...schema, ...relations },
+});

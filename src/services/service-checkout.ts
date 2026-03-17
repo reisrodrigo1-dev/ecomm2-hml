@@ -1,6 +1,6 @@
 "use server";
 import { auth } from "@/auth";
-import { API_URL } from "@/env";
+import { API_URL } from "@/env/server";
 import { getAddressId } from "@/services/service-address";
 
 const PAYMENT_BRAIN_TREE_ID = 2;

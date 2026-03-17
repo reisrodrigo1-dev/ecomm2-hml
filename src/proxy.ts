@@ -5,11 +5,11 @@ import {
 	PROTECTED_ROUTES_ADMIN,
 	REDIRECT_ROUTES,
 } from "@/routes";
-import { getUserAdmin } from "@/services/service-admin";
 import { getRedirect } from "@/services/service-redirect";
 
 export default auth(async (req) => {
 	const isLoggedIn = !!req.auth;
+	const isAdmin = req.auth?.user.Role === "ADMIN";
 	const { nextUrl } = req;
 
 	const requestHeaders = new Headers(req.headers);
@@ -35,15 +35,8 @@ export default auth(async (req) => {
 	if (isPrivateRoute && !isLoggedIn)
 		return NextResponse.redirect(new URL("/", nextUrl));
 
-	if (isAdminRoute) {
-		if (!isLoggedIn) return NextResponse.redirect(new URL("/", nextUrl));
-
-		const user = await getUserAdmin();
-
-		if (!user.ok || user.data?.role !== "ADMIN") {
-			return NextResponse.redirect(new URL("/", nextUrl));
-		}
-	}
+	if (isAdminRoute && !isAdmin)
+		return NextResponse.redirect(new URL("/", nextUrl));
 
 	return NextResponse.next({ request: { headers: requestHeaders } });
 });

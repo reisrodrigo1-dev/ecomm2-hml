@@ -8,15 +8,7 @@ declare module "next-auth/jwt" {
 	/** Returned by the `jwt` callback and `getToken`, when using JWT sessions */
 	interface JWT {
 		/** The user's role */
-		user: {
-			StudentId?: number;
-			LastOrderId?: number;
-			Name?: string | null;
-			Token?: string | null;
-			CustomerId?: string | null;
-			Email?: string | null;
-			StudentAddress: null;
-		};
+		user: User;
 	}
 }
 
@@ -31,11 +23,8 @@ export default {
 			async authorize(credentials) {
 				const { email, password } = credentials;
 
-				if (typeof email === "string" && typeof password === "string") {
-					const response = await signInService({ email, password });
-
-					return { ...response };
-				}
+				if (typeof email === "string" && typeof password === "string")
+					return await signInService({ email, password });
 
 				return null;
 			},
@@ -48,7 +37,7 @@ export default {
 			}
 			return token;
 		},
-		async session({ session, token, user }) {
+		async session({ session, token }) {
 			if (!token.user) return session;
 
 			return {

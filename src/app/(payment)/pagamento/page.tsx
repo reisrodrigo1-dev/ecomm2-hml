@@ -10,7 +10,7 @@ import { usePayment } from "@/hooks/handle-payment";
 import {
 	type TCheckoutSchema,
 	checkoutSchema,
-} from "@/lib/checkout-validation";
+} from "@/lib/validation/checkout-validation";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 

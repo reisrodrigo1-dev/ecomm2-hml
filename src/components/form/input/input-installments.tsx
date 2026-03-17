@@ -11,9 +11,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { API_URL } from "@/env";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
+import { API_URL } from "@/env/server";
 import { priceBr } from "@/lib/utils";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 

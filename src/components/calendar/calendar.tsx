@@ -1,3 +1,4 @@
+import { DeleteCalendar } from "@/components/admin/calendar/delete-calendar";
 import {
 	Table,
 	TableBody,
@@ -8,21 +9,29 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { getCalendar } from "@/services/service-calendar";
+import serviceSession from "@/services/service-session";
 
 interface CalendarProps {
-	calendar: Calendar[];
+	// calendar?: Calendar[];
 	title?: string;
 	caption?: string;
+	calendarId?: number;
 }
 
-const Calendar = ({
-	calendar,
+const Calendar = async ({
+	// calendar,
 	caption,
 	title = "Cronograma",
+	calendarId,
 }: CalendarProps) => {
+	const calendar = await getCalendar({ calendarId: calendarId! });
+	const session = await serviceSession();
+
 	return (
 		<div className="col w-full gap-4 md:max-w-7xl">
 			<h3 className="text-center font-bold text-lg">{title}</h3>
+
 			<div className="overflow-hidden rounded-xl shadow-sm">
 				<Table className="rounded-xl text-center">
 					{caption && <TableCaption>{caption}</TableCaption>}
@@ -38,11 +47,11 @@ const Calendar = ({
 								key={item.id}
 								className={cn(
 									"bg-background",
-									item.highlighted && "bg-neutral-200 dark:bg-neutral-800",
+									item.important && "bg-neutral-200 dark:bg-neutral-800",
 								)}
 							>
 								<TableCell>
-									{item.day}
+									{item.days}
 									{item?.month ? ` / ${item?.month}` : ""}
 								</TableCell>
 								<TableCell>{item.content}</TableCell>
@@ -51,6 +60,12 @@ const Calendar = ({
 					</TableBody>
 				</Table>
 			</div>
+			{session?.user.Role === "ADMIN" && (
+				<DeleteCalendar
+					calendarId={calendarId!}
+					calendarName={title}
+				/>
+			)}
 		</div>
 	);
 };

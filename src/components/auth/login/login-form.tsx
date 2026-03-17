@@ -1,4 +1,7 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import {
 	Form,
@@ -10,12 +13,12 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
-import { type LoginSchemaType, loginSchema } from "@/lib/form-validation";
+import {
+	type LoginSchemaType,
+	loginSchema,
+} from "@/lib/validation/form-validation";
 import { useLogin } from "@/services/client/service-auth-client";
 import { useModal } from "@/store/modal-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
 
 const LoginForm = ({
 	onLoginStart,

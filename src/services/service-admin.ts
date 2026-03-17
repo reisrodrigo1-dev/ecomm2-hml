@@ -1,28 +1,19 @@
 "use server";
 
 import { eq } from "drizzle-orm";
-import { db } from "@/db";
-import { type SelectUser, usersTable } from "@/db/schema";
-import serviceSession from "@/services/service-session";
+import { db, usersTable } from "@/db";
+import type { SelectUser } from "@/db/schema";
 
-export const getUserAdmin = async (): Promise<
-	ApiResponse<SelectUser | null>
-> => {
-	const session = await serviceSession();
+export const getUserAdmin = async ({
+	customerId,
+}: {
+	customerId: string;
+}): Promise<ApiResponse<SelectUser | null>> => {
+	const user = await db.query.usersTable.findFirst({
+		where: eq(usersTable.customerId, customerId),
+	});
 
-	if (!session?.user)
-		return {
-			ok: false,
-			data: null,
-			message: "teste",
-		};
-
-	const user = await db
-		.select()
-		.from(usersTable)
-		.where(eq(usersTable.email, session.user.Email));
-
-	if (!user[0])
+	if (!user)
 		return {
 			ok: false,
 			data: null,
@@ -30,8 +21,8 @@ export const getUserAdmin = async (): Promise<
 		};
 
 	return {
-		data: user[0],
-		message: null,
 		ok: true,
+		data: user,
+		message: null,
 	};
 };

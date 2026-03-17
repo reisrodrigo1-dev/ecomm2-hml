@@ -1,4 +1,7 @@
+import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
+import { auth } from "@/auth";
+import { CreateCalendarForm } from "@/components/admin/calendar/create-calendar-form";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
@@ -14,6 +17,7 @@ import {
 	oabVideos,
 } from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
+import { calendarTable, db } from "@/db";
 
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
@@ -22,6 +26,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CourseOab1Page() {
+	const session = await auth();
+	const calendars = await db.query.calendarTable.findMany({
+		where: eq(calendarTable.pageId, 1),
+	});
+
 	return (
 		<div className="col w-full items-center">
 			<h1 className="sr-only">
@@ -40,11 +49,20 @@ export default async function CourseOab1Page() {
 						}}
 					/>
 				</section>
-				<section className="col justify-center gap-10 md:flex-row">
-					<Calendar
+				<section className="col justify-center gap-10">
+					{/* <Calendar
 						title="EXAME 46"
 						calendar={calendarOab.exame46}
-					/>
+					/> */}
+
+					{calendars.map((item) => (
+						<Calendar
+							key={item.id}
+							title={item.name}
+							calendarId={item.id}
+						/>
+					))}
+					{session?.user.Role === "ADMIN" && <CreateCalendarForm pageId={1} />}
 				</section>
 				<section className="col">
 					<CategoryTabs
