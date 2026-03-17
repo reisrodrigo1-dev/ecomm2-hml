@@ -220,7 +220,6 @@ export default function MentoriaPage() {
 				</div>
 			</div>
 
-			{/* ── CTA Button ── */}
 			<div className="flex w-full justify-center px-4 py-8">
 				<Button
 					asChild
@@ -236,13 +235,6 @@ export default function MentoriaPage() {
 				</Button>
 			</div>
 
-			{/* ── Product Carousels ── */}
-			<ProductCarouselRender
-				categoryName="Mentoria de Recursos"
-				category={CategoryIds.MENTORIA_RECURSOS}
-				categoryUrlKey="oab-2-fase-mentoria-de-recurso"
-				background="dark"
-			/>
 			<ProductCarouselRender
 				categoryName="Mentoria de Recursos - IA"
 				category={CategoryIds.MENTORIA_RECURSOS_2}
@@ -250,12 +242,10 @@ export default function MentoriaPage() {
 				background="dark"
 			/>
 
-			{/* ── Pricing Table ── */}
 			<div className="wrapper w-full px-4 py-8">
 				<div className="overflow-hidden rounded-xl border border-white/10 shadow-xl">
 					<Table>
 						<TableHeader>
-							{/* Plan names + prices */}
 							<TableRow className="border-b-0 hover:bg-transparent">
 								<TableHead className="w-50 bg-white/5 py-4" />
 								{plans.map((plan, i) => (
@@ -290,7 +280,6 @@ export default function MentoriaPage() {
 								))}
 							</TableRow>
 
-							{/* Descriptions */}
 							<TableRow className="border-white/10 border-b hover:bg-transparent">
 								<TableHead className="bg-white/5 py-3 font-semibold text-white/50 text-xs uppercase tracking-wider">
 									Sobre o plano
@@ -310,7 +299,6 @@ export default function MentoriaPage() {
 						</TableHeader>
 
 						<TableBody>
-							{/* Feature rows */}
 							{features.map((feature, fi) => (
 								<TableRow
 									key={fi}
@@ -367,7 +355,12 @@ export default function MentoriaPage() {
 				</div>
 			</div>
 
-			{/* ── FAQ ── */}
+			<ProductCarouselRender
+				category={CategoryIds.MENTORIA_RECURSOS}
+				categoryUrlKey="oab-2-fase-mentoria-de-recurso"
+				background="dark"
+			/>
+
 			<div className="w-full bg-[#1A1A1A] py-12 md:py-16">
 				<div className="flex w-full flex-col items-center px-4">
 					<h2 className="mb-8 text-center font-bold text-2xl text-white md:text-3xl">
