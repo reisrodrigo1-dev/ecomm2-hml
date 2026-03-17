@@ -37,7 +37,7 @@ const plans = [
 	{
 		name: "Mentoria IA Pro",
 		description:
-			"Espelho correção e prova analisada por IA especializada em recursos 2ª fase.",
+			"Espelho de correção e prova analisados por uma IA especializada em recursos 2ª fase OAB. Analisa as chances e elabora a minuta do recurso que é revisada pelos professores.",
 		price: "R$ 279",
 		priceSub: "R$ 299 no site",
 		highlight: true,
@@ -169,8 +169,9 @@ export default function MentoriaPage() {
 								Mentoria de Recurso IA Pro (Recomendada)
 							</h3>
 							<p className="space-y-2 text-left">
-								Espelho correção e prova analisada por IA especializada em
-								recursos 2ª fase.
+								Espelho de correção e prova analisados por uma IA especializada
+								em recursos 2ª fase OAB. Analisa as chances e elabora a minuta
+								do recurso que é revisada pelos professores.
 							</p>
 						</div>
 
