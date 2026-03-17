@@ -61,7 +61,7 @@ const features = [
 	{ label: "Elaboração da minuta", values: [true, true, true] },
 	{ label: "Upload da prova para revisão", values: [false, true, true] },
 	{
-		label: "Revisão da minuta",
+		label: "Revisão da minuta (pelo professor)",
 		values: [false, "Individualizada", "Individualizada"],
 	},
 	{
@@ -107,16 +107,16 @@ function FeatureValue({ value }: { value: boolean | string }) {
 	if (value === true)
 		return (
 			<div className="flex justify-center">
-				<div className="flex size-6 items-center justify-center rounded-full bg-red-500/20">
+				<div className="flex size-6 items-center justify-center rounded-full bg-green-500/50">
 					<Check
-						className="size-3.5 text-red-400"
+						className="size-3.5 text-green-400"
 						strokeWidth={2.5}
 					/>
 				</div>
 			</div>
 		);
 	return (
-		<span className="text-center font-medium text-white/70 text-xs">
+		<span className="text-center font-medium text-white/90 text-xs">
 			{value}
 		</span>
 	);
@@ -131,48 +131,20 @@ export default function MentoriaPage() {
 				<div className="mx-auto max-w-7xl">
 					<div className="mb-8 text-center">
 						<h1 className="mb-4 font-bold text-2xl text-white leading-tight md:text-4xl">
-							Estamos juntos com você até a aprovação
+							Recurso 2ª Fase OAB 45º Exame
 						</h1>
+						<h2 className="mb-4 font-bold text-lg text-white leading-tight md:text-xl">
+							Estamos juntos com você até a aprovação
+						</h2>
 						<p className="mb-6 text-lg text-white leading-relaxed md:text-xl">
-							Assim que o resultado for publicado, disponibilizaremos suporte
-							completo para todos os alunos — tanto para quem foi aprovado
-							quanto para quem precisará interpor recurso.
+							Com a publicação do resultado preliminar e a abertura do prazo de
+							recurso (de 18 a 20 de Março), disponibilizamos ferramentas e
+							orientações para recurso de todas as áreas.
 						</p>
 					</div>
 
-					<div className="mb-6 grid grid-cols-8 gap-8 lg:flex-row [&_h3]:text-[#C8102E]">
-						<div className="col-span-2 rounded-xl border-4 border-[#8B1538] bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl">
-							<h3 className="mb-2 font-bold text-xl">AOS APROVADOS</h3>
-							<p
-								className="text-left"
-								style={{ color: "#1A1A1A" }}
-							>
-								Além de um presente especial para marcar o início da advocacia,
-								o Prof. Marco Antonio realizará um encontro exclusivo para
-								orientar os novos advogados sobre o processo de inscrição nos
-								quadros da OAB. Chegou o momento de requerer a tão sonhada
-								carteira da OAB.
-							</p>
-						</div>
-
-						<div
-							className="col-span-2 rounded-xl bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl"
-							style={{ borderTop: "4px solid #8B1538" }}
-						>
-							<h3 className="mb-2 text-xl font-bold">
-								PARA QUEM PRECISA DE RECURSO
-							</h3>
-							<p
-								className="text-left"
-								style={{ color: "#1A1A1A" }}
-							>
-								Para quem ainda não estiver na lista preliminar, nossa
-								plataforma e equipe estarão à disposição para oferecer todo o
-								apoio na interposição de recursos.
-							</p>
-						</div>
-
-						<div className="col-span-4">
+					<div className="mb-6 grid grid-cols-6 gap-8 lg:flex-row [&_h3]:text-center [&_h3]:text-[#C8102E] [&_p]:text-[#1A1A1A]">
+						<div className="col-span-6">
 							<Iframe
 								src="https://www.youtube.com/embed/LJwIdiPSUlU?si=qElfxdV6fYASIqE8"
 								alt="YouTube video player"
@@ -180,67 +152,45 @@ export default function MentoriaPage() {
 						</div>
 
 						<div
-							className="rounded-xl bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl md:col-span-4"
+							className="col-span-6 rounded-xl bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl md:col-span-2"
 							style={{ borderTop: "4px solid #8B1538" }}
 						>
-							<h3
-								className="mb-2 text-xl font-bold"
-								style={{ color: "#C8102E" }}
-							>
-								Plataforma gratuita de recurso – 2ª fase OAB
+							<h3 className="mb-2 font-bold text-xl">
+								Recurso (Plataforma Gratuita)
 							</h3>
-							<p
-								className="space-y-2 text-left"
-								style={{ color: "#1A1A1A" }}
-							>
-								Para aqueles que não foram aprovados por insuficiência de nota,
-								a plataforma realiza a análise individualizada das chances de
-								recurso e elabora a minuta do pedido de revisão da nota.
+							<p className="space-y-2 text-left">
+								Inserção dos dados na Área do aluno e geração gratuita do
+								recurso.
+							</p>
+						</div>
+						<div
+							className="col-span-6 rounded-xl bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl md:col-span-2"
+							style={{ borderTop: "4px solid #8B1538" }}
+						>
+							<h3 className="mb-2 font-bold text-xl">
+								Mentoria de Recurso IA Pro (Recomendada)
+							</h3>
+							<p className="space-y-2 text-left">
+								Espelho correção e prova analisada por IA especializada em
+								recursos 2ª fase.
 							</p>
 						</div>
 
 						<div
-							className="col-span-4 rounded-xl bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl"
+							className="col-span-6 rounded-xl bg-white p-6 shadow-2xl transition-shadow hover:shadow-3xl md:col-span-2"
 							style={{ borderTop: "4px solid #8B1538" }}
 						>
-							<h3
-								className="mb-3 text-xl font-bold"
-								style={{ color: "#C8102E" }}
-							>
-								Mentoria de recurso
+							<h3 className="mb-3 font-bold text-xl">
+								Mentoria de Recurso Premium
 							</h3>
 							<p style={{ color: "#1A1A1A" }}>
-								Para aqueles que desejam um suporte personalizado na elaboração
-								do recurso, com contato direto com professores e mentores, serão
-								disponibilizados planos de mentoria em todas as áreas da 2ª fase
-								da OAB.
+								Serviço premium com remessa dos arquivos, elaboração da minuta e
+								contato direto com professor.
 							</p>
 						</div>
 					</div>
 				</div>
 			</div>
-
-			<div className="flex w-full justify-center px-4 py-8">
-				<Button
-					asChild
-					className="transform rounded-full border-3 border-[#8B1538] bg-[#C8102E] px-12 py-6 text-xl font-bold text-white shadow-2xl transition-all duration-300 hover:scale-105 md:text-2xl"
-				>
-					<Link
-						href="https://aluno.meucurso.com.br/"
-						target="_blank"
-						className="flex items-center gap-3 uppercase"
-					>
-						Faça seu recurso gratuito
-					</Link>
-				</Button>
-			</div>
-
-			<ProductCarouselRender
-				categoryName="Mentoria de Recursos - IA"
-				category={CategoryIds.MENTORIA_RECURSOS_2}
-				categoryUrlKey="mentoria-de-recurso"
-				background="dark"
-			/>
 
 			<div className="wrapper w-full px-4 py-8">
 				<div className="overflow-hidden rounded-xl border border-white/10 shadow-xl">
@@ -252,9 +202,9 @@ export default function MentoriaPage() {
 									<TableHead
 										key={i}
 										className={cn(
-											"py-5 text-center align-top",
+											"py-5 text-center align-bottom",
 											plan.highlight
-												? "bg-red-800 text-white"
+												? "bg-blue-800 text-white"
 												: "bg-white/5 text-white",
 										)}
 									>
@@ -264,32 +214,24 @@ export default function MentoriaPage() {
 													{plan.badge}
 												</Badge>
 											)}
-											<span className="font-bold text-sm leading-tight">
+											<span className="font-bold text-lg leading-tight">
 												{plan.name}
 											</span>
-											<div className="mt-1">
-												<span className="font-black text-xl">{plan.price}</span>
-												{plan.priceSub && (
-													<p className="mt-0.5 text-[10px] text-white/50">
-														{plan.priceSub}
-													</p>
-												)}
-											</div>
 										</div>
 									</TableHead>
 								))}
 							</TableRow>
 
 							<TableRow className="border-white/10 border-b hover:bg-transparent">
-								<TableHead className="bg-white/5 py-3 font-semibold text-white/50 text-xs uppercase tracking-wider">
+								<TableHead className="bg-white/5 py-3 font-semibold text-white/90 text-xs uppercase tracking-wider">
 									Sobre o plano
 								</TableHead>
 								{plans.map((plan, i) => (
 									<TableHead
 										key={i}
 										className={cn(
-											"py-3 text-center align-top font-normal text-white/60 text-xs leading-relaxed",
-											plan.highlight ? "bg-red-800/20" : "bg-white/3",
+											"py-3 text-center align-top font-normal text-sm text-white/90 leading-relaxed",
+											"bg-white/3",
 										)}
 									>
 										{plan.description}
@@ -307,7 +249,7 @@ export default function MentoriaPage() {
 										fi % 2 === 0 ? "bg-white/2" : "bg-white/5",
 									)}
 								>
-									<TableCell className="py-3 text-sm font-medium text-white/70">
+									<TableCell className="py-3 font-medium text-white/90">
 										{feature.label}
 									</TableCell>
 									{feature.values.map((val, vi) => (
@@ -322,7 +264,7 @@ export default function MentoriaPage() {
 							))}
 
 							<TableRow className="border-white/20 border-t-2 hover:bg-transparent">
-								<TableCell className="bg-white/5 py-3 font-semibold text-white/50 text-xs uppercase tracking-wider">
+								<TableCell className="bg-white/5 py-3 font-semibold text-white uppercase tracking-wider">
 									Informações relevantes
 								</TableCell>
 								{details.map((detail, di) => (
@@ -330,17 +272,17 @@ export default function MentoriaPage() {
 										key={di}
 										className={cn(
 											"py-4 align-top",
-											di === 1 ? "bg-red-800/10" : "bg-white/2",
+											di === 1 ? "bg-blue-800/10" : "bg-white/2",
 										)}
 									>
 										<ul className="space-y-2">
 											{detail.items.map((item, ii) => (
 												<li
 													key={ii}
-													className="flex items-start gap-2 text-white/60 text-xs"
+													className="flex items-start gap-2 text-white/90"
 												>
 													<Check
-														className="mt-0.5 size-3 shrink-0 text-red-400"
+														className="mt-0.5 size-3 shrink-0 text-green-400"
 														strokeWidth={2.5}
 													/>
 													<span className="leading-relaxed">{item}</span>
@@ -350,12 +292,61 @@ export default function MentoriaPage() {
 									</TableCell>
 								))}
 							</TableRow>
+							<TableRow className="border-white/20 border-t-2 hover:bg-transparent">
+								<TableCell className="bg-white/5 py-3 font-semibold text-white uppercase tracking-wider">
+									Preços
+								</TableCell>
+								{plans.map((item, di) => (
+									<TableCell
+										key={di}
+										className={cn("text-center font-bold text-white")}
+									>
+										{item.price}
+									</TableCell>
+								))}
+							</TableRow>
+							<TableRow className="border-white/20 border-t-2 hover:bg-transparent [&_a]:underline">
+								<TableCell className="bg-white/5 py-3 font-semibold text-white uppercase tracking-wider">
+									Produtos
+								</TableCell>
+								<TableCell className={cn("text-center font-bold text-white")}>
+									<Link
+										target="_blank"
+										href={"https://aluno.meucurso.com.br"}
+									>
+										Recurso (Plataforma Gratuita)
+									</Link>
+								</TableCell>
+								<TableCell className={cn("text-center font-bold text-white")}>
+									<a href={"#ia-pro"}>Comprar Agora</a>
+								</TableCell>
+								<TableCell className={cn("text-center font-bold text-white")}>
+									<a href={"#premium"}>Comprar Agora</a>
+								</TableCell>
+							</TableRow>
 						</TableBody>
 					</Table>
 				</div>
 			</div>
+			<span
+				id="ia-pro"
+				className="m-25"
+			/>
 
 			<ProductCarouselRender
+				categoryName="Mentoria de Recursos - IA Pro"
+				category={CategoryIds.MENTORIA_RECURSOS_2}
+				categoryUrlKey="mentoria-de-recurso"
+				background="dark"
+			/>
+
+			<span
+				id="premium"
+				className="m-25 mb-30"
+			/>
+
+			<ProductCarouselRender
+				categoryName="Mentoria de Recursos - Premium"
 				category={CategoryIds.MENTORIA_RECURSOS}
 				categoryUrlKey="oab-2-fase-mentoria-de-recurso"
 				background="dark"
