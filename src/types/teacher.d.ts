@@ -14,5 +14,5 @@ interface Teacher {
 	ResumeOverview?: string;
 	TeacherFormalPhotoFileUrl: string;
 	TeacherId: number;
-	IsCoordinator?: boolean
+	IsCoordinator?: boolean;
 }

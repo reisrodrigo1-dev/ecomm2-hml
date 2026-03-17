@@ -55,6 +55,8 @@ enum CategoryIds {
 	RETA_FINAL = 327,
 	RESOL_QUEST = 311,
 	EVENTOS_PRIMEIRA_FASE = 333,
+	MENTORIA_RECURSOS = 194,
+	MENTORIA_RECURSOS_2 = 360,
 
 	// ADV DO FUTURO
 	POS_ADV_FUTURO = 248,
@@ -232,12 +234,12 @@ const categoryTitle = {
 };
 
 export {
+	CategoryIds,
+	CategoryNames,
 	type CategoryUrlKey,
 	FrontendType,
-	CategoryIds,
-	categoryUrlKeysMap,
-	categoryTitle,
-	CategoryNames,
-	categoryCourseUrl,
 	categories,
+	categoryCourseUrl,
+	categoryTitle,
+	categoryUrlKeysMap,
 };

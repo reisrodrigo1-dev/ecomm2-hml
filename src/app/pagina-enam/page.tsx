@@ -1,12 +1,12 @@
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { AccordionMarkdown } from "@/components/accordion/faq";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
 import { CategoryIds } from "@/constants/categories-data";
 import { enamData } from "@/constants/enam/enam-data";
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 
 export const metadata: Metadata = {
 	title: "Exame Nacional da Magistratura ",

@@ -8,11 +8,11 @@ import { Header } from "../components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
 import { EventButton } from "@/components/special/event-button";
+import SemanaConsumidorBanner from "@/components/special/semana-consumidor-banner";
 import { WhatsappButton } from "@/components/special/whatsapp-button";
 import { ToggleSwitcher } from "@/components/ui/toggle-switcher";
 import { ContextWrapper } from "@/context/context-wrapper";
 import { Clarity } from "@/scripts/clarity";
-import SemanaConsumidorBanner from "@/components/special/semana-consumidor-banner";
 
 const openSans = Inter({
 	weight: ["300", "400", "500", "600", "700", "800"],
@@ -107,17 +107,22 @@ export default function RootLayout({
 					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
 						<SemanaConsumidorBanner />
 						<Header />
-						<main className="col relative min-h-screen flex-1 items-center pb-20">
+						<main className="col relative min-h-screen flex-1 items-center">
 							{children}
 							<Analytics />
 							<Clarity />
 							<SpeedInsights />
-							<EventButton type="mobile" />
-							<ToggleSwitcher />
-							<WhatsappButton />
+							<div className="pointer-events-none sticky bottom-10 z-9999 flex h-0 flex-col items-end gap-2 self-end px-5">
+								<div className="pointer-events-auto flex -translate-y-full flex-col items-end gap-2 pb-5">
+									<EventButton type="mobile" />
+									<ToggleSwitcher />
+									<WhatsappButton />
+								</div>
+							</div>
 						</main>
 						<Footer />
 						<MobileFooter />
+
 						<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />
 					</div>
 				</ContextWrapper>

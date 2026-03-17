@@ -16,6 +16,7 @@ interface ProductProductProps {
 	categoryUrl?: string;
 	categoryName?: string;
 	itemsPerView?: number;
+	background: "bright" | "dark" | "default";
 }
 
 const ProductCarousel = memo(
@@ -24,6 +25,7 @@ const ProductCarousel = memo(
 		categoryUrl,
 		categoryName,
 		itemsPerView = 3,
+		background = "default",
 	}: ProductProductProps) => {
 		const howManyItems = () => {
 			switch (true) {
@@ -34,15 +36,13 @@ const ProductCarousel = memo(
 				case itemsPerView === 2 && products.length >= 2:
 					return 2;
 				case itemsPerView > 3 && products.length <= 3:
-					return 3;
-				case itemsPerView > 2 && products.length <= 2:
-					return 2;
-				case products.length === 2:
-					return 2;
+					return products.length;
 			}
 		};
 
 		const showItemsPerView = howManyItems();
+
+		console.log(showItemsPerView);
 
 		return (
 			<Carousel
@@ -55,9 +55,19 @@ const ProductCarousel = memo(
 					showItemsPerView === 4 && "xl:max-w-7xl",
 					showItemsPerView === 3 && "xl:max-w-5xl",
 					showItemsPerView === 2 && "xl:max-w-5xl",
+					showItemsPerView === 1 && "items-center",
 				)}
 			>
-				<h1 className="mb-2 text-center font-bold text-3xl">{categoryName}</h1>
+				<h1
+					className={cn(
+						"mb-2 text-center font-bold text-3xl",
+						background === "dark" && "text-white",
+						background === "bright" && "text-black",
+						background === "default" && "text-black",
+					)}
+				>
+					{categoryName}
+				</h1>
 				<CarouselContent className="md:flex md:justify-start">
 					{products.map((item) => (
 						<CarouselItem

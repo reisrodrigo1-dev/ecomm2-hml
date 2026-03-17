@@ -5,10 +5,10 @@ interface AddressDetailsResponse {
 	bairro: string;
 	localidade: string;
 	CityId: number;
-	City: City
+	City: City;
 	uf: string;
 	StateId: number;
-	State: State
+	State: State;
 	ibge: string;
 	gia: string;
 	ddd: string;

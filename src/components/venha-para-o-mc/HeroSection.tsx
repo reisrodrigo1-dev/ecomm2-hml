@@ -1,9 +1,9 @@
-import React from 'react';
+import React from "react";
 
 const HeroSection: React.FC = () => {
-  return (
-    <section className="bg-white py-16 px-4 w-full overflow-hidden">
-      <style>{`
+	return (
+		<section className="bg-white py-16 px-4 w-full overflow-hidden">
+			<style>{`
         @keyframes slideInDown {
           from {
             opacity: 0;
@@ -60,17 +60,21 @@ const HeroSection: React.FC = () => {
           box-shadow: 0 10px 25px rgba(239, 68, 68, 0.2);
         }
       `}</style>
-      
-      <div className="w-full text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 animate-slide-in-down">
-          Venha fazer parte do Time de Professores, Tutores e Conteudistas do <span className="text-red-600">MeuCurso Educacional</span>
-        </h1>
-        <p className="text-lg md:text-xl text-slate-600 mb-8 max-w-4xl mx-auto animate-slide-in-up">
-          O MeuCurso Educacional está em crescimento e sempre em busca de <span className="font-semibold text-slate-900">NOVOS TALENTOS</span> para aulas em curso preparatório, graduação, pós-graduação, produção de conteúdo ou cursos independentes.
-        </p>
-      </div>
-    </section>
-  );
+
+			<div className="w-full text-center">
+				<h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 animate-slide-in-down">
+					Venha fazer parte do Time de Professores, Tutores e Conteudistas do{" "}
+					<span className="text-red-600">MeuCurso Educacional</span>
+				</h1>
+				<p className="text-lg md:text-xl text-slate-600 mb-8 max-w-4xl mx-auto animate-slide-in-up">
+					O MeuCurso Educacional está em crescimento e sempre em busca de{" "}
+					<span className="font-semibold text-slate-900">NOVOS TALENTOS</span>{" "}
+					para aulas em curso preparatório, graduação, pós-graduação, produção
+					de conteúdo ou cursos independentes.
+				</p>
+			</div>
+		</section>
+	);
 };
 
 export default HeroSection;

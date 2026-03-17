@@ -17,7 +17,10 @@ const MobileCourseSheet = (props: MobileCourseSheetProps) => {
 	const [open, setOpen] = useState(false);
 
 	return (
-		<Sheet open={open} onOpenChange={setOpen}>
+		<Sheet
+			open={open}
+			onOpenChange={setOpen}
+		>
 			<SheetTrigger>
 				<List
 					className="opacity-45"

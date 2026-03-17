@@ -1,12 +1,12 @@
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { AccordionMarkdown } from "@/components/accordion/faq";
+import WheelClient from "@/components/blackfriday/WheelClient";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
 import { CategoryIds } from "@/constants/categories-data";
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import WheelClient from "@/components/blackfriday/WheelClient";
 
 export const metadata: Metadata = {
 	title: "Promoções de Dezembro - Ofertas Especiais em Cursos Jurídicos",

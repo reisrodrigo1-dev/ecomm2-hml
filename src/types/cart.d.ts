@@ -14,7 +14,10 @@ interface Cart {
 	addCartItem: ({
 		URLKey,
 		childProduct,
-	}: { URLKey: string; childProduct?: Product }) => Promise<
+	}: {
+		URLKey: string;
+		childProduct?: Product;
+	}) => Promise<
 		| {
 				redirect?: string;
 		  }

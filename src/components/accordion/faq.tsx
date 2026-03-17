@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noArrayIndexKey: <pq sim> */
 import { MarkdownAccordion } from "@/components/markdown/markdown-accordion";
 import {
 	Accordion,
@@ -7,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-interface AccordionProps {
+interface FAQProps {
 	items: {
 		title: string;
 		content: string;
@@ -16,15 +17,19 @@ interface AccordionProps {
 	backgroundColor?: "background" | "bright" | "dark";
 }
 
-const AccordionMarkdown = ({
+const FAQ = ({
 	items,
 	className,
 	backgroundColor = "background",
-}: AccordionProps) => {
+}: FAQProps) => {
 	return (
 		<Accordion
 			type="multiple"
-			className={cn(className, "rounded-md border")}
+			className={cn(
+				className,
+				"rounded-md border",
+				backgroundColor === "dark" && "dark",
+			)}
 		>
 			{items.map((item, i) => (
 				<AccordionItem
@@ -35,9 +40,9 @@ const AccordionMarkdown = ({
 					<AccordionTrigger
 						className={cn(
 							"px-5",
-							backgroundColor === "dark" && "bg-neutral-700",
+							backgroundColor === "dark" && "bg-white text-black",
+							backgroundColor === "bright" && "bg-black text-white",
 							backgroundColor === "background" && "dark:bg-neutral-800/45",
-							backgroundColor === "bright" && "bg-white",
 						)}
 					>
 						<MarkdownAccordion content={item.title} />
@@ -45,8 +50,8 @@ const AccordionMarkdown = ({
 					<AccordionContent
 						className={cn(
 							"pt-3 pr-20 pl-5",
-							backgroundColor === "dark" && "bg-neutral-800",
-							backgroundColor === "bright" && "bg-white",
+							backgroundColor === "dark" && "bg-white text-black",
+							backgroundColor === "bright" && "bg-neutral-900 text-white",
 							backgroundColor === "background" &&
 								"bg-background dark:brightness-85",
 						)}
@@ -59,4 +64,4 @@ const AccordionMarkdown = ({
 	);
 };
 
-export { AccordionMarkdown, type AccordionProps };
+export { FAQ };

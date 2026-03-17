@@ -181,7 +181,7 @@ const ProductTree = () => {
 										</div>
 									))}
 								{!!isDeepPmg &&
-								isDeepPmg.Children.map((item: ProductChildren, i: number) => (
+									isDeepPmg.Children.map((item: ProductChildren, i: number) => (
 										<div
 											key={item.ProductGroupChildId}
 											className="h-max"

@@ -6,7 +6,9 @@ import type { ReactNode } from "react";
 
 export default async function CourseLayout({
 	children,
-}: { children: ReactNode }) {
+}: {
+	children: ReactNode;
+}) {
 	const headerList = await headers();
 	const pathSegment = headerList.get("x-pathname")?.split("/").pop();
 
