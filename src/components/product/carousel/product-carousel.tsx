@@ -16,7 +16,7 @@ interface ProductProductProps {
 	categoryUrl?: string;
 	categoryName?: string;
 	itemsPerView?: number;
-	background: "bright" | "dark" | "default";
+	background?: "bright" | "dark" | "default";
 }
 
 const ProductCarousel = memo(
@@ -41,8 +41,6 @@ const ProductCarousel = memo(
 		};
 
 		const showItemsPerView = howManyItems();
-
-		console.log(showItemsPerView);
 
 		return (
 			<Carousel
