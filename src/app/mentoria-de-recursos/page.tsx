@@ -303,7 +303,7 @@ export default function MentoriaPage() {
 									</TableCell>
 								))}
 							</TableRow>
-							<TableRow className="border-white/20 border-t-2 hover:bg-transparent [&_a]:underline">
+							<TableRow className="border-white/20 border-t-2 hover:bg-transparent">
 								<TableCell className="bg-white/5 py-3 font-semibold text-white uppercase tracking-wider">
 									Produtos
 								</TableCell>
