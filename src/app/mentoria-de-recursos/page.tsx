@@ -144,7 +144,7 @@ export default function MentoriaPage() {
 					<div className="mb-6 grid grid-cols-6 gap-8 lg:flex-row [&_h3]:text-center [&_h3]:text-[#C8102E] [&_p]:text-[#1A1A1A]">
 						<div className="col-span-6">
 							<Iframe
-								src="https://www.youtube.com/embed/LJwIdiPSUlU?si=qElfxdV6fYASIqE8"
+								src="https://www.youtube.com/embed/k-oL6whIXlQ?si=iwomgruOxlNo3nb8"
 								alt="YouTube video player"
 							/>
 						</div>
