@@ -334,6 +334,14 @@ export const EspelhoMC = () => {
       return;
     }
 
+    if (!hasAtLeastOneResourceSaved) {
+      setSubmitFeedback({
+        type: 'error',
+        message: 'Salve ao menos 1 questão passível de recurso antes de enviar.'
+      });
+      return;
+    }
+
     const confirmed = window.confirm(
       'Todos os dados foram preenchidos corretamente. Deseja confirmar o envio?'
     );
@@ -586,7 +594,7 @@ export const EspelhoMC = () => {
             <div className="mt-4 flex flex-col gap-2">
               {!isSubmitLockedUntilRefresh && !canSubmitResource && (
                 <p className="text-xs text-gray-500">
-                  Preencha Mentoria contratada, CPF, Whatsapp, pelo menos 1 campo do motivo principal da reprovação e salve ao menos 1 questão passível de recurso para habilitar o envio.
+                  Preencha Mentoria contratada, CPF, Whatsapp e pelo menos 1 campo do motivo principal da reprovação para habilitar o envio.
                 </p>
               )}
 
@@ -806,6 +814,12 @@ export const EspelhoMC = () => {
                     ? 'Envio bloqueado até atualizar a página'
                     : 'Enviar Recurso'}
                 </button>
+
+                {!isSubmitLockedUntilRefresh && !hasAtLeastOneResourceSaved && (
+                  <p className="mt-3 text-sm font-medium text-red-700">
+                    Salve ao menos 1 questão passível de recurso para enviar.
+                  </p>
+                )}
               </div>
             </div>
           ) : (
