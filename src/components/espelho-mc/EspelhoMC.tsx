@@ -197,10 +197,30 @@ export const EspelhoMC = () => {
     }));
   };
 
+  const getItemMaxScore = (itemId: string) => {
+    if (!selectedArea) {
+      return 0;
+    }
+
+    for (const section of selectedArea.sections) {
+      const item = section.items.find((sectionItem) => sectionItem.id === itemId);
+
+      if (item) {
+        return Math.max(...item.options);
+      }
+    }
+
+    return 0;
+  };
+
   const handleOpenResourceModal = (itemId: string) => {
     const existing = resourceByItemId[itemId] || emptyRecursoData;
+    const maxScore = getItemMaxScore(itemId);
     setActiveResourceItemId(itemId);
-    setResourceDraft(existing);
+    setResourceDraft({
+      ...existing,
+      requestedScore: maxScore
+    });
   };
 
   const handleCloseResourceModal = () => {
@@ -213,11 +233,13 @@ export const EspelhoMC = () => {
       return;
     }
 
+    const maxScore = getItemMaxScore(activeResourceItemId);
+
     setResourceByItemId((prev) => ({
       ...prev,
       [activeResourceItemId]: {
         ...resourceDraft,
-        requestedScore: Number(resourceDraft.requestedScore) || 0
+        requestedScore: maxScore
       }
     }));
 
@@ -410,7 +432,7 @@ export const EspelhoMC = () => {
       setSubmitFeedback({
         type: 'success',
         message:
-          'Confirmamos o recebimento do seu recurso. As informações estão em análise por nossos sistemas de IA, e o professor responsável fará a avaliação e retornará em breve.'
+          'Recurso recebido com sucesso! Nossa IA já iniciou a análise do seu espelho e, em breve, você receberá um retorno detalhado com a avaliação completa da sua estratégia recursal.'
       });
     } catch (err) {
       console.error('[EspelhoMC] erro ao enviar recurso:', err);
@@ -426,7 +448,7 @@ export const EspelhoMC = () => {
       <div className="sticky top-0 z-40 bg-gradient-to-r from-gray-900 to-gray-800 border-b-4 border-red-600 shadow-xl w-screen -ml-[calc((100vw-100%)/2)]">
         <div className="w-full px-4 md:px-6 py-6 md:py-8">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-            Calculadora Espelho OAB 2ª Fase 45
+            Mentoria de Recurso IA PRO
           </h1>
           <p className="text-gray-300 text-sm md:text-base">
             2ª Fase - Avalie sua prova prático-profissional
@@ -444,13 +466,6 @@ export const EspelhoMC = () => {
             onAreaChange={handleAreaChange}
           />
         </div>
-
-        {/* Piece Info */}
-        {selectedArea && (
-          <div className="mb-8 w-full bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-600 rounded-lg p-4 md:p-6">
-            <p className="text-sm md:text-base text-gray-700"><span className="font-semibold">Peça Prático-Profissional:</span> <span className="text-red-700 font-bold">{selectedArea.piece}</span></p>
-          </div>
-        )}
 
         {selectedArea && (
           <div className="mb-8 w-full rounded-xl border border-red-200 bg-white p-4 md:p-6 shadow-md">
@@ -540,8 +555,10 @@ export const EspelhoMC = () => {
 
               {submitFeedback && (
                 <p
-                  className={`text-xs ${
-                    submitFeedback.type === 'success' ? 'text-green-700' : 'text-red-600'
+                  className={`rounded-lg border px-3 py-2 ${
+                    submitFeedback.type === 'success'
+                      ? 'border-green-200 bg-green-50 text-sm md:text-base font-semibold text-green-800'
+                      : 'border-red-200 bg-red-50 text-sm font-medium text-red-700'
                   }`}
                 >
                   {submitFeedback.message}
@@ -553,7 +570,7 @@ export const EspelhoMC = () => {
 
         {selectedArea && (
           <div className="mb-8 w-full rounded-xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm">
-            <h3 className="text-base md:text-lg font-bold text-gray-800 mb-3">Como usar esta calculadora</h3>
+            <h3 className="text-base md:text-lg font-bold text-gray-800 mb-3">Como usar a Plataforma de Mentoria IA PRO</h3>
             <div className="space-y-2 text-sm md:text-base text-gray-700">
               <p>
                 1. Antes de iniciar o espelho, indique com precisão o <strong>motivo da reprovação</strong>. A IA e o professor elaborarão o recurso a depender deste motivo.
@@ -711,6 +728,13 @@ export const EspelhoMC = () => {
           </div>
         )}
 
+        {/* Piece Info */}
+        {selectedArea && (
+          <div className="mb-8 w-full bg-gradient-to-r from-red-50 to-red-100 border-l-4 border-red-600 rounded-lg p-4 md:p-6">
+            <p className="text-sm md:text-base text-gray-700"><span className="font-semibold">Peça Prático-Profissional:</span> <span className="text-red-700 font-bold">{selectedArea.piece}</span></p>
+          </div>
+        )}
+
         {/* Sections Content */}
         <div className="w-full">
           {selectedArea ? (
@@ -725,6 +749,17 @@ export const EspelhoMC = () => {
                   hasSavedResource={(itemId) => Boolean(resourceByItemId[itemId])}
                 />
               ))}
+
+              <div className="mt-6 rounded-xl border border-red-200 bg-white p-4 md:p-6 shadow-sm">
+                <button
+                  type="button"
+                  onClick={handleSubmitResource}
+                  disabled={isSubmittingResource || !canSubmitResource}
+                  className="w-full rounded-lg bg-red-600 px-4 py-3 text-sm md:text-base font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {isSubmittingResource ? 'Enviando recurso...' : 'Enviar Recurso'}
+                </button>
+              </div>
             </div>
           ) : (
             <div className="bg-white rounded-xl shadow-lg p-12 text-center w-full">
@@ -761,13 +796,8 @@ export const EspelhoMC = () => {
               min={0}
               step={0.05}
               value={resourceDraft.requestedScore}
-              onChange={(e) =>
-                setResourceDraft((prev) => ({
-                  ...prev,
-                  requestedScore: Number(e.target.value)
-                }))
-              }
-              className="w-full rounded-lg border border-gray-700 bg-gray-800 px-3 py-2 text-white outline-none focus:border-red-500"
+              readOnly
+              className="w-full rounded-lg border border-gray-700 bg-gray-700/60 px-3 py-2 text-white outline-none"
             />
           </div>
 
