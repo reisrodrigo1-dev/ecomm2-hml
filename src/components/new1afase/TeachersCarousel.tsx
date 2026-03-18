@@ -11,9 +11,7 @@ interface TeachersCarouselProps {
 	teachers: Teacher[];
 }
 
-const TeachersCarousel = ({
-	teachers,
-}: TeachersCarouselProps) => {
+const TeachersCarousel = ({ teachers }: TeachersCarouselProps) => {
 	return (
 		<Carousel
 			className="w-full select-none"

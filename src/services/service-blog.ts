@@ -40,26 +40,24 @@ const fetchBlog = cache(
 				 *	To be more clear I break the function in two phases
 				 */
 
-				res
-					.slice(0, 3)
-					.map(async (post) => {
-						if (!post._links["wp:featuredmedia"]) {
-							return { ...post, image: FALLBACK_IMAGE };
-						}
+				res.slice(0, 3).map(async (post) => {
+					if (!post._links["wp:featuredmedia"]) {
+						return { ...post, image: FALLBACK_IMAGE };
+					}
 
-						const image = await fetchImages(
-							post._links["wp:featuredmedia"][0].href,
-						);
+					const image = await fetchImages(
+						post._links["wp:featuredmedia"][0].href,
+					);
 
-						/**
-						 *
-						 * After fetch the link, we return the same child object
-						 * but inserting the new image prop
-						 *
-						 */
+					/**
+					 *
+					 * After fetch the link, we return the same child object
+					 * but inserting the new image prop
+					 *
+					 */
 
-						return { ...post, image };
-					}),
+					return { ...post, image };
+				}),
 			);
 			return posts;
 		} catch (e) {

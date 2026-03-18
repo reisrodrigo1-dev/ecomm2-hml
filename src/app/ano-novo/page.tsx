@@ -1,10 +1,9 @@
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
-import { Blog } from "@/components/blog/blog";
-import { Button } from "@/components/ui/button";
-import { DiscountCard } from "@/components/special/discount-card";
-import { Fireworks } from "@/components/special/fireworks";
-import { ProductsSection } from "@/components/special/products-section";
 import type { Metadata } from "next";
+import { FAQ } from "@/components/accordion/faq";
+import { Blog } from "@/components/blog/blog";
+import { DiscountCard } from "@/components/special/discount-card";
+import { ProductsSection } from "@/components/special/products-section";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
 	title: "2026 de Sucesso - Ofertas Especiais em Cursos Jurídicos",
@@ -22,7 +21,10 @@ function getPromoStatus() {
 
 	// Calcula dias restantes
 	const diffTime = promoEnd.getTime() - now.getTime();
-	const daysRemaining = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+	const daysRemaining = Math.max(
+		0,
+		Math.ceil(diffTime / (1000 * 60 * 60 * 24)),
+	);
 
 	return {
 		isActive,
@@ -54,8 +56,7 @@ export default function AnoNovoPage() {
 			},
 			{
 				title: "Quais formas de pagamento são aceitas?",
-				content:
-					"Aceitamos cartão de crédito (parcelado em até 12x) e PIX.",
+				content: "Aceitamos cartão de crédito (parcelado em até 12x) e PIX.",
 			},
 		],
 	};
@@ -84,14 +85,14 @@ export default function AnoNovoPage() {
 
 			{/* Hero Section */}
 			<div className="flex flex-col items-center justify-center py-8 md:py-16 px-4 text-center">
-			
 				<h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">
 					<span className="text-amber-400">2026</span>
 					<br />
 					<span className="text-white">de sucesso!</span>
 				</h2>
 				<p className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl break-words hyphens-none">
-					Desejamos um 2026 de muito sucesso... Seja nos Concursos Públicos, no Exame de Ordem ou turbinando sua Advocacia com nossas Pós-graduações
+					Desejamos um 2026 de muito sucesso... Seja nos Concursos Públicos, no
+					Exame de Ordem ou turbinando sua Advocacia com nossas Pós-graduações
 				</p>
 
 				{/* Contador de dias restantes */}
@@ -114,7 +115,7 @@ export default function AnoNovoPage() {
 							href="#produtos"
 							className="flex items-center gap-2"
 						>
-							 VER TODAS AS OFERTAS
+							VER TODAS AS OFERTAS
 						</a>
 					</Button>
 
@@ -123,7 +124,7 @@ export default function AnoNovoPage() {
 							href="#produtos"
 							className="flex items-center gap-2"
 						>
-							 GARANTIR MINHA VAGA
+							GARANTIR MINHA VAGA
 						</a>
 					</Button>
 				</div>
@@ -228,7 +229,7 @@ export default function AnoNovoPage() {
 
 			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5 py-12">
 				<Blog isDarkBackground />
-				<AccordionMarkdown
+				<FAQ
 					className="w-full text-white"
 					items={anoNovoData.accordion}
 				/>
@@ -238,11 +239,10 @@ export default function AnoNovoPage() {
 			{promoStatus.isActive && (
 				<div className="hidden md:block fixed top-30 right-4 z-40 bg-gradient-to-r from-amber-500 to-yellow-500 text-black px-4 py-3 rounded-full shadow-2xl border-2 border-white animate-pulse">
 					<div className="text-center">
-						<div className="font-bold text-sm">
-							🎯 2026 SUCESSO
-						</div>
+						<div className="font-bold text-sm">🎯 2026 SUCESSO</div>
 						<div className="text-xs">
-							Termina em {promoStatus.daysRemaining} {promoStatus.daysRemaining === 1 ? "dia" : "dias"}!
+							Termina em {promoStatus.daysRemaining}{" "}
+							{promoStatus.daysRemaining === 1 ? "dia" : "dias"}!
 						</div>
 					</div>
 				</div>

@@ -39,55 +39,57 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 				type="single"
 				collapsible
 			>
-			{courses?.map((item, i) => {
-				// Se não tem filhos, renderiza como Link direto
-				if (item.ChildCategory.length <= 0) {
-					return (
-						<Link
-							key={item.id}
-							href={`/categorias/${item.UrlKey}`}
-							className="w-full border-b block"
-							onClick={onNavigate}
-						>
-							<div className="p-4 w-full">
-								<h4 className="text-start font-semibold">{item.text}</h4>
-							</div>
-						</Link>
-					);
-				}
-
-				// Se tem filhos, renderiza como AccordionItem
-				return (
-					<AccordionItem
-						value={item.id.toString()}
-						className="w-full justify-between border-b"
-						key={item.id}
-					>
-						<AccordionTrigger className="p-4 classNameHeader w-full hover:no-underline">
-							<h4 className="text-start font-semibold">{item.text}</h4>
-						</AccordionTrigger>
-						<AccordionContent className="col w-full items-start divide-y-2 ">
+				{courses?.map((item, i) => {
+					// Se não tem filhos, renderiza como Link direto
+					if (item.ChildCategory.length <= 0) {
+						return (
 							<Link
-								href={item.URL || `/categorias/${item.UrlKey}`}
-								className="w-full block"
+								key={item.id}
+								href={`/categorias/${item.UrlKey}`}
+								className="w-full border-b block"
 								onClick={onNavigate}
 							>
-								<h5 className="p-2 px-4 font-semibold text-blue-600">Ver tudo</h5>
+								<div className="p-4 w-full">
+									<h4 className="text-start font-semibold">{item.text}</h4>
+								</div>
 							</Link>
-							{item.ChildCategory.map((product) => (
+						);
+					}
+
+					// Se tem filhos, renderiza como AccordionItem
+					return (
+						<AccordionItem
+							value={item.id.toString()}
+							className="w-full justify-between border-b"
+							key={item.id}
+						>
+							<AccordionTrigger className="p-4 classNameHeader w-full hover:no-underline">
+								<h4 className="text-start font-semibold">{item.text}</h4>
+							</AccordionTrigger>
+							<AccordionContent className="col w-full items-start divide-y-2 ">
 								<Link
-									key={product.id}
-									href={`/categorias/${product.UrlKey}`}
+									href={item.URL || `/categorias/${item.UrlKey}`}
 									className="w-full block"
 									onClick={onNavigate}
 								>
-									<h5 className="p-2 px-4 ">{product.text}</h5>
+									<h5 className="p-2 px-4 font-semibold text-blue-600">
+										Ver tudo
+									</h5>
 								</Link>
-							))}
-						</AccordionContent>
-					</AccordionItem>
-				);
-			})}
+								{item.ChildCategory.map((product) => (
+									<Link
+										key={product.id}
+										href={`/categorias/${product.UrlKey}`}
+										className="w-full block"
+										onClick={onNavigate}
+									>
+										<h5 className="p-2 px-4 ">{product.text}</h5>
+									</Link>
+								))}
+							</AccordionContent>
+						</AccordionItem>
+					);
+				})}
 			</Accordion>
 		</div>
 	);

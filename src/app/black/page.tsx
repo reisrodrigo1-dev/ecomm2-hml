@@ -1,12 +1,11 @@
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { FAQ } from "@/components/accordion/faq";
+import WheelClient from "@/components/blackfriday/WheelClient";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
 import { CategoryIds } from "@/constants/categories-data";
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import WheelClient from "@/components/blackfriday/WheelClient";
 
 export const metadata: Metadata = {
 	title: "Promoções de Dezembro - Ofertas Especiais em Cursos Jurídicos",
@@ -467,7 +466,7 @@ export default function BlackFridayPage() {
 
 			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
 				<Blog isDarkBackground />
-				<AccordionMarkdown
+				<FAQ
 					className="w-full text-white"
 					items={blackFridayData.accordion}
 				/>

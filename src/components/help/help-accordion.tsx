@@ -15,7 +15,11 @@ const HelpAccordionItem = ({
 	id,
 	title,
 	children,
-}: { title: string; id: string; children: ReactNode }) => {
+}: {
+	title: string;
+	id: string;
+	children: ReactNode;
+}) => {
 	return (
 		<AccordionItem
 			value={id}

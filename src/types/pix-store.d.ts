@@ -6,7 +6,6 @@ interface PaymentStore {
 	resetPixInfo: () => void;
 	creditCardInfo?: {
 		OrderId: number;
-		
 	};
 	pixInfo?: {
 		OrderId: CheckoutResponse["OrderId"];
