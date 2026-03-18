@@ -475,6 +475,20 @@ export const EspelhoMC = () => {
 
       {/* Main Content */}
       <div className="w-full px-4 md:px-6 py-8">
+        {/* YouTube Video */}
+        <div className="mb-6 w-full flex justify-center">
+          <div className="rounded-xl overflow-hidden shadow-lg" style={{ width: '600px', height: '400px' }}>
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/mCjisQzPbbA"
+              title="Mentoria de Recurso IA PRO e PREMIUM"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </div>
+
         {/* Area Selector */}
         <div className="mb-8 w-full">
           <AreaSelector
