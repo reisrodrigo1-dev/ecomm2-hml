@@ -65,6 +65,15 @@ const getSelectedReprovalReasonDetails = (reasonData: ReprovalReasonData) => {
   }
 };
 
+const hasAtLeastOneReprovalReasonFieldFilled = (reasonData: ReprovalReasonData) => {
+  return [
+    reasonData.insuficienciaNota,
+    reasonData.inadequacaoPeca,
+    reasonData.eliminacaoMotivo,
+    reasonData.outroMotivo
+  ].some((value) => value.trim().length > 0);
+};
+
 const formatWhatsappAsRequested = (value: string) => {
   const onlyDigits = value.replace(/\D/g, '');
   const localDigits = onlyDigits.startsWith('55') ? onlyDigits.slice(2) : onlyDigits;
@@ -110,7 +119,6 @@ export const EspelhoMC = () => {
   const [activeResourceItemId, setActiveResourceItemId] = useState<string | null>(null);
   const [resourceDraft, setResourceDraft] = useState<RecursoData>(emptyRecursoData);
   const [cpf, setCpf] = useState(formatCpf(loggedCpf));
-  const [professor, setProfessor] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [uploadedPdf, setUploadedPdf] = useState<File | null>(null);
   const [pdfError, setPdfError] = useState('');
@@ -160,12 +168,12 @@ export const EspelhoMC = () => {
   const normalizedCpf = cpf.replace(/\D/g, '');
   const normalizedWhatsapp = whatsapp.replace(/\D/g, '');
   const selectedReprovalReasonDetails = getSelectedReprovalReasonDetails(reprovalReasonData);
+  const hasAnyReprovalReasonFilled = hasAtLeastOneReprovalReasonFieldFilled(reprovalReasonData);
   const canSubmitResource =
     normalizedCpf.length === 11 &&
     normalizedWhatsapp.length >= 10 &&
     !pdfError &&
-    Boolean(reprovalReasonData.selectedOption) &&
-    selectedReprovalReasonDetails.length > 0;
+    hasAnyReprovalReasonFilled;
 
   const handleAreaChange = (areaId: string) => {
     if (!session?.user) {
@@ -275,8 +283,11 @@ export const EspelhoMC = () => {
       return;
     }
 
-    if (!reprovalReasonData.selectedOption) {
-      setSubmitFeedback({ type: 'error', message: 'Selecione o motivo principal da reprovação.' });
+    if (!hasAnyReprovalReasonFilled) {
+      setSubmitFeedback({
+        type: 'error',
+        message: 'Preencha pelo menos 1 campo do motivo principal da reprovação.'
+      });
       return;
     }
 
@@ -365,7 +376,6 @@ export const EspelhoMC = () => {
         student: {
           fullName: loggedName.trim(),
           email: loggedEmail.trim(),
-          professor: professor.trim(),
           whatsapp: whatsapp.trim(),
           cpf: cpf.trim()
         },
@@ -479,17 +489,6 @@ export const EspelhoMC = () => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">Professor</label>
-                <input
-                  type="text"
-                  value={professor}
-                  onChange={(e) => setProfessor(e.target.value)}
-                  placeholder="Nome do professor"
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-800 outline-none focus:border-red-500"
-                />
-              </div>
-
-              <div>
                 <label className="mb-1 block text-sm font-semibold text-gray-700">Whatsapp (enviaremos instruções)</label>
                 <input
                   type="tel"
@@ -535,7 +534,7 @@ export const EspelhoMC = () => {
 
               {!canSubmitResource && (
                 <p className="text-xs text-gray-500">
-                  Preencha CPF, Whatsapp e o motivo principal da reprovação para habilitar o envio do recurso.
+                  Preencha CPF, Whatsapp e pelo menos 1 campo do motivo principal da reprovação para habilitar o envio do recurso.
                 </p>
               )}
 
