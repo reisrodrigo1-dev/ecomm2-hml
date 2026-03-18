@@ -126,6 +126,7 @@ export const EspelhoMC = () => {
   const [uploadedPdf, setUploadedPdf] = useState<File | null>(null);
   const [pdfError, setPdfError] = useState('');
   const [isSubmittingResource, setIsSubmittingResource] = useState(false);
+  const [isSubmitLockedUntilRefresh, setIsSubmitLockedUntilRefresh] = useState(false);
   const [submitFeedback, setSubmitFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [reprovalReasonData, setReprovalReasonData] = useState<ReprovalReasonData>(emptyReprovalReasonData);
 
@@ -178,6 +179,7 @@ export const EspelhoMC = () => {
     !pdfError &&
     Boolean(mentoriaContratada) &&
     hasAnyReprovalReasonFilled;
+  const isSubmitButtonDisabled = isSubmittingResource || isSubmitLockedUntilRefresh || !canSubmitResource;
 
   const handleAreaChange = (areaId: string) => {
     if (!session?.user) {
@@ -337,6 +339,8 @@ export const EspelhoMC = () => {
     if (!confirmed) {
       return;
     }
+
+    setIsSubmitLockedUntilRefresh(true);
 
     const items = selectedArea.sections.flatMap((section) => {
       const sectionTitle = section.title || 'Peça Prático-Profissional';
@@ -567,15 +571,25 @@ export const EspelhoMC = () => {
               <button
                 type="button"
                 onClick={handleSubmitResource}
-                disabled={isSubmittingResource || !canSubmitResource}
+                  disabled={isSubmitButtonDisabled}
                 className="w-full rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmittingResource ? 'Enviando recurso...' : 'Enviar Recurso'}
+                  {isSubmittingResource
+                    ? 'Enviando recurso...'
+                    : isSubmitLockedUntilRefresh
+                    ? 'Envio bloqueado até atualizar a página'
+                    : 'Enviar Recurso'}
               </button>
 
-              {!canSubmitResource && (
+              {!isSubmitLockedUntilRefresh && !canSubmitResource && (
                 <p className="text-xs text-gray-500">
                   Preencha Mentoria contratada, CPF, Whatsapp e pelo menos 1 campo do motivo principal da reprovação para habilitar o envio do recurso.
+                </p>
+              )}
+
+              {isSubmitLockedUntilRefresh && (
+                <p className="text-xs text-gray-500">
+                  O envio desta sessão foi bloqueado. Atualize a página para liberar um novo envio.
                 </p>
               )}
 
@@ -780,10 +794,14 @@ export const EspelhoMC = () => {
                 <button
                   type="button"
                   onClick={handleSubmitResource}
-                  disabled={isSubmittingResource || !canSubmitResource}
+                  disabled={isSubmitButtonDisabled}
                   className="w-full rounded-lg bg-red-600 px-4 py-3 text-sm md:text-base font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {isSubmittingResource ? 'Enviando recurso...' : 'Enviar Recurso'}
+                  {isSubmittingResource
+                    ? 'Enviando recurso...'
+                    : isSubmitLockedUntilRefresh
+                    ? 'Envio bloqueado até atualizar a página'
+                    : 'Enviar Recurso'}
                 </button>
               </div>
             </div>
