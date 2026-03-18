@@ -817,7 +817,7 @@ export const EspelhoMC = () => {
 
                 {!isSubmitLockedUntilRefresh && !hasAtLeastOneResourceSaved && (
                   <p className="mt-3 text-sm font-medium text-red-700">
-                    Salve ao menos 1 questão passível de recurso para enviar.
+                    ATENÇÃO! Preencha corretamente o espelho de prova com as questões passíveis de recurso antes do envio.
                   </p>
                 )}
               </div>
