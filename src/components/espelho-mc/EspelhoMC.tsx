@@ -173,12 +173,14 @@ export const EspelhoMC = () => {
   const normalizedWhatsapp = whatsapp.replace(/\D/g, '');
   const selectedReprovalReasonDetails = getSelectedReprovalReasonDetails(reprovalReasonData);
   const hasAnyReprovalReasonFilled = hasAtLeastOneReprovalReasonFieldFilled(reprovalReasonData);
+  const hasAtLeastOneResourceSaved = Object.keys(resourceByItemId).length > 0;
   const canSubmitResource =
     normalizedCpf.length === 11 &&
     normalizedWhatsapp.length >= 10 &&
     !pdfError &&
     Boolean(mentoriaContratada) &&
-    hasAnyReprovalReasonFilled;
+    hasAnyReprovalReasonFilled &&
+    hasAtLeastOneResourceSaved;
   const isSubmitButtonDisabled = isSubmittingResource || isSubmitLockedUntilRefresh || !canSubmitResource;
 
   const handleAreaChange = (areaId: string) => {
@@ -582,22 +584,9 @@ export const EspelhoMC = () => {
             </p>
 
             <div className="mt-4 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={handleSubmitResource}
-                  disabled={isSubmitButtonDisabled}
-                className="w-full rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                  {isSubmittingResource
-                    ? 'Enviando recurso...'
-                    : isSubmitLockedUntilRefresh
-                    ? 'Envio bloqueado até atualizar a página'
-                    : 'Enviar Recurso'}
-              </button>
-
               {!isSubmitLockedUntilRefresh && !canSubmitResource && (
                 <p className="text-xs text-gray-500">
-                  Preencha Mentoria contratada, CPF, Whatsapp e pelo menos 1 campo do motivo principal da reprovação para habilitar o envio do recurso.
+                  Preencha Mentoria contratada, CPF, Whatsapp, pelo menos 1 campo do motivo principal da reprovação e salve ao menos 1 questão passível de recurso para habilitar o envio.
                 </p>
               )}
 
