@@ -811,7 +811,7 @@ export const EspelhoMC = () => {
                   {isSubmittingResource
                     ? 'Enviando recurso...'
                     : isSubmitLockedUntilRefresh
-                    ? 'Envio bloqueado até atualizar a página'
+                    ? 'Recurso enviado - Não é possível enviar novamente'
                     : 'Enviar Recurso'}
                 </button>
 
