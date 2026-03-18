@@ -1,13 +1,66 @@
 'use client';
 
 interface ScoreStickyBarProps {
-  totalScore: number;
+  probableScore: number;
+  resourceScore: number;
+  recursalMargin: number;
+  scoreWithAppeal: number;
   maxScore: number;
+  hasFilledItems: boolean;
 }
 
-export const ScoreStickyBar = ({ totalScore, maxScore }: ScoreStickyBarProps) => {
-  const isApproved = totalScore >= 6.0;
-  const percentage = (totalScore / maxScore) * 100;
+export const ScoreStickyBar = ({
+  probableScore,
+  resourceScore,
+  recursalMargin,
+  scoreWithAppeal,
+  maxScore,
+  hasFilledItems
+}: ScoreStickyBarProps) => {
+  const isApproved = probableScore >= 6.0;
+  const hasAppealApprovalChance = scoreWithAppeal >= 6.0 && probableScore < 6.0;
+  const percentage = (probableScore / maxScore) * 100;
+  const appealProgress = (scoreWithAppeal / 6.0) * 100;
+
+  // Probabilidade de aprovação com recurso:
+  // - Se nota provável >= 6.0: probabilidade muito alta.
+  // - Se nota com provimento >= 6.0: existe chance real, com piso mínimo.
+  // - Se nota com provimento < 6.0: chance limitada por não alcançar a nota de corte.
+  const approvalProbability = (() => {
+    if (!hasFilledItems) {
+      return 0;
+    }
+
+    const clamp = (value: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, value));
+
+    const baseProgress = clamp(probableScore / 6.0, 0, 1);
+    const optimisticProgress = clamp(scoreWithAppeal / 6.0, 0, 1);
+    const resourceStrength = clamp(resourceScore / 2.0, 0, 1);
+    const aboveCutoff = clamp((scoreWithAppeal - 6.0) / 2.0, 0, 1);
+
+    if (probableScore >= 6.0) {
+      return 97;
+    }
+
+    let value: number;
+
+    if (scoreWithAppeal >= 6.0) {
+      // Chance real de aprovação: aumenta com folga acima de 6.0,
+      // sustentação da nota base e robustez do recurso.
+      value = Math.round(
+        62 + aboveCutoff * 22 + baseProgress * 10 + resourceStrength * 6
+      );
+    } else {
+      // Ainda abaixo da nota de corte mesmo com provimento.
+      value = Math.round(
+        20 + optimisticProgress * 35 + baseProgress * 10 + resourceStrength * 5
+      );
+      value = Math.min(value, 64);
+    }
+
+    return clamp(value, 5, 99);
+  })();
 
   // Determine progress color based on score
   const getProgressColor = () => {
@@ -27,47 +80,73 @@ export const ScoreStickyBar = ({ totalScore, maxScore }: ScoreStickyBarProps) =>
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t-2 border-red-600 shadow-2xl">
-      <div className="max-w-7xl mx-auto px-4 py-4 md:py-5 flex items-center justify-between">
-        <div className="flex items-center gap-6 flex-1">
-          <div>
-            <p className="text-xs md:text-sm text-gray-400 mb-1">Nota provável:</p>
-            <p className={`text-2xl md:text-3xl font-bold transition-colors ${getStatusTextColor()}`}>
-              {totalScore.toFixed(2)} / {maxScore.toFixed(2)}
-            </p>
-            <p className="text-[10px] md:text-xs text-gray-300 mt-2 max-w-xl">
-              O cálculo é elaborado com base no espelho extraoficial preparado pelos professores do MeuCurso e corresponde a uma probabilidade. Acompanhe a publicação do gabarito oficial para obter o resultado real.
-            </p>
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t-2 border-red-600 bg-gray-900 shadow-2xl">
+      <div className="mx-auto w-full max-w-7xl px-4 py-3 md:py-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="rounded-lg bg-gray-800/70 p-2.5">
+            <p className="text-[11px] text-gray-400">Nota provável</p>
+            <p className={`text-lg font-bold ${getStatusTextColor()}`}>{probableScore.toFixed(2)}</p>
           </div>
 
-          {/* Progress Bar with Dynamic Color */}
-          <div className="hidden md:flex flex-1 max-w-xs">
-            <div className="flex-1">
-              <div className="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
-                <div
-                  className={`h-full transition-all duration-300 ${getProgressColor()}`}
-                  style={{ width: `${Math.min(percentage, 100)}%` }}
-                />
-              </div>
-              <p className="text-xs text-gray-400 mt-1 text-right">
-                {percentage.toFixed(0)}%
-              </p>
+          <div className="rounded-lg bg-gray-800/70 p-2.5">
+            <p className="text-[11px] text-gray-400">Nota de recurso</p>
+            <p className="text-lg font-bold text-white">{resourceScore.toFixed(2)}</p>
+          </div>
+
+          <div className="rounded-lg bg-gray-800/70 p-2.5">
+            <p className="text-[11px] text-gray-400">Margem recursal</p>
+            <p className="text-lg font-bold text-white">{recursalMargin.toFixed(2)}</p>
+          </div>
+
+          <div className="rounded-lg bg-gray-800/70 p-2.5">
+            <p className="text-[11px] text-gray-400">Com provimento</p>
+            <p className="text-lg font-bold text-white">{scoreWithAppeal.toFixed(2)}</p>
+          </div>
+
+          <div className="col-span-2 md:col-span-4 lg:col-span-1 rounded-lg bg-gray-800/70 p-2.5">
+            <p className="text-[11px] text-gray-400">Chance recursal</p>
+            <p className="text-lg font-bold text-white">{approvalProbability}%</p>
+          </div>
+        </div>
+
+        <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <div className="mb-1 flex items-center justify-between text-xs text-gray-300">
+              <span>Progresso para 6.0 com recurso</span>
+              <span>{Math.min(appealProgress, 100).toFixed(0)}%</span>
+            </div>
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-gray-700">
+              <div
+                className={`h-full transition-all duration-300 ${getProgressColor()}`}
+                style={{ width: `${Math.min(appealProgress, 100)}%` }}
+              />
             </div>
           </div>
+
+          <div
+            className={`inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-bold whitespace-nowrap ${
+              isApproved
+                ? 'bg-green-600 text-white'
+                : hasAppealApprovalChance
+                ? 'bg-blue-600 text-white'
+                : approvalProbability >= 60
+                ? 'bg-yellow-600 text-white'
+                : 'bg-red-600 text-white'
+            }`}
+          >
+            {isApproved
+              ? '✓ Aprovado'
+              : hasAppealApprovalChance
+              ? '↗ Chance com recurso'
+              : approvalProbability >= 60
+              ? '⚠ Em disputa'
+              : '✗ Reprovado'}
+          </div>
         </div>
 
-        {/* Status Badge */}
-        <div
-          className={`px-4 md:px-6 py-2 md:py-3 rounded-lg font-bold text-sm md:text-base whitespace-nowrap transition-all ${
-            isApproved
-              ? 'bg-green-600 text-white shadow-lg'
-              : percentage >= 50
-              ? 'bg-yellow-600 text-white shadow-lg'
-              : 'bg-red-600 text-white shadow-lg'
-          }`}
-        >
-          {isApproved ? '✓ Aprovado' : percentage >= 50 ? '⚠ Borderline' : '✗ Reprovado'}
-        </div>
+        <p className="mt-2 text-[10px] text-gray-400 md:text-xs">
+          Probabilidade estimada por modelo interno: nota provável, nota com provimento e força do recurso pleiteado.
+        </p>
       </div>
     </div>
   );

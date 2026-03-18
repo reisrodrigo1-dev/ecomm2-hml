@@ -8,12 +8,16 @@ interface SectionCardProps {
   section: EspelhoSection;
   scores: EspelhoScores;
   onScoreChange: (itemId: string, score: number) => void;
+  onOpenResourceModal: (itemId: string) => void;
+  hasSavedResource: (itemId: string) => boolean;
 }
 
 export const SectionCard = ({
   section,
   scores,
-  onScoreChange
+  onScoreChange,
+  onOpenResourceModal,
+  hasSavedResource
 }: SectionCardProps) => {
   const sectionScore = section.items.reduce((sum, item) => {
     return sum + (scores[item.id] || 0);
@@ -77,6 +81,8 @@ export const SectionCard = ({
             item={item}
             selectedScore={scores[item.id] || 0}
             onScoreChange={(score: number) => onScoreChange(item.id, score)}
+            onOpenResource={() => onOpenResourceModal(item.id)}
+            hasSavedResource={hasSavedResource(item.id)}
           />
         ))}
       </div>

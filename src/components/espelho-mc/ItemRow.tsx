@@ -1,18 +1,21 @@
 'use client';
 
 import { EspelhoItem } from '@/types/espelho';
-import { useState } from 'react';
 
 interface ItemRowProps {
   item: EspelhoItem;
   selectedScore: number;
   onScoreChange: (score: number) => void;
+  onOpenResource: () => void;
+  hasSavedResource: boolean;
 }
 
 export const ItemRow = ({
   item,
   selectedScore,
-  onScoreChange
+  onScoreChange,
+  onOpenResource,
+  hasSavedResource
 }: ItemRowProps) => {
   const isAnswered = selectedScore > 0;
 
@@ -22,6 +25,19 @@ export const ItemRow = ({
         <p className="text-sm md:text-base font-medium text-gray-700 flex-1">
           {item.description}
         </p>
+        <button
+          type="button"
+          onClick={onOpenResource}
+          className={`h-8 w-8 rounded-full border text-sm transition-colors flex-shrink-0 ${
+            hasSavedResource
+              ? 'border-red-600 bg-red-600 text-white'
+              : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-100'
+          }`}
+          aria-label="Abrir rascunho de recurso"
+          title="Abrir rascunho de recurso"
+        >
+          ✏️
+        </button>
         {isAnswered && (
           <span className="text-lg md:text-xl text-green-500 font-bold flex-shrink-0">✓</span>
         )}
