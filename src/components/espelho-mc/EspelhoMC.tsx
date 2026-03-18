@@ -34,6 +34,8 @@ interface ReprovalReasonData {
   outroMotivo: string;
 }
 
+type MentoriaContratadaOption = '' | 'ia-pro' | 'premium';
+
 const emptyRecursoData: RecursoData = {
   requestedScore: 0,
   responseLines: '',
@@ -118,6 +120,7 @@ export const EspelhoMC = () => {
   const [resourceByItemId, setResourceByItemId] = useState<Record<string, RecursoData>>({});
   const [activeResourceItemId, setActiveResourceItemId] = useState<string | null>(null);
   const [resourceDraft, setResourceDraft] = useState<RecursoData>(emptyRecursoData);
+  const [mentoriaContratada, setMentoriaContratada] = useState<MentoriaContratadaOption>('');
   const [cpf, setCpf] = useState(formatCpf(loggedCpf));
   const [whatsapp, setWhatsapp] = useState('');
   const [uploadedPdf, setUploadedPdf] = useState<File | null>(null);
@@ -173,6 +176,7 @@ export const EspelhoMC = () => {
     normalizedCpf.length === 11 &&
     normalizedWhatsapp.length >= 10 &&
     !pdfError &&
+    Boolean(mentoriaContratada) &&
     hasAnyReprovalReasonFilled;
 
   const handleAreaChange = (areaId: string) => {
@@ -305,6 +309,11 @@ export const EspelhoMC = () => {
       return;
     }
 
+    if (!mentoriaContratada) {
+      setSubmitFeedback({ type: 'error', message: 'Selecione a mentoria contratada.' });
+      return;
+    }
+
     if (!hasAnyReprovalReasonFilled) {
       setSubmitFeedback({
         type: 'error',
@@ -406,6 +415,10 @@ export const EspelhoMC = () => {
           areaName: selectedArea.name,
           piece: selectedArea.piece
         },
+        mentoriaContratada: {
+          value: mentoriaContratada,
+          label: mentoriaContratada === 'ia-pro' ? 'IA PRO' : 'PREMIUM'
+        },
         reprovalReason: {
           selectedOption: reprovalReasonData.selectedOption,
           details: selectedReprovalReasonDetails,
@@ -448,7 +461,7 @@ export const EspelhoMC = () => {
       <div className="sticky top-0 z-40 bg-gradient-to-r from-gray-900 to-gray-800 border-b-4 border-red-600 shadow-xl w-screen -ml-[calc((100vw-100%)/2)]">
         <div className="w-full px-4 md:px-6 py-6 md:py-8">
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
-            Mentoria de Recurso IA PRO
+            Mentoria de Recurso IA PRO e PREMIUM
           </h1>
           <p className="text-gray-300 text-sm md:text-base">
             2ª Fase - Avalie sua prova prático-profissional
@@ -490,6 +503,19 @@ export const EspelhoMC = () => {
                   readOnly
                   className="w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-gray-700"
                 />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-sm font-semibold text-gray-700">Mentoria contratada</label>
+                <select
+                  value={mentoriaContratada}
+                  onChange={(e) => setMentoriaContratada(e.target.value as MentoriaContratadaOption)}
+                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-800 outline-none focus:border-red-500"
+                >
+                  <option value="">Selecione</option>
+                  <option value="ia-pro">1 - IA PRO</option>
+                  <option value="premium">2 - PREMIUM</option>
+                </select>
               </div>
 
               <div>
@@ -549,7 +575,7 @@ export const EspelhoMC = () => {
 
               {!canSubmitResource && (
                 <p className="text-xs text-gray-500">
-                  Preencha CPF, Whatsapp e pelo menos 1 campo do motivo principal da reprovação para habilitar o envio do recurso.
+                  Preencha Mentoria contratada, CPF, Whatsapp e pelo menos 1 campo do motivo principal da reprovação para habilitar o envio do recurso.
                 </p>
               )}
 
