@@ -57,7 +57,7 @@ const aboutHelp: InfoChild[] = [
 		openNewTab: true,
 	},
 	{ infoTitle: "Depoimentos", infoLink: "/" },
-	{ infoTitle: "Embaixadores", infoLink: "/Ambassors" },
+	{ infoTitle: "Embaixadores", infoLink: "/embaixadores" },
 	{ infoTitle: "Livraria", infoLink: "/livraria" },
 	{ infoTitle: "Parceiros", infoLink: "/" },
 	{
@@ -65,7 +65,7 @@ const aboutHelp: InfoChild[] = [
 		infoLink: "https://meucurso.vagas.solides.com.br/",
 		openNewTab: true,
 	},
-	{ infoTitle: "/Professor", infoLink: "/Professor" },
+	{ infoTitle: "Professores", infoLink: "/professor" },
 ];
 
 const presencialAttendantArray: InfoChild[] = [

@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase-client';
+import { uploadPdfDirectToBlob, validatePdfUpload } from '@/lib/blob-upload';
 import { EspelhoScores, EspelhoSection } from '@/types/espelho';
 import { espelhoMCData } from '@/constants/espelho-mc-data';
 import { useModal } from '@/store/modal-store';
@@ -124,6 +125,7 @@ export const EspelhoMC = () => {
   const [cpf, setCpf] = useState(formatCpf(loggedCpf));
   const [whatsapp, setWhatsapp] = useState('');
   const [uploadedPdf, setUploadedPdf] = useState<File | null>(null);
+  const [pdfUploadProgress, setPdfUploadProgress] = useState(0);
   const [pdfError, setPdfError] = useState('');
   const [isSubmittingResource, setIsSubmittingResource] = useState(false);
   const [isSubmitLockedUntilRefresh, setIsSubmitLockedUntilRefresh] = useState(false);
@@ -256,23 +258,18 @@ export const EspelhoMC = () => {
 
   const handlePdfChange = (file: File | null) => {
     setPdfError('');
+    setPdfUploadProgress(0);
 
     if (!file) {
       setUploadedPdf(null);
       return;
     }
 
-    const maxSize = 9 * 1024 * 1024;
+    const validationError = validatePdfUpload(file);
 
-    if (file.type !== 'application/pdf') {
+    if (validationError) {
       setUploadedPdf(null);
-      setPdfError('Envie um arquivo PDF válido.');
-      return;
-    }
-
-    if (file.size > maxSize) {
-      setUploadedPdf(null);
-      setPdfError('O arquivo excede 9MB.');
+      setPdfError(validationError);
       return;
     }
 
@@ -398,22 +395,15 @@ export const EspelhoMC = () => {
       let pdfFileName: string | null = null;
 
       if (uploadedPdf) {
-        const uploadForm = new FormData();
-        uploadForm.append('file', uploadedPdf);
+        setPdfUploadProgress(5);
 
-        const uploadRes = await fetch('/api/upload-pdf', {
-          method: 'POST',
-          body: uploadForm
+        const uploadData = await uploadPdfDirectToBlob(uploadedPdf, 'espelho-resources', (pct) => {
+          setPdfUploadProgress(Math.max(5, pct));
         });
 
-        if (!uploadRes.ok) {
-          const uploadErr = await uploadRes.json().catch(() => null);
-          throw new Error(uploadErr?.error ?? 'Falha no upload do PDF.');
-        }
-
-        const uploadData = await uploadRes.json() as { downloadUrl: string; fileName: string };
         pdfUrl = uploadData.downloadUrl;
         pdfFileName = uploadData.fileName;
+        setPdfUploadProgress(100);
       }
 
       const docRef = await addDoc(collection(db, 'espelho_resource_submissions'), {
@@ -451,7 +441,14 @@ export const EspelhoMC = () => {
         scoresByItemId,
         resourcesByItemId,
         items,
-        attachment: pdfUrl ? { fileName: pdfFileName, downloadUrl: pdfUrl } : null,
+        attachment: pdfUrl
+          ? {
+              fileName: pdfFileName,
+              downloadUrl: pdfUrl,
+              uploadedAt: new Date().toISOString(),
+              mimeType: 'application/pdf'
+            }
+          : null,
         submittedAtClient: new Date().toISOString(),
         createdAt: serverTimestamp()
       });
@@ -463,7 +460,8 @@ export const EspelhoMC = () => {
       });
     } catch (err) {
       console.error('[EspelhoMC] erro ao enviar recurso:', err);
-      setSubmitFeedback({ type: 'error', message: 'Falha ao enviar recurso. Tente novamente.' });
+      const errorMessage = err instanceof Error ? err.message : 'Falha ao enviar recurso. Tente novamente.';
+      setSubmitFeedback({ type: 'error', message: errorMessage });
     } finally {
       setIsSubmittingResource(false);
     }
@@ -571,7 +569,7 @@ export const EspelhoMC = () => {
 
             <div className="mt-4">
               <label className="mb-1 block text-sm font-semibold text-gray-700">
-                Arquivo único com peça e questões em pdf (até 9mb)
+                Arquivo único com peça e questões em pdf (até 15MB)
               </label>
               <input
                 type="file"
@@ -585,6 +583,9 @@ export const EspelhoMC = () => {
                 </p>
               )}
               {pdfError && <p className="mt-2 text-xs text-red-600">{pdfError}</p>}
+              {isSubmittingResource && uploadedPdf && pdfUploadProgress > 0 && (
+                <p className="mt-2 text-xs text-blue-700">Enviando PDF... {pdfUploadProgress}%</p>
+              )}
             </div>
 
             <p className="mt-4 text-sm text-gray-600">
