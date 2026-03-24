@@ -1,5 +1,8 @@
+import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { auth } from "@/auth";
+import { CreateCalendarForm } from "@/components/admin/calendar/create-calendar-form";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Calendar } from "@/components/calendar/calendar";
 import { CourseCta } from "@/components/courses/course-cta";
@@ -7,12 +10,9 @@ import { ProductCarouselRender } from "@/components/product/carousel/product-car
 import { RecomendationCard } from "@/components/recomendation/recomendation-card";
 import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
-import {
-	calendarOab2,
-	categoryEnumOAB2,
-	recommendedCards,
-} from "@/constants/oab2/oab2-data";
+import { categoryEnumOAB2, recommendedCards } from "@/constants/oab2/oab2-data";
 import { segundaFaseData } from "@/constants/pages";
+import { PageTypeEnum, calendarTable, db } from "@/db";
 
 export const metadata: Metadata = {
 	title: "Curso 2ª Fase da OAB | Online e Presencial",
@@ -20,7 +20,13 @@ export const metadata: Metadata = {
 		"Prepare-se para a 2ª Fase da OAB com nosso curso. Escolha entre aulas online ou presenciais para o seu aprendizado. Inscreva-se no Meu Curso.",
 };
 
-export default function CourseOab2Page() {
+export default async function CourseOab2Page() {
+	const session = await auth();
+
+	const calendars = await db.query.calendarTable.findMany({
+		where: eq(calendarTable.pageId, PageTypeEnum.OAB_1_FASE),
+	});
+
 	return (
 		<div>
 			<h1 className="sr-only">Curso 2ª Fase da OAB | Online e Presencial</h1>
@@ -37,10 +43,17 @@ export default function CourseOab2Page() {
 					/>
 				</section>
 				<section className="col justify-center gap-10 md:flex-row">
-					<Calendar
-						title="Cronograma MeuCurso - 45º Exame de Ordem"
-						calendar={calendarOab2}
-					/>
+					{calendars.map((item) => (
+						<Calendar
+							key={item.id}
+							title={item.name}
+							calendarId={item.id}
+						/>
+					))}
+
+					{session?.user.Role === "ADMIN" && (
+						<CreateCalendarForm pageId={PageTypeEnum.OAB_2_FASE} />
+					)}
 				</section>
 				<section>
 					<CategoryTabs

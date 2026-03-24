@@ -11,13 +11,12 @@ import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { TeacherCategoryRender } from "@/components/teacher/teacher-categories/teacher-category-render";
 import { BannerId } from "@/constants/banners-data";
 import {
-	calendarOab,
 	categoryEnumEvents,
 	categoryEnumOAB,
 	oabVideos,
 } from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
-import { calendarTable, db } from "@/db";
+import { PageTypeEnum, calendarTable, db } from "@/db";
 
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
 export default async function CourseOab1Page() {
 	const session = await auth();
 	const calendars = await db.query.calendarTable.findMany({
-		where: eq(calendarTable.pageId, 1),
+		where: eq(calendarTable.pageId, PageTypeEnum.OAB_1_FASE),
 	});
 
 	return (
@@ -50,11 +49,6 @@ export default async function CourseOab1Page() {
 					/>
 				</section>
 				<section className="col justify-center gap-10">
-					{/* <Calendar
-						title="EXAME 46"
-						calendar={calendarOab.exame46}
-					/> */}
-
 					{calendars.map((item) => (
 						<Calendar
 							key={item.id}
@@ -62,7 +56,9 @@ export default async function CourseOab1Page() {
 							calendarId={item.id}
 						/>
 					))}
-					{session?.user.Role === "ADMIN" && <CreateCalendarForm pageId={1} />}
+					{session?.user.Role === "ADMIN" && (
+						<CreateCalendarForm pageId={PageTypeEnum.OAB_1_FASE} />
+					)}
 				</section>
 				<section className="col">
 					<CategoryTabs

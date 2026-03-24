@@ -18,9 +18,9 @@ export const userRoleEnum = pgEnum("user_role", [
 ]);
 
 export const pageTypeEnum = pgEnum("page_type", [
-	"HOME",
 	"OAB_1_FASE",
 	"OAB_2_FASE",
+	"HOME",
 	"POS",
 	"CONCURSOS",
 	"ADV_DO_FUTURO",
@@ -29,6 +29,19 @@ export const pageTypeEnum = pgEnum("page_type", [
 	"BLACK",
 	"EVENT",
 ]);
+
+export const PageTypeEnum = {
+	OAB_1_FASE: 1,
+	OAB_2_FASE: 2,
+	HOME: 3,
+	POS: 4,
+	CONCURSOS: 5,
+	ADV_DO_FUTURO: 6,
+	LIVRARIA: 7,
+	COURSE: 8,
+	BLACK: 9,
+	EVENT: 10,
+} as const;
 
 export const usersTable = pgTable("user", {
 	id: serial("id").primaryKey(),
