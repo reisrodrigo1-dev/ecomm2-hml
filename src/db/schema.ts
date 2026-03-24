@@ -63,6 +63,7 @@ export const eventTable = pgTable("event", {
 	days: varchar("days").notNull(),
 	month: varchar("month").notNull(),
 	important: boolean().default(false),
+	expired: boolean().default(false),
 	redirectUrl: varchar("redirect_url"),
 	redirectContent: varchar("redirect_content"),
 	createdBy: varchar("created_by").notNull(),

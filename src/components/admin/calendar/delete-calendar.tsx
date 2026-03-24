@@ -30,7 +30,6 @@ const DeleteCalendar = ({ calendarId, calendarName }: DeleteCalendarProps) => {
 		<Dialog>
 			<DialogTrigger asChild>
 				<Button
-					size={"sm"}
 					variant={"destructive"}
 					className="self-end"
 				>

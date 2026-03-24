@@ -1,8 +1,14 @@
 interface Calendar {
-	content: string;
-	day: string;
 	id: number;
-	link?: string;
-	month?: Month | null;
-	highlighted?: boolean;
+	calendarId: number;
+	createdAt?: Date;
+	updatedAt?: Date;
+	content: string;
+	days: string;
+	month: string;
+	important?: boolean | null;
+	expired?: boolean | null;
+	redirectUrl?: string | null;
+	redirectContent?: string | null;
+	createdBy?: string;
 }

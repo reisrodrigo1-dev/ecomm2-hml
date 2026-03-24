@@ -3,7 +3,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
 	PlusCircleIcon,
 	TrashIcon,
-	X,
 	XIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
@@ -48,7 +47,7 @@ const CreateCalendarForm = ({ pageId }: { pageId: number }) => {
 		resolver: zodResolver(calendarSchema),
 		defaultValues: {
 			calendarName: "",
-			events: [{ content: "", day: "", link: "", month: "Jan" }],
+			events: [{ content: "", days: "", link: "", month: "Jan" }],
 		},
 	});
 
@@ -102,7 +101,7 @@ const CreateCalendarForm = ({ pageId }: { pageId: number }) => {
 										<InputFormCustom
 											control={form.control}
 											className="col-span-1"
-											name={`events.${index}.day`}
+											name={`events.${index}.days`}
 											label="Dia"
 										/>
 
@@ -161,7 +160,7 @@ const CreateCalendarForm = ({ pageId }: { pageId: number }) => {
 								<Button
 									type="button"
 									onClick={() =>
-										append({ content: "", day: "", link: "", month: "Jan" })
+										append({ content: "", days: "", link: "", month: "Jan" })
 									}
 								>
 									<PlusCircleIcon />

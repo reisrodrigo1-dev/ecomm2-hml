@@ -21,11 +21,44 @@ const saveCalendar = async ({
 	await Promise.all(
 		data.events.map((item) =>
 			db.insert(eventTable).values({
-				days: item.day,
+				days: item.days,
 				month: item.month,
 				content: item.content,
 				redirectUrl: item.link,
 				calendarId: calendar.id,
+				createdBy: "system",
+			}),
+		),
+	);
+};
+
+const editCalendar = async ({
+	data,
+	calendarId,
+}: {
+	data: CalendarSchemaType;
+	calendarId: number;
+}) => {
+	console.log(data.events);
+
+	if (data.calendarName)
+		await db
+			.update(calendarTable)
+			.set({ name: data.calendarName })
+			.where(eq(calendarTable.id, calendarId));
+
+	await db.delete(eventTable).where(eq(eventTable.calendarId, calendarId));
+
+	await Promise.all(
+		data.events.map((item) =>
+			db.insert(eventTable).values({
+				days: item.days,
+				month: item.month,
+				content: item.content,
+				redirectUrl: item.link,
+				expired: item.expired,
+				important: item.important,
+				calendarId,
 				createdBy: "system",
 			}),
 		),
@@ -42,4 +75,4 @@ const deleteCalendar = async ({ calendarId }: { calendarId: number }) => {
 	await db.delete(calendarTable).where(eq(calendarTable.id, calendarId));
 };
 
-export { deleteCalendar, getCalendar, saveCalendar };
+export { deleteCalendar, editCalendar, getCalendar, saveCalendar };

@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Serif, Poppins, Sora } from "next/font/google";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { ThemeProvider } from "next-themes";
 import { Header } from "../components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
@@ -101,23 +102,28 @@ export default function RootLayout({
 			<body
 				className={`${notoSerif.variable} ${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>
-				<ContextWrapper>
-					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
-						{/* <PromoBar /> */}
-						<Header />
-						<main className="col relative min-h-screen flex-1 items-center">
-							{children}
-							<Analytics />
-							<SpeedInsights />
-							<EventButton type="mobile" />
-							<ToggleSwitcher />
-							<WhatsappButton />
-						</main>
-						<Footer />
-						<MobileFooter />
-						<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />
-					</div>
-				</ContextWrapper>
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="light"
+				>
+					<ContextWrapper>
+						<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
+							{/* <PromoBar /> */}
+							<Header />
+							<main className="col relative min-h-screen flex-1 items-center">
+								{children}
+								<Analytics />
+								<SpeedInsights />
+								<EventButton type="mobile" />
+								<ToggleSwitcher />
+								<WhatsappButton />
+							</main>
+							<Footer />
+							<MobileFooter />
+							<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />
+						</div>
+					</ContextWrapper>
+				</ThemeProvider>
 			</body>
 		</html>
 	);
