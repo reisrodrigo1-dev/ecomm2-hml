@@ -24,7 +24,7 @@ export default async function CourseOab2Page() {
 	const session = await auth();
 
 	const calendars = await db.query.calendarTable.findMany({
-		where: eq(calendarTable.pageId, PageTypeEnum.OAB_1_FASE),
+		where: eq(calendarTable.pageId, PageTypeEnum.OAB_2_FASE),
 	});
 
 	return (

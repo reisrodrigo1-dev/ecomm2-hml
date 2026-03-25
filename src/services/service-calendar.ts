@@ -39,8 +39,6 @@ const editCalendar = async ({
 	data: CalendarSchemaType;
 	calendarId: number;
 }) => {
-	console.log(data.events);
-
 	if (data.calendarName)
 		await db
 			.update(calendarTable)
