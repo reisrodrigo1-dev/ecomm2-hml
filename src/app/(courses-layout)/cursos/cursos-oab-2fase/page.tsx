@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { auth } from "@/auth";
 import { CreateCalendarForm } from "@/components/admin/calendar/create-calendar-form";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
-import { Calendar } from "@/components/calendar/calendar";
+import { CalendarWrapper } from "@/components/calendar/calendar-wrapper";
 import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { RecomendationCard } from "@/components/recomendation/recomendation-card";
@@ -42,9 +42,9 @@ export default async function CourseOab2Page() {
 						}}
 					/>
 				</section>
-				<section className="col justify-center gap-10 md:flex-row">
+				<section className="col items-center justify-center gap-10">
 					{calendars.map((item) => (
-						<Calendar
+						<CalendarWrapper
 							key={item.id}
 							title={item.name}
 							calendarId={item.id}
