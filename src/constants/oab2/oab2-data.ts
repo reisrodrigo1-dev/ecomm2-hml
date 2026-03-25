@@ -1,14 +1,14 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
-	 RETA: {
-	 	id: CategoryIds.RETA_FINAL,
-	 	name: "Reta Final",
-	 	categoryUrlKey: "oab-2-fase-reta-final",
-	 	frontendType: FrontendType.OAB_2,
-	 	urlKey: "OAB2",
+	RETA: {
+		id: CategoryIds.RETA_FINAL,
+		name: "Reta Final",
+		categoryUrlKey: "oab-2-fase-reta-final",
+		frontendType: FrontendType.OAB_2,
+		urlKey: "OAB2",
 		colors: { primary: "bg-course-oab-primary" },
-	 	title: "COMECE SEUS ESTUDOS AGORA!",
+		title: "COMECE SEUS ESTUDOS AGORA!",
 	},
 	CURSOS: {
 		id: CategoryIds.OAB_2_PAGE,
@@ -88,54 +88,53 @@ const oab2Slides = [
 	},
 ];
 
-const calendarOab2: Calendar[] = [
-	{
-		id: 5,
-		content:
-			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
-		day: "19",
-		month: "Jan",
-	},
-	{
-		id: 6,
-		content: "Resultado preliminar da 1ª fase",
-		day: "19",
-		month: "Jan",
-	},{
-		id: 7,
-		content: "Início novas turmas RETA FINAL 2A FASE OAB",
-		day: "20",
-		month: "Jan",
-	},
+// const calendarOab2: Calendar[] = [
+// 	{
+// 		id: 5,
+// 		content:
+// 			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
+// 		day: "19",
+// 		month: "Jan",
+// 	},
+// 	{
+// 		id: 6,
+// 		content: "Resultado preliminar da 1ª fase",
+// 		day: "19",
+// 		month: "Jan",
+// 	},{
+// 		id: 7,
+// 		content: "Início novas turmas RETA FINAL 2A FASE OAB",
+// 		day: "20",
+// 		month: "Jan",
+// 	},
 
-	{
-		id: 8,
-		content: "Prazo limite para pagamento de reaproveitamento",
-		day: "21",
-		month: "Jan",
-	},
-	
+// 	{
+// 		id: 8,
+// 		content: "Prazo limite para pagamento de reaproveitamento",
+// 		day: "21",
+// 		month: "Jan",
+// 	},
 
-	{
-		id: 9,
-		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
-		day: "30",
-		month: "Jan",
-	},
-	{
-		id: 10,
-		content: "Realização da 2ª fase (prova prático-profissional)",
-		day: "22",
-		month: "Fev",
-	},
-	{
-		id: 11,
-		content:
-			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
-		day: "22",
-		month: "Fev",
-	},
-];
+// 	{
+// 		id: 9,
+// 		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
+// 		day: "30",
+// 		month: "Jan",
+// 	},
+// 	{
+// 		id: 10,
+// 		content: "Realização da 2ª fase (prova prático-profissional)",
+// 		day: "22",
+// 		month: "Fev",
+// 	},
+// 	{
+// 		id: 11,
+// 		content:
+// 			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
+// 		day: "22",
+// 		month: "Fev",
+// 	},
+// ];
 
 const recommendedCards: RecomendationCard[] = [
 	{
@@ -263,9 +262,9 @@ const categoryEnumOAB2 = [
 ];
 
 export {
+	categoriesOab2,
 	categoryEnumOAB2,
 	oab2Slides,
-	categoriesOab2,
-	calendarOab2,
+	// calendarOab2,
 	recommendedCards,
 };

@@ -77,66 +77,66 @@ const categoryEnumOAB = Object.values(categoriesOab).filter(
 	(item) => item.active,
 );
 
-const calendarOab: Record<"exame46", Calendar[]> = {
-	exame46: [
-		{
-			content: "Período de inscrições",
-			day: "02 a 09",
-			month: "Fev",
-			id: 1,
-		},
-		{
-			content: "Início Cronograma 80 dias 1ª Fase OAB",
-			day: "09",
-			month: "Fev",
-			id: 2,
-		},
-		{
-			content: "Início Cronograma 60 dias 1ª Fase OAB",
-			day: "02",
-			month: "Mar",
-			id: 3,
-		},
-		{
-			content:
-				"Publicação do Edital complementar (reaproveitamento da 1ª fase)",
-			day: "26",
-			month: "Mar",
-			id: 4,
-		},
-		{
-			content: "Prazo limite para pagamento da taxa de inscrição OAB 46º",
-			day: "06",
-			month: "Abr",
-			id: 5,
-		},
-		{
-			content: "Realização da 1 ª fase (prova objetiva)",
-			day: "03",
-			month: "Mai",
-			id: 6,
-		},
-		{
-			content: "Realização da 2ª fase (prova prático-profissional)",
-			day: "21",
-			month: "Jun",
-			id: 7,
-		},
-		{
-			content: "Prazo recursal acerca do resultado preliminar da 2ª fase",
-			day: "15 a 17",
-			month: "Jul",
-			id: 8,
-		},
-		{
-			content:
-				"Decisão dos recursos acerca do resultado preliminar e divulgação do resultado final do Exame 46º",
-			day: "29",
-			month: "Jul",
-			id: 9,
-		},
-	],
-} as const;
+// const calendarOab: Record<"exame46", Calendar[]> = {
+// 	exame46: [
+// 		{
+// 			content: "Período de inscrições",
+// 			day: "02 a 09",
+// 			month: "Fev",
+// 			id: 1,
+// 		},
+// 		{
+// 			content: "Início Cronograma 80 dias 1ª Fase OAB",
+// 			day: "09",
+// 			month: "Fev",
+// 			id: 2,
+// 		},
+// 		{
+// 			content: "Início Cronograma 60 dias 1ª Fase OAB",
+// 			day: "02",
+// 			month: "Mar",
+// 			id: 3,
+// 		},
+// 		{
+// 			content:
+// 				"Publicação do Edital complementar (reaproveitamento da 1ª fase)",
+// 			day: "26",
+// 			month: "Mar",
+// 			id: 4,
+// 		},
+// 		{
+// 			content: "Prazo limite para pagamento da taxa de inscrição OAB 46º",
+// 			day: "06",
+// 			month: "Abr",
+// 			id: 5,
+// 		},
+// 		{
+// 			content: "Realização da 1 ª fase (prova objetiva)",
+// 			day: "03",
+// 			month: "Mai",
+// 			id: 6,
+// 		},
+// 		{
+// 			content: "Realização da 2ª fase (prova prático-profissional)",
+// 			day: "21",
+// 			month: "Jun",
+// 			id: 7,
+// 		},
+// 		{
+// 			content: "Prazo recursal acerca do resultado preliminar da 2ª fase",
+// 			day: "15 a 17",
+// 			month: "Jul",
+// 			id: 8,
+// 		},
+// 		{
+// 			content:
+// 				"Decisão dos recursos acerca do resultado preliminar e divulgação do resultado final do Exame 46º",
+// 			day: "29",
+// 			month: "Jul",
+// 			id: 9,
+// 		},
+// 	],
+// } as const;
 
 const oabVideos = [
 	{
@@ -157,10 +157,10 @@ const oabVideos = [
 ];
 
 export {
-	categoryEnumOAB,
 	categoriesOab,
+	// calendarOab,
+	categoryEnumEvents,
+	categoryEnumOAB,
 	events,
 	oabVideos,
-	calendarOab,
-	categoryEnumEvents,
 };
