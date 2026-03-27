@@ -9,8 +9,6 @@ const BannerStripe = async () => {
 		orderBy: (item, { desc }) => [desc(item.id)],
 	});
 
-	console.log(res?.imageUrl);
-
 	if (!res?.imageUrl) return;
 
 	return (
