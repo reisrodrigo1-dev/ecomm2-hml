@@ -1,5 +1,4 @@
 import { PencilLineIcon } from "@phosphor-icons/react/dist/ssr";
-import { BannerStripeForm } from "@/components/banner/banner-stripe-form";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -23,7 +22,6 @@ const BannerStripeModal = async () => {
 				<DialogHeader>
 					<DialogTitle>Insira uma nova tripa</DialogTitle>
 				</DialogHeader>
-				<BannerStripeForm />
 				<DialogFooter>
 					<Button form="stripe-banner-modal">Salvar</Button>
 					<DialogClose asChild>
