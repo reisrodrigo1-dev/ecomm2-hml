@@ -5,7 +5,11 @@ import { db } from "@/db";
 import { BLOB_URL } from "@/env/client";
 
 const BannerStripe = async () => {
-	const res = await db.query.stripeTable.findFirst();
+	const res = await db.query.stripeTable.findFirst({
+		orderBy: (item, { desc }) => [desc(item.id)],
+	});
+
+	console.log(res?.imageUrl);
 
 	if (!res?.imageUrl) return;
 
