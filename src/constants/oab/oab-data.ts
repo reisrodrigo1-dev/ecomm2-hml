@@ -112,6 +112,7 @@ const calendarOab: Record<"exame46", Calendar[]> = {
 			day: "16",
 			month: "Mar",
 			id: 19082413,
+			expired: true,
 		},
 		{
 			content:
@@ -119,6 +120,12 @@ const calendarOab: Record<"exame46", Calendar[]> = {
 			day: "26",
 			month: "Mar",
 			id: 4,
+		},
+		{
+			content: "Cronograma 30 dias",
+			day: "30",
+			month: "Mar",
+			id: 90109249801,
 		},
 		{
 			content: "Prazo limite para pagamento da taxa de inscrição OAB 46º",
@@ -173,10 +180,10 @@ const oabVideos = [
 ];
 
 export {
-	categoryEnumOAB,
+	calendarOab,
 	categoriesOab,
+	categoryEnumEvents,
+	categoryEnumOAB,
 	events,
 	oabVideos,
-	calendarOab,
-	categoryEnumEvents,
 };
