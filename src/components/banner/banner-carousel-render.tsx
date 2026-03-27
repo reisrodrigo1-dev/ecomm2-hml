@@ -5,15 +5,20 @@ import { getBanners } from "@/services/service-banners";
 
 interface BannerCarouselRenderProps {
 	id: BannerId;
+	stripe?: boolean;
 }
 
-const BannerCarouselRender = async ({ id }: BannerCarouselRenderProps) => {
+const BannerCarouselRender = async ({
+	id,
+	stripe = false,
+}: BannerCarouselRenderProps) => {
 	const banners = await getBanners(id);
 
 	return (
 		<div>
 			<BannerCarousel banners={banners} />
-			<BannerStripe />
+			{stripe && <BannerStripe />}
+			{/* {isAccessible.ok && stripe && <BannerStripeModal />} */}
 		</div>
 	);
 };
