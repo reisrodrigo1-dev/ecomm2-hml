@@ -99,6 +99,18 @@ export const pageTable = pgTable("page", {
 	disabled: boolean().default(false),
 });
 
+export const stripeTable = pgTable("stripe", {
+	id: serial("id").primaryKey(),
+	url: varchar("url").notNull(),
+	imageUrl: varchar("image_url").notNull(),
+	campaignName: varchar("campaign_name").notNull(),
+	createdAt: timestamp("created_at").notNull().defaultNow(),
+	updatedAt: timestamp("updated_at")
+		.notNull()
+		.$onUpdate(() => new Date()),
+	disable: boolean("disable").default(false),
+});
+
 export type InsertUser = typeof usersTable.$inferInsert;
 export type SelectUser = typeof usersTable.$inferSelect;
 
@@ -110,3 +122,6 @@ export type SelectEvent = typeof eventTable.$inferSelect;
 
 export type InsertPage = typeof pageTable.$inferInsert;
 export type SelectPage = typeof pageTable.$inferSelect;
+
+export type InsertStripe = typeof stripeTable.$inferInsert;
+export type SelectStripe = typeof stripeTable.$inferSelect;

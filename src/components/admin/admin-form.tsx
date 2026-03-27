@@ -12,28 +12,28 @@ import {
 } from "@/components/ui/select";
 import { pageAdminTypes } from "@/constants/admin";
 import {
-	type AdminFormValidation,
-	adminFormValidation,
+	type AdminCreatePageValidation,
+	adminCreatePageValidation,
 } from "@/lib/validation/admin-form-validation";
 
 const AdminForm = () => {
-	const form = useForm<AdminFormValidation>({
-		resolver: zodResolver(adminFormValidation),
+	const form = useForm<AdminCreatePageValidation>({
+		resolver: zodResolver(adminCreatePageValidation),
+		defaultValues: {
+			pageType: 1,
+		},
 	});
 
 	return (
 		<Form {...form}>
-			{form.watch("pageType")}
-
 			<FormField
 				control={form.control}
 				name={"pageType"}
 				render={({ field }) => (
 					<FormItem>
 						<Select
-							onValueChange={field.onChange}
-							name="pageType"
-							defaultValue={pageAdminTypes.get("event")?.value}
+							onValueChange={(value) => field.onChange(Number(value))}
+							value={String(field.value)}
 						>
 							<SelectTrigger
 								id="pageType"

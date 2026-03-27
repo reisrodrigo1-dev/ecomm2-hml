@@ -1,22 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { db } from "@/db";
+import { BLOB_URL } from "@/env/client";
 
 const BannerStripe = async () => {
-	const url = "/resolucaoquestoes";
-	const image = "/tripa/TRIPA.png";
+	const res = await db.query.stripeTable.findFirst();
+
+	if (!res?.imageUrl) return;
 
 	return (
 		<Link
-			href={url}
+			href={res?.url ?? "/"}
 			target="_blank"
 			className="relative flex h-max w-full max-w-112.5 md:max-w-460"
 		>
 			<AspectRatio ratio={11.22}>
 				<Image
-					alt={"campanha"}
-					src={image}
+					alt={res.campaignName ?? "Mini Banner"}
+					src={`${BLOB_URL}/${res?.imageUrl}`}
 					fill
+					unoptimized
 				/>
 			</AspectRatio>
 		</Link>
