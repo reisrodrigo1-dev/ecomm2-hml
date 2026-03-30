@@ -1,6 +1,7 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { InputFile } from "@/components/form/input/input-file";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ import {
 	adminEditBannerStripe,
 } from "@/lib/validation/admin-form-validation";
 
-const BannerStripeForm = () => {
+const StripeForm = () => {
 	const form = useForm<AdminEditBannerStripe>({
 		resolver: zodResolver(adminEditBannerStripe),
 		defaultValues: {
@@ -48,7 +49,7 @@ const BannerStripeForm = () => {
 						name="campaignName"
 						disabled={isPending}
 					/>
-					<InputFormCustom
+					<InputFile
 						control={form.control}
 						label="Imagem"
 						name="image"
@@ -77,4 +78,4 @@ const BannerStripeForm = () => {
 	);
 };
 
-export { BannerStripeForm };
+export { StripeForm };

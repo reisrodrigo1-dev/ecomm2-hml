@@ -1,4 +1,4 @@
-import { BannerStripeForm } from "@/components/admin/banner/banner-stripe-form";
+import { StripeForm } from "@/components/admin/banner/stripe-form";
 
 export default async function AdminPage() {
 	return (
@@ -8,7 +8,7 @@ export default async function AdminPage() {
 			<div className="flex justify-between rounded-md border p-5">
 				<div>
 					<h2 className="font-bold text-xl">Tripa</h2>
-					<BannerStripeForm />
+					<StripeForm />
 				</div>
 			</div>
 		</div>

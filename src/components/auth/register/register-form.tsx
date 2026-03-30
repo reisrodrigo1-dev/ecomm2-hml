@@ -26,9 +26,7 @@ import {
 	formatPhone,
 } from "@/lib/formatters";
 
-interface RegisterFormProps {}
-
-const RegisterForm = (props: RegisterFormProps) => {
+const RegisterForm = () => {
 	const { refresh } = useRouter();
 	const [step, setStep] = useState<1 | 2>(1);
 	const [isVerified, setIsVerified] = useState({
@@ -229,4 +227,4 @@ const RegisterForm = (props: RegisterFormProps) => {
 	);
 };
 
-export { RegisterForm, type RegisterFormProps };
+export { RegisterForm };
