@@ -93,7 +93,7 @@ const RegisterForm = () => {
 			if (token) {
 				setIsVerified({ ok: true, token });
 			}
-		} catch (e) {
+		} catch {
 			setIsVerified({ ok: false, token: "" });
 		}
 	}
@@ -102,9 +102,7 @@ const RegisterForm = () => {
 		handleCaptchaSubmission(token);
 	};
 
-	function handleExpired() {
-		setIsVerified({ ok: false, token: "" });
-	}
+	const handleExpired = () => setIsVerified({ ok: false, token: "" });
 
 	const registerAccount = async (data: RegisterSchemaType) => {
 		await signUp({ data, token: isVerified.token });
