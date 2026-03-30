@@ -303,7 +303,6 @@
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
-		scroll-behavior: smooth;
 	}
 
 	body {

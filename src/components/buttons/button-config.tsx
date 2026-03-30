@@ -1,4 +1,6 @@
 "use client";
+import { GearIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -12,8 +14,6 @@ import {
 } from "@/components/ui/dialog";
 import { UserConfig } from "@/components/user/user-config";
 import { meuCursoLinks } from "@/constants/links";
-import { GearIcon } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 
 const ButtonConfig = () => {
 	return (

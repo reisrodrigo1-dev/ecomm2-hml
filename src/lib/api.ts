@@ -1,6 +1,6 @@
-import { API_URL } from "@/env";
-import serviceSession from "@/services/service-session";
 import { cache } from "react";
+import { API_URL } from "@/env/server";
+import serviceSession from "@/services/service-session";
 
 type AuthType = "server" | "session" | undefined;
 type CacheOptions = "force-cache" | "no-cache" | "default";

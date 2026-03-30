@@ -1,9 +1,9 @@
 "use client";
+import { User } from "lucide-react";
+import DATA from "../../constants/nav-constants.json";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
 import { useModal } from "@/store/modal-store";
-import { User } from "lucide-react";
-import DATA from "../../constants/nav-constants.json";
 
 interface ButtonLoginProps {}
 
@@ -13,8 +13,8 @@ const ButtonLogin = () => {
 	return (
 		<CustomTooltip content={DATA.LOGIN_BUTTON.TOOL_TIP_TEXT}>
 			<Button
-				onClick={handleLoginModalOpen}
 				variant={"secondary"}
+				onClick={handleLoginModalOpen}
 				className="aspect-square w-max rounded-full"
 			>
 				<User size={20} />

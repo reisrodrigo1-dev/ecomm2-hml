@@ -1,7 +1,8 @@
 "use server";
-import { API_URL } from "@/env";
-import { signIn, signOut } from "../auth";
 import { AuthError } from "next-auth";
+import { signIn, signOut } from "../auth";
+import { API_URL } from "@/env/server";
+import { getUserAdmin } from "@/services/service-admin";
 
 interface APISignInSchema {
 	email: string;
@@ -9,7 +10,7 @@ interface APISignInSchema {
 }
 
 // DO NOT CHANGE FETCH API TO WRAPPER API.POST, IT WILL BREAK
-const signInService = async (data: APISignInSchema) => {
+const signInService = async (data: APISignInSchema): Promise<User | null> => {
 	const res = await fetch(`${API_URL}/api/studentlogin`, {
 		method: "POST",
 		body: JSON.stringify(data),
@@ -21,7 +22,15 @@ const signInService = async (data: APISignInSchema) => {
 	if (!res.ok)
 		throw new Error(`A autenticação falhou: ${res.status} ${res.statusText}`);
 
-	return await res.json();
+	const user: User = await res.json();
+
+	if (!user.CustomerId) return null;
+
+	const { data: adminUser } = await getUserAdmin({
+		customerId: user.CustomerId,
+	});
+
+	return { ...user, Role: adminUser?.role ?? "USER" };
 };
 
 const login = async (value: APISignInSchema) => {
@@ -47,8 +56,6 @@ const login = async (value: APISignInSchema) => {
 	}
 };
 
-const logout = async () => {
-	await signOut({ redirectTo: "https://meucurso.com.br", redirect: true });
-};
+const logout = async () => await signOut();
 
-export { signInService, login, logout };
+export { login, logout, signInService };

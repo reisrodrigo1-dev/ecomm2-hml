@@ -27,7 +27,7 @@ export default function NavbarWithScroll({
 	}, []);
 
 	return (
-		<div className="relative flex justify-center z-90">
+		<div className="relative z-40 flex justify-center">
 			<AnimatePresence initial={false}>
 				{isProductPage && (
 					<motion.header

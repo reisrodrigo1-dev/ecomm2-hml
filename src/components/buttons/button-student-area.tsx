@@ -1,8 +1,10 @@
+"use client";
+
+import { StudentIcon } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
 import DATA from "@/constants/nav-constants.json";
-import { Student } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 
 const ButtonStudentArea = () => {
 	const { STUDENT_AREA } = DATA;
@@ -18,7 +20,7 @@ const ButtonStudentArea = () => {
 					href={STUDENT_AREA.LINK}
 					target="_blank"
 				>
-					<Student />
+					<StudentIcon />
 				</Link>
 			</Button>
 		</CustomTooltip>

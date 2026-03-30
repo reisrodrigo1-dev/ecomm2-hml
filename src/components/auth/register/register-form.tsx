@@ -1,4 +1,9 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import type ReCAPTCHA from "react-google-recaptcha";
+import { useForm } from "react-hook-form";
 import { RegisterSteps } from "@/components/auth/register/register-steps";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Captcha } from "@/components/special/captcha";
@@ -20,12 +25,6 @@ import {
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
-
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import type ReCAPTCHA from "react-google-recaptcha";
-import { useForm } from "react-hook-form";
 
 interface RegisterFormProps {}
 
