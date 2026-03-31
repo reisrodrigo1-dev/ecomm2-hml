@@ -107,4 +107,4 @@ const fetchCartItems = async (): Promise<Order | undefined> => {
 	}
 };
 
-export { deleteCartItem, fetchCartItems, addCartItemService };
+export { addCartItemService, deleteCartItem, fetchCartItems };

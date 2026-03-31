@@ -8,6 +8,7 @@ const useSaveCalendar = () =>
 		mutationKey: ["calendar-save"],
 		mutationFn: saveCalendar,
 		onSuccess: () => toast.success("deu certo"),
+		onError: ({ message, code }) => toast.error(`[${code}]: ${message}`),
 	});
 
 export { useSaveCalendar };

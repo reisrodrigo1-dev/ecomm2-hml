@@ -1,12 +1,23 @@
 "use client";
-import { zodResolver } from "@hookform/resolvers/zod";
+
 import {
-	PlusCircleIcon,
-	TrashIcon,
-	XIcon,
-} from "@phosphor-icons/react/dist/ssr";
+	DndContext,
+	type DragEndEvent,
+	PointerSensor,
+	closestCenter,
+	useSensor,
+	useSensors,
+} from "@dnd-kit/core";
+import {
+	SortableContext,
+	verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { PlusCircleIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
+import { SortableRow } from "@/components/admin/calendar/sortable-row";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,32 +27,19 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
-} from "@/components/ui/form";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
+import { Form } from "@/components/ui/form";
 import { Separator } from "@/components/ui/separator";
+import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useSaveCalendar } from "@/hooks/handle-save-calendar";
 import {
 	type CalendarSchemaType,
-	MONTHS,
 	calendarSchema,
 } from "@/lib/validation/calendar-form-validation";
 
 const CreateCalendarForm = ({ pageId }: { pageId: number }) => {
 	const { mutate } = useSaveCalendar();
 	const [isOpen, setIsOpen] = useState(false);
+	const { refresh } = useRouter();
 
 	const form = useForm<CalendarSchemaType>({
 		resolver: zodResolver(calendarSchema),
@@ -51,132 +49,118 @@ const CreateCalendarForm = ({ pageId }: { pageId: number }) => {
 		},
 	});
 
-	const { remove, append, fields } = useFieldArray({
+	const { remove, append, fields, move } = useFieldArray({
 		control: form.control,
 		name: "events",
 	});
 
-	const handleSubmit = async (data: CalendarSchemaType) => {
-		mutate({ data, pageId: pageId });
-	};
+	const sensors = useSensors(useSensor(PointerSensor));
+
+	function handleDragEnd(event: DragEndEvent) {
+		const { active, over } = event;
+		if (!over || active.id === over.id) return;
+
+		const oldIndex = fields.findIndex((f) => f.id === active.id);
+		const newIndex = fields.findIndex((f) => f.id === over.id);
+		move(oldIndex, newIndex);
+	}
+
+	const handleSubmit = async (data: CalendarSchemaType) =>
+		mutate(
+			{ data, pageId },
+			{
+				onSuccess: () => {
+					setIsOpen(false);
+					refresh();
+				},
+			},
+		);
 
 	if (!isOpen)
 		return <Button onClick={() => setIsOpen(true)}>Inserir calendário</Button>;
 
-	if (isOpen)
-		return (
-			<Card>
-				<CardHeader>
-					<CardTitle>
-						<div className="flex justify-between">
-							Adicionar novo calendário
-							<Button
-								variant={"ghost"}
-								onClick={() => setIsOpen(false)}
-							>
-								<XIcon />
-							</Button>
-						</div>
-					</CardTitle>
-					<CardDescription>Adicione quantos campos quiser</CardDescription>
-				</CardHeader>
-				<CardContent>
-					<Form {...form}>
-						<form
-							onSubmit={form.handleSubmit(handleSubmit)}
-							className="col gap-5"
+	return (
+		<Card className="w-full">
+			<CardHeader>
+				<CardTitle>
+					<div className="flex justify-between">
+						Adicionar novo calendário
+						<Button
+							variant="ghost"
+							onClick={() => setIsOpen(false)}
 						>
-							<InputFormCustom
-								control={form.control}
-								name="calendarName"
-								label="Nome do novo calendário"
-							/>
-							<Separator />
-							<div className="col gap-5">
-								{fields.map((item, index) => (
-									<div
-										key={item.id}
-										className="grid grid-cols-12 items-end gap-3"
-									>
-										<InputFormCustom
-											control={form.control}
-											className="col-span-1"
-											name={`events.${index}.days`}
-											label="Dia"
-										/>
+							<XIcon />
+						</Button>
+					</div>
+				</CardTitle>
+				<CardDescription>Adicione quantos campos quiser</CardDescription>
+			</CardHeader>
+			<CardContent>
+				<Form {...form}>
+					<form
+						onSubmit={form.handleSubmit(handleSubmit)}
+						className="col w-full gap-5"
+					>
+						<InputFormCustom
+							control={form.control}
+							name="calendarName"
+							label="Nome do novo calendário"
+						/>
+						<Separator />
+						<Table>
+							<TableHeader>
+								<TableRow>
+									<TableHead className="w-8" />
+									<TableHead>Datas</TableHead>
+									<TableHead>Eventos</TableHead>
+									<TableHead>Importante</TableHead>
+									<TableHead>Expirado</TableHead>
+									<TableHead>Excluir</TableHead>
+								</TableRow>
+							</TableHeader>
 
-										<FormField
-											control={form.control}
-											name={`events.${index}.month`}
-											render={({ field }) => (
-												<FormItem className="col-span-1">
-													<FormLabel>Mês</FormLabel>
-													<Select
-														onValueChange={field.onChange}
-														defaultValue={field.value}
-													>
-														<FormControl>
-															<SelectTrigger>
-																<SelectValue placeholder="Mês" />
-															</SelectTrigger>
-														</FormControl>
-														<SelectContent>
-															{MONTHS.map((month) => (
-																<SelectItem
-																	key={month}
-																	value={month}
-																>
-																	{month}
-																</SelectItem>
-															))}
-														</SelectContent>
-													</Select>
-													<FormMessage />
-												</FormItem>
-											)}
-										/>
-										<InputFormCustom
-											name={`events.${index}.content`}
-											control={form.control}
-											className="col-span-4"
-											label="Conteúdo"
-										/>
-										<InputFormCustom
-											className="col-span-4"
-											control={form.control}
-											name={`events.${index}.link`}
-											label="Link"
-										/>
-										<Button
-											onClick={() => remove(index)}
-											className="col-span-1/2"
-											variant={"destructive"}
-											size={"lg"}
-										>
-											<TrashIcon />
-										</Button>
-									</div>
-								))}
-								<Button
-									type="button"
-									onClick={() =>
-										append({ content: "", days: "", link: "", month: "Jan" })
-									}
-								>
-									<PlusCircleIcon />
-								</Button>
-							</div>
-							<Button
-								type="submit"
-								variant={"ghost"}
+							<DndContext
+								sensors={sensors}
+								collisionDetection={closestCenter}
+								onDragEnd={handleDragEnd}
 							>
-								Salvar
-							</Button>
-						</form>
-					</Form>
-				</CardContent>
-			</Card>
-		);
+								<SortableContext
+									items={fields.map((f) => f.id)}
+									strategy={verticalListSortingStrategy}
+								>
+									{fields.map((item, index) => (
+										<SortableRow
+											key={item.id}
+											fieldId={item.id}
+											index={index}
+											control={form.control}
+											onRemove={remove}
+										/>
+									))}
+								</SortableContext>
+							</DndContext>
+						</Table>
+
+						<Button
+							type="button"
+							onClick={() =>
+								append({ content: "", days: "", link: "", month: "Jan" })
+							}
+						>
+							<PlusCircleIcon />
+						</Button>
+
+						<Button
+							type="submit"
+							variant="ghost"
+						>
+							Salvar
+						</Button>
+					</form>
+				</Form>
+			</CardContent>
+		</Card>
+	);
 };
 
 export { CreateCalendarForm };

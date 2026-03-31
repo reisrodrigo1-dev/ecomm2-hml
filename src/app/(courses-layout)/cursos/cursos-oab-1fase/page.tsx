@@ -1,4 +1,3 @@
-import { eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { CreateCalendarForm } from "@/components/admin/calendar/create-calendar-form";
@@ -16,7 +15,7 @@ import {
 	oabVideos,
 } from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
-import { PageTypeEnum, calendarTable, db } from "@/db";
+import { PageTypeEnum, db } from "@/db";
 
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
@@ -27,8 +26,8 @@ export const metadata: Metadata = {
 export default async function CourseOab1Page() {
 	const session = await auth();
 	const calendars = await db.query.calendarTable.findMany({
-		where: eq(calendarTable.pageId, PageTypeEnum.OAB_1_FASE),
-		orderBy: calendarTable.id,
+		where: (table, { eq }) => eq(table.pageId, PageTypeEnum.OAB_1_FASE),
+		orderBy: (table, { asc }) => asc(table.id),
 	});
 
 	return (
@@ -50,7 +49,7 @@ export default async function CourseOab1Page() {
 					/>
 				</section>
 				<section className="col items-center justify-center gap-10">
-					{calendars.map((item) => (
+					{calendars?.map((item) => (
 						<CalendarWrapper
 							key={item.id}
 							title={item.name}

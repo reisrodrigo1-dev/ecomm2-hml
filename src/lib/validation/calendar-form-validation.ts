@@ -13,18 +13,20 @@ export const MONTHS = [
 	"Out",
 	"Nov",
 	"Dez",
-];
+] as const;
 
 const calendarSchema = z.object({
 	calendarName: z.string().nonempty(),
 	events: z.array(
 		z.object({
-			days: z.string().nonempty(),
-			month: z.enum(MONTHS),
+			id: z.number().optional(),
 			content: z.string().nonempty(),
-			link: z.string().optional(),
-			important: z.boolean().default(false).nullish(),
+			days: z.string().nonempty(),
 			expired: z.boolean().default(false).nullish(),
+			important: z.boolean().default(false).nullish(),
+			link: z.string().optional(),
+			month: z.enum(MONTHS),
+			order: z.number().optional(),
 		}),
 	),
 });

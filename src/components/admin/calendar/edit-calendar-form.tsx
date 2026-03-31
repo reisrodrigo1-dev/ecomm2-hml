@@ -1,42 +1,35 @@
 "use client";
-import { zodResolver } from "@hookform/resolvers/zod";
+
 import {
-	PlusCircleIcon,
-	TrashIcon,
-	XIcon,
-} from "@phosphor-icons/react/dist/ssr";
+	DndContext,
+	type DragEndEvent,
+	PointerSensor,
+	closestCenter,
+	useSensor,
+	useSensors,
+} from "@dnd-kit/core";
+import {
+	SortableContext,
+	verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { PlusCircleIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useFieldArray, useForm } from "react-hook-form";
+import { SortableRow } from "@/components/admin/calendar/sortable-row";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Button } from "@/components/ui/button";
-import {
-	Form,
-	FormControl,
-	FormField,
-	FormItem,
-	FormMessage,
-} from "@/components/ui/form";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
+import { Form } from "@/components/ui/form";
 import {
 	Table,
 	TableBody,
 	TableCaption,
-	TableCell,
 	TableHead,
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
 import { useEditCalendar } from "@/hooks/handle-edit-calendar";
-// import { useEditCalendar } from "@/hooks/handle-edit-calendar";
-import { cn } from "@/lib/utils";
 import {
 	type CalendarSchemaType,
-	MONTHS,
 	calendarSchema,
 } from "@/lib/validation/calendar-form-validation";
 
@@ -65,10 +58,22 @@ const EditCalendarForm = ({
 		},
 	});
 
-	const { fields, append, remove } = useFieldArray({
+	const { fields, append, remove, move } = useFieldArray({
 		control: form.control,
 		name: "events",
 	});
+
+	const sensors = useSensors(useSensor(PointerSensor));
+
+	function handleDragEnd(event: DragEndEvent) {
+		const { active, over } = event;
+		if (!over || active.id === over.id) return;
+
+		const oldIndex = fields.findIndex((f) => f.id === active.id);
+		const newIndex = fields.findIndex((f) => f.id === over.id);
+
+		move(oldIndex, newIndex);
+	}
 
 	const handleSubmit = async (data: CalendarSchemaType) =>
 		mutate({ data, calendarId }, { onSuccess: onClose });
@@ -102,6 +107,7 @@ const EditCalendarForm = ({
 						{caption && <TableCaption>{caption}</TableCaption>}
 						<TableHeader>
 							<TableRow className="bg-red-800 *:text-center *:text-white hover:bg-red-800">
+								<TableHead className="w-8" />
 								<TableHead>Datas</TableHead>
 								<TableHead>Eventos</TableHead>
 								<TableHead>Importante</TableHead>
@@ -109,99 +115,29 @@ const EditCalendarForm = ({
 								<TableHead>Excluir</TableHead>
 							</TableRow>
 						</TableHeader>
-						<TableBody>
-							{fields.map((field, index) => (
-								<TableRow
-									key={field.id}
-									className={cn("bg-background")}
-								>
-									<TableCell className="flex items-end gap-1">
-										<InputFormCustom
-											control={form.control}
-											name={`events.${index}.days`}
-											label="Dia"
-											className="w-16"
-										/>
-										<FormField
-											control={form.control}
-											name={`events.${index}.month`}
-											render={({ field }) => (
-												<FormItem>
-													<Select
-														onValueChange={field.onChange}
-														value={field.value}
-													>
-														<FormControl>
-															<SelectTrigger className="w-24">
-																<SelectValue placeholder="Mês" />
-															</SelectTrigger>
-														</FormControl>
-														<SelectContent>
-															{MONTHS.map((month) => (
-																<SelectItem
-																	key={month}
-																	value={month}
-																>
-																	{month}
-																</SelectItem>
-															))}
-														</SelectContent>
-													</Select>
-													<FormMessage />
-												</FormItem>
-											)}
-										/>
-									</TableCell>
 
-									<TableCell>
-										<InputFormCustom
+						<DndContext
+							sensors={sensors}
+							collisionDetection={closestCenter}
+							onDragEnd={handleDragEnd}
+						>
+							<SortableContext
+								items={fields.map((f) => f.id)}
+								strategy={verticalListSortingStrategy}
+							>
+								<TableBody>
+									{fields.map((field, index) => (
+										<SortableRow
+											key={field.id}
+											fieldId={field.id}
+											index={index}
 											control={form.control}
-											name={`events.${index}.content`}
-											label="Evento"
+											onRemove={remove}
 										/>
-									</TableCell>
-
-									<TableCell>
-										<FormField
-											control={form.control}
-											name={`events.${index}.important`}
-											render={({ field }) => (
-												<input
-													className="size-5"
-													type="checkbox"
-													checked={field.value ?? false}
-													onChange={(e) => field.onChange(e.target.checked)}
-												/>
-											)}
-										/>
-									</TableCell>
-									<TableCell>
-										<FormField
-											control={form.control}
-											name={`events.${index}.expired`}
-											render={({ field }) => (
-												<input
-													className="size-5"
-													type="checkbox"
-													checked={field.value ?? false}
-													onChange={(e) => field.onChange(e.target.checked)}
-												/>
-											)}
-										/>
-									</TableCell>
-									<TableCell>
-										<Button
-											type="button"
-											variant="ghost"
-											size="icon"
-											onClick={() => remove(index)}
-										>
-											<TrashIcon className="text-destructive" />
-										</Button>
-									</TableCell>
-								</TableRow>
-							))}
-						</TableBody>
+									))}
+								</TableBody>
+							</SortableContext>
+						</DndContext>
 					</Table>
 				</div>
 

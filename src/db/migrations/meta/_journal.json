@@ -43,6 +43,13 @@
       "when": 1774631676111,
       "tag": "0005_nostalgic_bruce_banner",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1774922713491,
+      "tag": "0006_far_blur",
+      "breakpoints": true
     }
   ]
 }

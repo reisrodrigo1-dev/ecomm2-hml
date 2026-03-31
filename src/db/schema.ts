@@ -61,6 +61,7 @@ export const eventTable = pgTable("event", {
 		.references(() => calendarTable.id, { onDelete: "cascade" }),
 	content: varchar("content").notNull(),
 	days: varchar("days").notNull(),
+	order: integer("order").notNull().default(0),
 	month: varchar("month").notNull(),
 	important: boolean().default(false),
 	expired: boolean().default(false),
@@ -77,9 +78,8 @@ export const calendarTable = pgTable("calendar", {
 	id: serial("id").primaryKey(),
 	pageId: integer("page_id")
 		.notNull()
-		.unique()
 		.references(() => pageTable.id, { onDelete: "cascade" }),
-	name: varchar("event_calendar_name").notNull().unique(),
+	name: varchar("calendar_name").notNull().unique(),
 	createdAt: timestamp("created_at").notNull().defaultNow(),
 	updatedAt: timestamp("updated_at")
 		.notNull()
