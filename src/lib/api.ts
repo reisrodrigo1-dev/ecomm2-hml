@@ -160,4 +160,13 @@ export const api = {
 	patch: makeRequest("PATCH"),
 };
 
-export { getToken, responseValidation };
+function unwrap<T>(response: ApiResponse<T>, fallback: T): T {
+	return response.ok ? response.data : fallback;
+}
+
+function unwrapOrThrow<T>(response: ApiResponse<T>): T {
+	if (response.ok) return response.data;
+	throw new Error(response.message);
+}
+
+export { getToken, responseValidation, unwrap, unwrapOrThrow };

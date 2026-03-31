@@ -10,8 +10,8 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { useInstallments } from "@/hooks/query/handle-installments";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 
 interface InputInstallmentsProps {
 	control: Control<TCheckoutSchema>;

@@ -12,7 +12,6 @@ import {
 	type TCheckoutSchema,
 	checkoutSchema,
 } from "@/lib/validation/checkout-validation";
-import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 
 export default function CheckoutPage() {

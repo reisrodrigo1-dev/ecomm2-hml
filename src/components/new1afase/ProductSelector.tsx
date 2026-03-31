@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
-import { priceBr, parseAttributes } from "@/lib/utils";
 import Link from "next/link";
+import { useState } from "react";
 import { Sku } from "@/components/SKU/sku";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
+import { parseAttributes, priceBr } from "@/lib/utils";
 
 // Função para extrair data de início da descrição
 const extractStartDate = (description: string): string | null => {
@@ -14,7 +14,7 @@ const extractStartDate = (description: string): string | null => {
 // Função para limpar HTML mantendo formatação e estilos
 const cleanHTMLFormatting = (html: string): string => {
 	// Remove apenas atributos desnecessários, mantém a estrutura e estilos
-	let cleaned = html
+	const cleaned = html
 		// Remove atributos XML
 		.replace(/xml:lang="[^"]*"/gi, "")
 		.replace(/lang="[^"]*"/gi, "")
@@ -48,9 +48,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
-		URLKey: product.URLKey,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 
 	return (
 		<div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 hover:shadow-xl hover:scale-105 transition-all duration-300">
@@ -152,11 +150,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
 				{/* Botão */}
 				<button
-					onClick={handleAddToCart}
-					disabled={isLoading}
+					type="button"
+					onClick={() => handleAddToCart({ URLKey: product.URLKey })}
+					disabled={isPending}
 					className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300 w-full mt-4 disabled:opacity-50"
 				>
-					{isLoading ? "Adicionando..." : "Garantir Matrícula"}
+					{isPending ? "Adicionando..." : "Garantir Matrícula"}
 				</button>
 				<Link
 					href={`/produto/${product.URLKey}`}

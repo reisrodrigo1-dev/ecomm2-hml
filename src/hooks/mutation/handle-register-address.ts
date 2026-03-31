@@ -1,11 +1,11 @@
-import { toastData } from "@/constants/toast-data";
-import { useAddressId } from "@/hooks/handle-get-address";
-import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
-import { registerNewAddress } from "@/services/service-address";
-import { useModal } from "@/store/modal-store";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { toastData } from "@/constants/toast-data";
+import { useAddressId } from "@/hooks/handle-get-address";
+import type { TRegisterAddressValidation } from "@/lib/validation/register-address-validation";
+import { registerNewAddress } from "@/services/service-address";
+import { useModal } from "@/store/modal-store";
 
 const useRegisterAddress = () => {
 	const { handleAddressModalOpen } = useModal();

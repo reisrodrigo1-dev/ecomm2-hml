@@ -79,54 +79,6 @@ const oab2Slides = [
 	},
 ];
 
-// const calendarOab2: Calendar[] = [
-// 	{
-// 		id: 5,
-// 		content:
-// 			"Divulgação do gabarito definitivo da 1ª fase e resposta aos recursos",
-// 		day: "19",
-// 		month: "Jan",
-// 	},
-// 	{
-// 		id: 6,
-// 		content: "Resultado preliminar da 1ª fase",
-// 		day: "19",
-// 		month: "Jan",
-// 	},{
-// 		id: 7,
-// 		content: "Início novas turmas RETA FINAL 2A FASE OAB",
-// 		day: "20",
-// 		month: "Jan",
-// 	},
-
-// 	{
-// 		id: 8,
-// 		content: "Prazo limite para pagamento de reaproveitamento",
-// 		day: "21",
-// 		month: "Jan",
-// 	},
-
-// 	{
-// 		id: 9,
-// 		content: "Divulgação do resultado final da 1ª fase (prova objetiva)",
-// 		day: "30",
-// 		month: "Jan",
-// 	},
-// 	{
-// 		id: 10,
-// 		content: "Realização da 2ª fase (prova prático-profissional)",
-// 		day: "22",
-// 		month: "Fev",
-// 	},
-// 	{
-// 		id: 11,
-// 		content:
-// 			"Divulgação do padrão de resposta preliminar da prova prático-profissional",
-// 		day: "22",
-// 		month: "Fev",
-// 	},
-// ];
-
 const recommendedCards: RecomendationCard[] = [
 	{
 		id: 1,

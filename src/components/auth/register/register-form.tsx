@@ -24,6 +24,10 @@ import {
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
+import {
+	type RegisterSchemaType,
+	registerSchema,
+} from "@/lib/validation/form-validation";
 
 const RegisterForm = () => {
 	const { refresh } = useRouter();

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import HeroSection from "@/components/new1afase/HeroSection";
 import AuthorityBar from "@/components/new1afase/AuthorityBar";
-import TestimonialsSection from "@/components/new1afase/TestimonialsSection";
+import ChatboxWidget from "@/components/new1afase/ChatboxWidget";
 import ComparisonSection from "@/components/new1afase/ComparisonSection";
 import FAQSection from "@/components/new1afase/FAQSection";
-import ScrollReveal from "@/components/new1afase/ScrollReveal";
-import ChatboxWidget from "@/components/new1afase/ChatboxWidget";
-import { TeacherCategoryRender } from "@/components/teacher/teacher-categories/teacher-category-render";
+import HeroSection from "@/components/new1afase/HeroSection";
 import { ProductSelector } from "@/components/new1afase/ProductSelector";
+import ScrollReveal from "@/components/new1afase/ScrollReveal";
+import TestimonialsSection from "@/components/new1afase/TestimonialsSection";
+import { TeacherCategoryRender } from "@/components/teacher/teacher-categories/teacher-category-render";
+import { CategoryIds } from "@/constants/categories-data";
+import { unwrap } from "@/lib/api";
 import {
 	getProducts,
 	getSingleProductBySlug,
 } from "@/services/service-products";
-import { CategoryIds } from "@/constants/categories-data";
 
 export const metadata: Metadata = {
 	title: "New 1a Fase - MeuCurso",
@@ -21,33 +22,34 @@ export const metadata: Metadata = {
 };
 
 export default async function New1aFasePage() {
-	const products46 = await getProducts(CategoryIds.OAB_EXAME_46);
-	const products47 = await getProducts(346 as CategoryIds).catch(() => []);
+	const [res46, res47] = await Promise.all([
+		getProducts(CategoryIds.OAB_EXAME_46),
+		getProducts(346 as CategoryIds),
+	]);
 
-	// Buscar dados detalhados dos produtos com cronograma
-	const detailedProducts46 = await Promise.all(
-		products46
-			.filter((p) => p.Name.toLowerCase().includes("cronograma"))
-			.map(async (p) => {
-				try {
-					return await getSingleProductBySlug(p.URLKey);
-				} catch (e) {
-					return p;
-				}
-			}),
-	);
+	const products46 = unwrap(res46, []);
+	const products47 = unwrap(res47, []);
 
-	const detailedProducts47 = await Promise.all(
-		products47
-			.filter((p) => p.Name.toLowerCase().includes("cronograma"))
-			.map(async (p) => {
-				try {
-					return await getSingleProductBySlug(p.URLKey);
-				} catch (e) {
-					return p;
-				}
-			}),
-	);
+	const [detailedProducts46, detailedProducts47] = await Promise.all([
+		Promise.all(
+			products46
+				.filter((p) => p.Name.toLowerCase().includes("cronograma"))
+				.map((p) =>
+					getSingleProductBySlug(p.URLKey).then((res) =>
+						unwrap(res, p as unknown as Product),
+					),
+				),
+		),
+		Promise.all(
+			products47
+				.filter((p) => p.Name.toLowerCase().includes("cronograma"))
+				.map((p) =>
+					getSingleProductBySlug(p.URLKey).then((res) =>
+						unwrap(res, p as unknown as Product),
+					),
+				),
+		),
+	]);
 
 	return (
 		<div className="col w-full items-center justify-center gap-0">

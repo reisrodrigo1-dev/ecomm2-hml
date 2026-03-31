@@ -1,11 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
-import { API_URL } from "@/env";
 import { useCartData } from "@/hooks/handle-fetch-cart";
+import { api } from "@/lib/api";
 import { useCoupon } from "@/store/coupon-store";
 
 const useInstallments = (addressId: string) => {
-	const { data: session } = useSession();
 	const { couponName } = useCoupon();
 	const { orderId } = useCartData();
 
@@ -14,17 +12,14 @@ const useInstallments = (addressId: string) => {
 		queryFn: async () => {
 			const encoded = encodeURIComponent(couponName);
 
-			const res = await fetch(
-				`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${encoded}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-				{
-					headers: {
-						Authorization: `Bearer ${session?.user.Token}`,
-						"Content-Type": "application/json",
-					},
-				},
+			const res = await api.get<InstallmentFetch[]>(
+				`/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${encoded}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
+				{ auth: "session" },
 			);
 
-			return await res.json();
+			if (!res.ok) throw new Error(res.message);
+
+			return res.data;
 		},
 		enabled: !!addressId,
 	});

@@ -24,7 +24,7 @@ const CoursePosCta = () => {
 				<div className="col gap-2 font-bold text-5xl">
 					<p>PÓS EM ATUAÇÃO</p>
 					<Typewriter
-						className="text-course-pos-exclusive-primary "
+						className="text-course-pos-exclusive-primary"
 						words={["PRÁTICA", 5000, "", 300]}
 					/>
 					<span>NA ADVOCACIA</span>
@@ -35,7 +35,7 @@ const CoursePosCta = () => {
 						onClick={() => handleAddToCart({ URLKey: COURSE_KEY })}
 						size={"lg"}
 						disabled={isPending}
-						className="buton bg-course-pos-exclusive-primary py-7 "
+						className="buton bg-course-pos-exclusive-primary py-7"
 					>
 						{isPending && <Spinner />}
 						{!isPending && buyButtonText}

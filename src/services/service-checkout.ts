@@ -1,6 +1,5 @@
 "use server";
-import { auth } from "@/auth";
-import { API_URL } from "@/env/server";
+
 import { api } from "@/lib/api";
 import { getAddressId } from "@/services/service-address";
 
@@ -9,7 +8,7 @@ const PAYMENT_BRAIN_TREE_ID = 2;
 const paymentService = async ({
 	type,
 	data,
-}: Payment): Promise<ApiResponse<OpenPixResponse>> => {
+}: Payment): Promise<ApiResponse<CheckoutResponse>> => {
 	if (!data?.OrderId)
 		return { ok: false, message: "A OrderId não existe", data: null };
 
@@ -22,7 +21,7 @@ const paymentService = async ({
 				Coupon: data?.couponName,
 			});
 		case "card":
-			return await checkoutCreditCard({ ...data });
+			return await checkoutCreditCard(data);
 
 		default:
 			return { ok: false, message: "Erro desconhecido", data: null };
@@ -33,7 +32,7 @@ const checkoutFree = async ({
 	OrderId,
 }: {
 	OrderId: number | null;
-}): Promise<ApiResponse<OpenPixResponse>> =>
+}): Promise<ApiResponse<CheckoutResponse>> =>
 	await api.post(
 		"/BIPEStore/ProcessPaymentFree",
 		{ body: { OrderId } },
@@ -42,7 +41,7 @@ const checkoutFree = async ({
 
 const checkoutPix = async (
 	paymentRequest: PaymentPixRequest,
-): Promise<ApiResponse<OpenPixResponse>> => {
+): Promise<ApiResponse<CheckoutResponse>> => {
 	const res = await getAddressId();
 
 	if (!res?.ok) res;
@@ -57,7 +56,7 @@ const checkoutPix = async (
 		OrderShippingPackage: [],
 	});
 
-	return await api.post<OpenPixResponse>(
+	return await api.post<CheckoutResponse>(
 		`/BIPEStore/ProcessPaymentPix`,
 		{ body: payload, "Content-Type": "application/json" },
 		"session",
@@ -66,7 +65,7 @@ const checkoutPix = async (
 
 const checkoutCreditCard = async (
 	data: PaymentCardRequest,
-): Promise<ApiResponse<OpenPixResponse>> => {
+): Promise<ApiResponse<CheckoutResponse>> => {
 	const { OrderId, AddressId, Card, couponName } = data;
 
 	return await api.post(

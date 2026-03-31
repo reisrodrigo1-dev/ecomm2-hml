@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { UseFormReturn } from "react-hook-form";
 import { toast } from "sonner";
-import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
+import type { TRegisterAddressValidation } from "@/lib/validation/register-address-validation";
 import { getAddressDetails } from "@/services/service-address";
 
 interface AddressDetailsInterface {
