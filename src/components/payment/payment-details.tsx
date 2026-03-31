@@ -24,6 +24,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 	// 	? DiscountAmount + (pixDiscountPercentage / 100) * total
 	// 	: DiscountAmount;
 
+	const total = data.value.total;
 	const discount = DiscountAmount;
 
 	return (
@@ -48,10 +49,21 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 			<Separator />
 			<div>
 				<p>Total:</p>
-				<h3>{priceBr(data.value.total)}</h3>
+				<div className="col items-end">
+					<h3>{priceBr(total)}</h3>
+					{total > 0 && (
+						<span className="text-right text-muted-foreground text-xs">
+							em até{" "}
+							<span className="font-semibold">
+								12x de {priceBr(total / 12)}
+							</span>{" "}
+							no cartão de crédito
+						</span>
+					)}
+				</div>
 			</div>
 		</div>
 	);
 };
 
-export { PaymentDetails, type PaymentCardProps };
+export { type PaymentCardProps, PaymentDetails };

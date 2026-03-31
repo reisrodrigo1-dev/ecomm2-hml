@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
 import { CourseNav } from "@/components/courses/course-nav";
@@ -9,7 +10,6 @@ import {
 	contestCards,
 	contestVideos,
 } from "@/constants/contest/contest-data";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Curso Preparatório para Concursos Jurídicos",

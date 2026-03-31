@@ -1,8 +1,29 @@
+type Month =
+	| "Jan"
+	| "Fev"
+	| "Mar"
+	| "Abr"
+	| "Mai"
+	| "Jun"
+	| "Jul"
+	| "Ago"
+	| "Set"
+	| "Out"
+	| "Nov"
+	| "Dez";
+
 interface Calendar {
-	content: string;
-	day: string;
 	id: number;
-	link?: string;
-	month?: Month | null;
-	highlighted?: boolean;
+	calendarId: number;
+	createdAt?: Date;
+	updatedAt?: Date;
+	content: string;
+	days: string;
+	month: Month;
+	important?: boolean | null;
+	expired?: boolean | null;
+	redirectUrl?: string | null;
+	redirectContent?: string | null;
+	createdBy?: string;
+	order?: number;
 }

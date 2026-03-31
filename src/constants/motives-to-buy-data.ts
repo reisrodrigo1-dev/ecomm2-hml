@@ -1,28 +1,23 @@
 const motivesToBuy: { title: string; content: string }[] = [
 	{
-		title: "Gestão das Emoções",
-		content:
-			"Aulas especiais de orientações de estudo, redação, edital e gestão das emoções.",
+		title: "83%",
+		content: "de aprovação no último exame da OAB",
 	},
 	{
-		title: "Central e plantões de dúvidas",
-		content:
-			"Além dos plantões ao vivo, no Bipe, você poderá interagir e mandar suas dúvidas!",
+		title: "+180 mil",
+		content: "alunos já estudaram na nossa plataforma",
 	},
 	{
-		title: "Cronograma de estudos",
-		content:
-			"Planner online e e-book com toda a programação. Estude de forma organizada.",
+		title: "+50",
+		content: "professores renomados e atuantes no direito",
 	},
 	{
-		title: "Rota de estudos, planner ou sumário",
-		content:
-			"Estude como preferir! Na área do aluno... você escolhe como organizar seu conteúdo!",
+		title: "+100 mil",
+		content: "inscritos em nosso canal do YouTube",
 	},
 	{
-		title: "Garantia Meu Curso",
-		content:
-			"Na repescagem, se começar antes da lista, geramos o crédito se seu nome vier na lista do exame anterior!(consulte o regulamento)",
+		title: "98,3%",
+		content: "de satisfação de pós-graduação",
 	},
 ];
 

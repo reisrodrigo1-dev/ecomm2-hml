@@ -1,7 +1,7 @@
 "use client";
+import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { useLogout } from "@/hooks/handle-logout";
-import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
 
 const ButtonLogout = () => {
 	const { mutate: logout, isPending } = useLogout();

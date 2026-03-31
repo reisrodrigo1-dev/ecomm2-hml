@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { UseFormReturn } from "react-hook-form";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 
 interface BilletAddressWrapperProps {
 	form: UseFormReturn<TCheckoutSchema>;

@@ -17,8 +17,7 @@ export default function CarrinhoPage() {
 
 	return (
 		<div className="col relative gap-4 text-primary">
-			{products.length <= 0 && "Não há items em seu carrinho."}
-
+			{products.length <= 0 && "Não há itens em seu carrinho."}
 			{products.length > 0 && <CouponSurprise />}
 
 			{(products.length < 0 || isLoading) && (

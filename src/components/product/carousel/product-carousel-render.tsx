@@ -7,6 +7,7 @@ interface ProductCarouselRenderProps {
 	categoryUrlKey?: string;
 	categoryName?: string;
 	itemsPerView?: number;
+	background?: "bright" | "dark" | "default";
 }
 
 const ProductCarouselRender = async ({
@@ -14,6 +15,7 @@ const ProductCarouselRender = async ({
 	categoryUrlKey,
 	categoryName,
 	itemsPerView,
+	background = "default",
 }: ProductCarouselRenderProps) => {
 	const res = await getProducts(category);
 
@@ -25,6 +27,7 @@ const ProductCarouselRender = async ({
 			categoryUrl={categoryUrlKey}
 			itemsPerView={itemsPerView ?? 4}
 			products={res.data}
+			background={background}
 		/>
 	);
 };

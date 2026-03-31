@@ -16,6 +16,9 @@ enum CategoryIds {
 	OAB_EXAME_44 = 295,
 	OAB_EXAME_45 = 317,
 	OAB_EXAME_46 = 332,
+	OAB_EXAME_47 = 346,
+	OAB_EXAME_48 = 357,
+	OAB_SEMANA_CONSUMIDOR = 359,
 
 	// PUBLIC CONTEST
 	CONT = 275,
@@ -23,6 +26,7 @@ enum CategoryIds {
 	CONT_PROC = 140,
 	CONT_ENAM = 193,
 	CONT_ASS = 141,
+	CONT_SEMANA_CONSUMIDOR = 323,
 
 	// DEFENSORIAS PUBLICAS
 	DEFENSORIA = 294,
@@ -51,6 +55,8 @@ enum CategoryIds {
 	RETA_FINAL = 327,
 	RESOL_QUEST = 311,
 	EVENTOS_PRIMEIRA_FASE = 333,
+	MENTORIA_RECURSOS = 194,
+	MENTORIA_RECURSOS_2 = 360,
 
 	// ADV DO FUTURO
 	POS_ADV_FUTURO = 248,
@@ -97,7 +103,7 @@ const categories: Categories = {
 		name: "OAB 1ª FASE", // Category Name
 		urlKey: "oab", // Category URL KEY
 		frontendType: FrontendType.OAB, // Frontend Type
-		categoryUrlKey: "oab-1-fase-destaques", // Url who is used in 'ver mais' in product carousels
+		categoryUrlKey: "", // Url who is used in 'ver mais' in product carousels
 		courseUrl: "/cursos/cursos-oab-1fase",
 		colors: {
 			primary: "bg-course-oab-primary",
@@ -192,7 +198,7 @@ const categories: Categories = {
 		id: CategoryIds.DESTAQUES,
 		name: "DESTAQUES",
 		urlKey: "destaques-HOME",
-		categoryUrlKey: "destaques-HOME",
+		categoryUrlKey: "",
 		colors: { primary: "bg-course-oab-primary" },
 		frontendType: 0,
 	},
@@ -228,12 +234,12 @@ const categoryTitle = {
 };
 
 export {
+	CategoryIds,
+	CategoryNames,
 	type CategoryUrlKey,
 	FrontendType,
-	CategoryIds,
-	categoryUrlKeysMap,
-	categoryTitle,
-	CategoryNames,
-	categoryCourseUrl,
 	categories,
+	categoryCourseUrl,
+	categoryTitle,
+	categoryUrlKeysMap,
 };

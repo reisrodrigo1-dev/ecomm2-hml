@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
-import WheelClient from "@/components/black-friday/wheel-client";
+import { FAQ } from "@/components/accordion/faq";
+import WheelClient from "@/components/blackfriday/WheelClient";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import { Button } from "@/components/ui/button";
@@ -507,7 +507,7 @@ export default function BlackFridayPage() {
 
 				<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
 					<Blog isDarkBackground />
-					<AccordionMarkdown
+					<FAQ
 						className="w-full text-white"
 						items={blackFridayData.accordion}
 					/>

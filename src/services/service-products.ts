@@ -101,10 +101,10 @@ const getProductsAdvDoFuturo = async ({
 };
 
 export {
-	registerSearch,
-	getProducts,
 	getFavouriteProduct,
+	getProducts,
+	getProductsAdvDoFuturo,
 	getSearchProductList,
 	getSingleProductBySlug,
-	getProductsAdvDoFuturo,
+	registerSearch,
 };

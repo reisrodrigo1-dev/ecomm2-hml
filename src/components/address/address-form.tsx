@@ -11,10 +11,16 @@ import { toastData } from "@/constants/toast-data";
 import { useRegisterAddress } from "@/hooks/mutation/handle-register-address";
 import { useAddressDetails } from "@/hooks/query/handle-address-details";
 import { formatCEP } from "@/lib/formatters";
+import { translateApiError } from "@/lib/translate-api-error";
 import {
 	type TRegisterAddressValidation,
 	registerAddressValidation,
-} from "@/lib/register-address-validation";
+} from "@/lib/validation/register-address-validation";
+import {
+	getAddressDetails,
+	registerNewAddress,
+} from "@/services/service-address";
+import { useModal } from "@/store/modal-store";
 
 const AddressForm = () => {
 	const form = useForm<TRegisterAddressValidation>({

@@ -2,6 +2,7 @@
 import { ListIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { MobileNavigationMenuRender } from "@/components/mobile/mobile-navigation-menu-render";
+import { Button } from "@/components/ui/button";
 import {
 	Sheet,
 	SheetContent,
@@ -19,11 +20,13 @@ const MobileCourseSheet = () => {
 			open={open}
 			onOpenChange={setOpen}
 		>
-			<SheetTrigger>
-				<ListIcon
-					className="opacity-45"
-					size={24}
-				/>
+			<SheetTrigger asChild>
+				<Button type="button">
+					<ListIcon
+						className="opacity-45"
+						size={24}
+					/>
+				</Button>
 			</SheetTrigger>
 			<SheetContent side="left">
 				<SheetHeader>

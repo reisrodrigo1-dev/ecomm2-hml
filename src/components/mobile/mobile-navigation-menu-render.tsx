@@ -39,17 +39,17 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 				type="single"
 				collapsible
 			>
-				{courses?.map((item) => {
+				{courses?.map((item, i) => {
 					// Se não tem filhos, renderiza como Link direto
 					if (item.ChildCategory.length <= 0) {
 						return (
 							<Link
 								key={item.id}
 								href={`/categorias/${item.UrlKey}`}
-								className="block w-full border-b"
+								className="w-full border-b block"
 								onClick={onNavigate}
 							>
-								<div className="w-full p-4">
+								<div className="p-4 w-full">
 									<h4 className="text-start font-semibold">{item.text}</h4>
 								</div>
 							</Link>
@@ -63,13 +63,13 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 							className="w-full justify-between border-b"
 							key={item.id}
 						>
-							<AccordionTrigger className="classNameHeader w-full p-4 hover:no-underline">
+							<AccordionTrigger className="p-4 classNameHeader w-full hover:no-underline">
 								<h4 className="text-start font-semibold">{item.text}</h4>
 							</AccordionTrigger>
-							<AccordionContent className="col w-full items-start divide-y-2">
+							<AccordionContent className="col w-full items-start divide-y-2 ">
 								<Link
 									href={item.URL || `/categorias/${item.UrlKey}`}
-									className="block w-full"
+									className="w-full block"
 									onClick={onNavigate}
 								>
 									<h5 className="p-2 px-4 font-semibold text-blue-600">
@@ -80,12 +80,10 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 									<Link
 										key={product.id}
 										href={`/categorias/${product.UrlKey}`}
-										className="block w-full"
+										className="w-full block"
 										onClick={onNavigate}
 									>
-										<h5 className="p-2 px-4 font-semibold text-blue-600">
-											Ver tudo
-										</h5>
+										<h5 className="p-2 px-4 ">{product.text}</h5>
 									</Link>
 								))}
 							</AccordionContent>

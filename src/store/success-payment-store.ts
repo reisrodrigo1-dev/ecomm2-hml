@@ -1,7 +1,7 @@
 import { FrontendType } from "@/constants/categories-data";
 import { create } from "zustand";
 
-type DataRequest = OpenPixResponse & { frontendType: FrontendType };
+type DataRequest = CheckoutResponse & { frontendType: FrontendType };
 
 interface RequestModal {
 	req?: DataRequest;

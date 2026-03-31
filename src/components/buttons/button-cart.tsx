@@ -1,11 +1,11 @@
 "use client";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, ShoppingCart, ShoppingCart } from "lucide-react";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { Spinner } from "@/components/special/spinner";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
 import DATA from "@/constants/nav-constants.json";
-import { useCartData } from "@/hooks/handle-fetch-cart";
+import { useCart } from "@/store/cart-store";
 
 const ButtonCart = () => {
 	const { products, isLoading } = useCartData();
@@ -24,7 +24,7 @@ const ButtonCart = () => {
 						</span>
 					)}
 					{products.length > 0 && (
-						<span className="-top-2 -right-2 absolute flex size-5 items-center justify-center rounded-full bg-accent-primary text-accent text-xs">
+						<span className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-accent-primary text-accent text-xs">
 							{products?.length}
 						</span>
 					)}

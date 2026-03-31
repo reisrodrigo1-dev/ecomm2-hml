@@ -1,7 +1,7 @@
 "use server";
 import { addressTypeId } from "@/constants/address-data";
 import { api } from "@/lib/api";
-import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
+import type { TRegisterAddressValidation } from "@/lib/validation/register-address-validation";
 import serviceSession from "@/services/service-session";
 
 const fetchAddresses = async ({ CustomerId }: { CustomerId: string }) =>
@@ -83,4 +83,4 @@ const registerNewAddress = async (
 	);
 };
 
-export { getAddressId, getAddressDetails, registerNewAddress, getAddress };
+export { getAddress, getAddressDetails, getAddressId, registerNewAddress };

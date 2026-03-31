@@ -1,11 +1,37 @@
 const attendants = {
 	presencial: {
-		dia_util: "Segunda a Sexta: 09:00 às 20:00",
-		other: "Sábado: 08:00 às 13:00",
+		dia_util: "2ª a 6ª - das 9h00 às 20h00",
+		other: "Sábado - das 9h00 às 13h00",
 	},
 	online: {
-		dia_util: "Segunda a Sexta: 09:00 às 20:00",
-		other: "Sábado: 09:00 às 13:00",
+		whatsapp: {
+			contact: "https://api.whatsapp.com/send?phone=5511991884370",
+
+			text: "Atendimento via Whatsapp",
+			underline: false,
+		},
+		email: {
+			contact: "mailto:contato@meucurso.com.br",
+			text: "contato@meucurso.com.br",
+			underline: true,
+		},
+		dia_util: "2ª a 6ª - das 9h00 às 20h00",
+		other: "Sábado - das 9h00 às 13h00",
+	},
+};
+
+const institutional = {
+	parcerias: {
+		text: "Parcerias Institucionais",
+		contact: "https://api.whatsapp.com/send?phone=5511991179291",
+	},
+	pedagogic: {
+		text: "Direção Pedagógica",
+		contact: "https://api.whatsapp.com/send?phone=5511991856344",
+	},
+	ouvidoria: {
+		text: "ouvidoria@meucurso.com.br",
+		contact: "mailto:ouvidoria@meucurso.com.br",
 	},
 };
 
@@ -31,7 +57,7 @@ const aboutHelp: InfoChild[] = [
 		openNewTab: true,
 	},
 	{ infoTitle: "Depoimentos", infoLink: "/" },
-	{ infoTitle: "Embaixadores", infoLink: "/Ambassors" },
+	{ infoTitle: "Embaixadores", infoLink: "/embaixadores" },
 	{ infoTitle: "Livraria", infoLink: "/livraria" },
 	{ infoTitle: "Parceiros", infoLink: "/" },
 	{
@@ -39,7 +65,7 @@ const aboutHelp: InfoChild[] = [
 		infoLink: "https://meucurso.vagas.solides.com.br/",
 		openNewTab: true,
 	},
-	{ infoTitle: "/Professor", infoLink: "/Professor" },
+	{ infoTitle: "Professores", infoLink: "/professor" },
 ];
 
 const presencialAttendantArray: InfoChild[] = [
@@ -72,7 +98,6 @@ const onlineAttendantArray: InfoChild[] = [
 const contacstArray: InfoChild[] = [
 	{ infoTitle: `Email: ${contacts.email}` },
 	{ infoTitle: `Ouvidoria: ${contacts.ouvidoria}` },
-	{ infoTitle: `Telefone: ${contacts.tel.displayed}` },
 ];
 
 const help: InfoChild[] = [
@@ -164,4 +189,5 @@ export {
 	help,
 	onlineAttendantArray,
 	presencialAttendantArray,
+	institutional,
 };

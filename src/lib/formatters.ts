@@ -73,10 +73,10 @@ const formatCEP = (value: string) => {
 };
 
 export {
+	formatCEP,
 	formatCardNumber,
 	formatDate,
-	formatDocument,
-	formatCEP,
 	formatDateOfBirth,
+	formatDocument,
 	formatPhone,
 };

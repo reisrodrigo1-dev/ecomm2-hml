@@ -1,5 +1,6 @@
 "use server";
-import { API_URL } from "@/env";
+
+import { API_URL } from "@/env/server";
 import { api } from "@/lib/api";
 import { responseValidation } from "@/lib/validation/api-validation";
 import { getAddress } from "@/services/service-address";
@@ -94,4 +95,4 @@ const getInstallments = async ({
 	);
 };
 
-export { getInstallments, deleteCartItem, fetchCartItems, addCartItemService };
+export { addCartItemService, deleteCartItem, fetchCartItems, getInstallments };

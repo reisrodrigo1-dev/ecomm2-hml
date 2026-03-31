@@ -1,3 +1,5 @@
+import type { HTMLInputTypeAttribute, InputHTMLAttributes } from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
 import {
 	FormControl,
 	FormField,
@@ -7,8 +9,6 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import type { HTMLInputTypeAttribute, InputHTMLAttributes } from "react";
-import type { Control, FieldValues, Path } from "react-hook-form";
 
 interface InputFormCustomProps<T extends FieldValues>
 	extends InputHTMLAttributes<HTMLInputElement> {
@@ -35,7 +35,7 @@ const InputFormCustom = <T extends FieldValues>({
 			control={control}
 			name={name}
 			disabled={disabled}
-			render={({ field }) => (
+			render={({ field: { value, onChange, ...field } }) => (
 				<FormItem className={cn(className)}>
 					<div>
 						<FormLabel>{label}</FormLabel>
@@ -45,6 +45,9 @@ const InputFormCustom = <T extends FieldValues>({
 								placeholder={placeholder}
 								{...field}
 								{...rest}
+								{...(type === "file"
+									? { onChange: (e) => onChange(e.target.files?.[0]) }
+									: { value, onChange })}
 							/>
 						</FormControl>
 					</div>

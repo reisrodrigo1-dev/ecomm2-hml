@@ -1,4 +1,6 @@
 "use server";
+import { auth } from "@/auth";
+import { API_URL } from "@/env/server";
 import { api } from "@/lib/api";
 import { getAddressId } from "@/services/service-address";
 
@@ -88,4 +90,4 @@ const checkoutCreditCard = async (
 	);
 };
 
-export { checkoutPix, checkoutCreditCard, paymentService, checkoutFree };
+export { checkoutCreditCard, checkoutFree, checkoutPix, paymentService };

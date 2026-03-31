@@ -9,6 +9,7 @@ export declare module "next-auth" {
 		Token?: string | null;
 		CustomerId?: string | null;
 		Email?: string | null;
+		Role: UserRole;
 	}
 
 	interface Session {
@@ -19,6 +20,7 @@ export declare module "next-auth" {
 			Token: string;
 			CustomerId: string;
 			Email: string;
+			Role: UserRole;
 		};
 	}
 }

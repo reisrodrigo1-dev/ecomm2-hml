@@ -1,7 +1,7 @@
+import { BannerCarousel } from "./banner-carousel";
 import { BannerStripe } from "@/components/banner/banner-stripe";
 import type { BannerId } from "@/constants/banners-data";
 import { getBanners } from "@/services/service-banners";
-import { BannerCarousel } from "./banner-carousel";
 
 interface BannerCarouselRenderProps {
 	id: BannerId;
@@ -24,7 +24,6 @@ const BannerCarouselRender = async ({
 		<div>
 			<BannerCarousel banners={banners} />
 			{stripe && <BannerStripe />}
-			{/* {isAccessible.ok && stripe && <BannerStripeModal />} */}
 		</div>
 	);
 };

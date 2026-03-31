@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { auth } from "@/auth";
+import { CreateCalendarForm } from "@/components/admin/calendar/create-calendar-form";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
-import { Calendar } from "@/components/calendar/calendar";
+import { CalendarWrapper } from "@/components/calendar/calendar-wrapper";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
 import { CourseCta } from "@/components/courses/course-cta";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
@@ -8,12 +10,12 @@ import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { TeacherCategoryRender } from "@/components/teacher/teacher-categories/teacher-category-render";
 import { BannerId } from "@/constants/banners-data";
 import {
-	calendarOab,
 	categoryEnumEvents,
 	categoryEnumOAB,
 	oabVideos,
 } from "@/constants/oab/oab-data";
 import { primeiraFaseData } from "@/constants/pages";
+import { PageTypeEnum, db } from "@/db";
 
 export const metadata: Metadata = {
 	title: "Preparação Completa para a Prova da OAB 1ª Fase",
@@ -22,6 +24,12 @@ export const metadata: Metadata = {
 };
 
 export default async function CourseOab1Page() {
+	const session = await auth();
+	const calendars = await db.query.calendarTable.findMany({
+		where: (table, { eq }) => eq(table.pageId, PageTypeEnum.OAB_1_FASE),
+		orderBy: (table, { asc }) => asc(table.id),
+	});
+
 	return (
 		<div className="col w-full items-center">
 			<h1 className="sr-only">
@@ -36,15 +44,21 @@ export default async function CourseOab1Page() {
 						button={{ link: "#cursos", title: "QUERO COMEÇAR MEUS ESTUDOS!" }}
 						video={{
 							title: "OAB 1 FASE",
-							url: "https://www.youtube.com/embed/0YnUTzNMovg",
+							url: "https://www.youtube.com/embed/fMt7IEfUqTw",
 						}}
 					/>
 				</section>
-				<section className="col justify-between gap-10 md:flex-row">
-					<Calendar
-						title="EXAME 46"
-						calendar={calendarOab.exame46}
-					/>
+				<section className="col items-center justify-center gap-10">
+					{calendars?.map((item) => (
+						<CalendarWrapper
+							key={item.id}
+							title={item.name}
+							calendarId={item.id}
+						/>
+					))}
+					{session?.user.Role === "ADMIN" && (
+						<CreateCalendarForm pageId={PageTypeEnum.OAB_1_FASE} />
+					)}
 				</section>
 				<section className="col">
 					<CategoryTabs

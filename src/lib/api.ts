@@ -1,7 +1,6 @@
 import { API_URL } from "@/env";
 import { responseValidation } from "@/lib/validation/api-validation";
 import serviceSession from "@/services/service-session";
-import { cache } from "react";
 
 type AuthType = "server" | "session" | undefined;
 type CacheOptions = "force-cache" | "no-cache" | "default";

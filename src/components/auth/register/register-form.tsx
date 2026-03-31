@@ -1,4 +1,9 @@
 "use client";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import type ReCAPTCHA from "react-google-recaptcha";
+import { useForm } from "react-hook-form";
 import { RegisterSteps } from "@/components/auth/register/register-steps";
 import { InputFormCustom } from "@/components/form/input/input-form-custom";
 import { Captcha } from "@/components/special/captcha";
@@ -14,22 +19,13 @@ import {
 } from "@/components/ui/form";
 import { PasswordInput } from "@/components/ui/password-input";
 import { handleSignUp } from "@/hooks/handle-signup";
-import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";
 import {
 	formatDateOfBirth,
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import type ReCAPTCHA from "react-google-recaptcha";
-import { useForm } from "react-hook-form";
-
-interface RegisterFormProps {}
-
-const RegisterForm = (props: RegisterFormProps) => {
+const RegisterForm = () => {
 	const { refresh } = useRouter();
 	const [step, setStep] = useState<1 | 2>(1);
 	const [isVerified, setIsVerified] = useState({
@@ -91,27 +87,16 @@ const RegisterForm = (props: RegisterFormProps) => {
 		form.setValue("MainPhone", formatted);
 	};
 
-	async function handleCaptchaSubmission(token: string | null) {
-		try {
-			if (token) {
-				setIsVerified({ ok: true, token });
-			}
-		} catch (e) {
-			setIsVerified({ ok: false, token: "" });
-		}
-	}
+	const handleCaptchaSubmission = (token: string | null) =>
+		setIsVerified({ ok: !!token, token: token ?? "" });
 
-	const handleChangeCaptcha = (token: string | null) => {
+	const handleChangeCaptcha = (token: string | null) =>
 		handleCaptchaSubmission(token);
-	};
 
-	function handleExpired() {
-		setIsVerified({ ok: false, token: "" });
-	}
+	const handleExpired = () => setIsVerified({ ok: false, token: "" });
 
 	const registerAccount = async (data: RegisterSchemaType) => {
 		await signUp({ data, token: isVerified.token });
-
 		refresh();
 	};
 
@@ -230,4 +215,4 @@ const RegisterForm = (props: RegisterFormProps) => {
 	);
 };
 
-export { RegisterForm, type RegisterFormProps };
+export { RegisterForm };

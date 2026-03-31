@@ -43,24 +43,29 @@ const categoriesCont: Categories = {
 const contestVideos = [
 	{
 		id: 1,
-		img: "https://campanhas.meucurso.com.br/thumb_concurso-04.jpg",
-		link: "https://www.youtube.com/watch?v=nSVR91rlAwI&list=PLT4MVOUvZvO0XLUZsnxA1rwShVDyrIsF6&index=1",
+
+		link: "https://www.youtube.com/embed/a25D8vKghcY",
 	},
 	{
 		id: 2,
-		img: "https://campanhas.meucurso.com.br/thumb_concurso-01.jpg",
-		link: "https://www.youtube.com/watch?v=by-Kp_Y1Mqo&list=PLT4MVOUvZvO0XLUZsnxA1rwShVDyrIsF6&index=2",
+
+		link: "https://www.youtube.com/embed/ageemPxk7io",
 	},
 	{
 		id: 3,
-		img: "https://campanhas.meucurso.com.br/thumb_concurso-02.jpg",
-		link: "https://www.youtube.com/watch?v=-enV_kmXR2s&list=PLT4MVOUvZvO0XLUZsnxA1rwShVDyrIsF6&index=3",
+
+		link: "https://www.youtube.com/embed/FCB7rYuezGg",
 	},
-	{
-		id: 4,
-		img: "https://campanhas.meucurso.com.br/thumb_concurso-03.jpg",
-		link: "https://www.youtube.com/watch?v=Q_zqKeUbPhI&list=PLT4MVOUvZvO0XLUZsnxA1rwShVDyrIsF6&index=4",
-	},
+	// {
+	// 	id: 4,
+
+	// 	link: "https://www.youtube.com/embed/TvRG-mAsZ3U",
+	// },
+	// {
+	// 	id: 5,
+
+	// 	link: "https://www.youtube.com/embed/lcCTrvMDX4k",
+	// },
 ];
 
 const contestCards: CourseCards[] = [

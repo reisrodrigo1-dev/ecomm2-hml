@@ -3,7 +3,7 @@ import type { RefObject } from "react";
 import type ReCAPTCHA from "react-google-recaptcha";
 import { toast } from "sonner";
 import { RegisterError } from "@/errors/register-error";
-import type { RegisterSchemaType } from "@/lib/form-validation";
+import type { RegisterSchemaType } from "@/lib/validation/form-validation";
 import { login } from "@/services/service-auth";
 import { signUp } from "@/services/service-register";
 import { useModal } from "@/store/modal-store";

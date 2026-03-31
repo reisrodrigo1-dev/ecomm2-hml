@@ -17,7 +17,7 @@ const categoriesFilter = [
 ];
 
 const subCategoriesFilter = [
-	{ value: "administrativo", title: "Administrativo", selected: false },
+	// { value: "administrativo", title: "Administrativo", selected: false },
 	{ value: "ambiental", title: "Ambiental", selected: false },
 	{ value: "civil", title: "Civil", selected: false },
 	{ value: "consumidor", title: "Consumidor", selected: false },
@@ -29,7 +29,7 @@ const subCategoriesFilter = [
 	{ value: "publico", title: "Público", selected: false },
 	{ value: "trabalhista", title: "Trabalhista", selected: false },
 	{ value: "medico", title: "Médico", selected: false },
-	{ value: "competencias", title: "Competências Emocionais", selected: false },
+	// { value: "competencias", title: "Competências Emocionais", selected: false },
 ];
 
 export { categoriesFilter, subCategoriesFilter };

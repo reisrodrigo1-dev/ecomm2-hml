@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Blog } from "@/components/blog/blog";
 import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
@@ -7,7 +8,6 @@ import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { categoriesHome } from "@/constants/home/home-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Início",
@@ -35,10 +35,15 @@ export default async function Home() {
 					)}
 				</CategoryTabs>
 
-				<h2 className="font-bold text-4xl text-muted-foreground">
-					Motivos para aderir
-				</h2>
-				<div className="col w-full flex-wrap items-center justify-center gap-2 sm:flex-row sm:justify-between">
+				<div className="mb-6 text-center">
+					<h2 className="mb-2 font-bold text-2xl text-gray-800 sm:text-3xl lg:text-4xl">
+						Motivos para aderir
+					</h2>
+					<p className="text-gray-600 text-sm sm:text-base">
+						Veja por que somos a melhor escolha para sua preparação
+					</p>
+				</div>
+				<div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-5">
 					{motivesToBuy.map((item) => (
 						<MotivesToBuyCard
 							title={item.title}
@@ -56,7 +61,6 @@ export default async function Home() {
 					ecommerce: { page_type: "home" },
 				}}
 			/>
-			{/* <PopUpBlack /> */}
 		</div>
 	);
 }

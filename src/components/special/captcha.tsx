@@ -1,6 +1,6 @@
 import type { Ref } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
-import { CAPTCHA_KEY } from "@/env";
+import { CAPTCHA_KEY } from "@/env/client";
 
 interface CaptchaProps {
 	onChange?: (token: string | null) => void;

@@ -57,7 +57,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 							{price <= 0 && "GRÁTIS!"}
 						</span>
 						{price > 0 && (
-							<span className="text-muted-foreground text-xs">
+							<span className="text-xs text-muted-foreground">
 								em até{" "}
 								<span className="font-semibold">
 									12x de {priceBr(price / 12)}

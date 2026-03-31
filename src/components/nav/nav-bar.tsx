@@ -48,10 +48,9 @@ export default function NavbarWithScroll({
 	const shouldShowRelative = isProductPage || !scrolled;
 
 	return (
-		<div className="relative flex justify-center">
-			<AnimatePresence mode="wait">
-				{" "}
-				{shouldShowRelative && (
+		<div className="relative z-40 flex justify-center">
+			<AnimatePresence initial={false}>
+				{isProductPage && (
 					<motion.header
 						key="header-float"
 						initial={{ opacity: 0, y: -10 }}

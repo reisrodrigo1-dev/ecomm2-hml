@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Blog } from "@/components/blog/blog";
 import { AdvDoFuturoFilter } from "@/components/filter/adv-do-futuro/filter-adv-do-futuro";
@@ -6,7 +7,6 @@ import { Whatsapp } from "@/components/special/whatsapp";
 import { BannerId } from "@/constants/banners-data";
 import { CategoryIds } from "@/constants/categories-data";
 import { getProductsAdvDoFuturo } from "@/services/service-products";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: "Advocacia do Futuro",
@@ -32,7 +32,7 @@ export default async function AdvDoFuturoPage() {
 				</div>
 				<div className="flex w-full justify-evenly text-white">
 					<div className="col items-center gap-10">
-						<p className="text-center font-bold text-xl uppercase ">
+						<p className="text-center font-bold text-xl uppercase">
 							participe da nossa comunidade no whatsapp
 						</p>
 						<Whatsapp />

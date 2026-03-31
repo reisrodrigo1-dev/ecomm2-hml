@@ -1,5 +1,4 @@
 "use client";
-import { useWindowSize } from "@/hooks/window-size";
 import Autoplay from "embla-carousel-autoplay";
 import {
 	Carousel,
@@ -8,6 +7,7 @@ import {
 	CarouselItem,
 } from "../ui/carousel";
 import { Banner } from "./banner";
+import { useWindowSize } from "@/hooks/window-size";
 
 interface BannerCarouselProps {
 	banners?: Banner[];

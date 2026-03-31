@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { AccordionMarkdown } from "@/components/accordion/accordion-markdown";
+import { FAQ } from "@/components/accordion/faq";
 import { ButtonLead } from "@/components/buttons/button-lead";
 import { CourseAttributes } from "@/components/pages/attributes/course-attributes";
 import { ProductAbout } from "@/components/product/about/product-about";
@@ -12,7 +12,7 @@ import { RecomendationCard } from "@/components/recomendation/recomendation-card
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { FrontendType } from "@/constants/categories-data";
-import { productsInfo } from "@/constants/common/commom-products-data";
+import { productsInfo } from "@/constants/common/faq-data";
 import { recommendedCards } from "@/constants/oab2/oab2-data";
 import { isPmg } from "@/lib/utils";
 import { getSingleProductBySlug } from "@/services/service-products";
@@ -50,20 +50,6 @@ export default async function PageProduct({
 
 	if (!ok) return redirect("/");
 
-	const coordinator = product.CoordinatorName?.split(" ") || [];
-
-	const formattedTeachers = product.Teachers.map((item) => {
-		if (!coordinator.length) return item;
-
-		const isCoordinator = coordinator.every((name) =>
-			item.Name.toLowerCase().includes(name.toLowerCase()),
-		);
-
-		if (isCoordinator) return { ...item, IsCoordinator: true };
-
-		return item;
-	}).sort((a, b) => (b.IsCoordinator ? 1 : 0) - (a.IsCoordinator ? 1 : 0));
-
 	const pmg = isPmg(product);
 
 	return (
@@ -82,7 +68,7 @@ export default async function PageProduct({
 					)}
 					<section className="col center justify-start gap-10 md:items-start">
 						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
-						{pmg && <ProductPmgOptions children={product.Children} />}
+						{pmg && <ProductPmgOptions>{product.Children}</ProductPmgOptions>}
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead
@@ -111,13 +97,13 @@ export default async function PageProduct({
 								</p>
 								<TeacherCarousel
 									ApiEcommerceFrontEndTypes={product.ApiEcommerceFrontEndTypes}
-									teachers={formattedTeachers}
+									data={{ ...product }}
 								/>
 							</div>
 						)}
 					</section>
 					<section className="mt-10 w-auto">
-						<AccordionMarkdown
+						<FAQ
 							backgroundColor="background"
 							items={
 								productsInfo[product.ApiEcommerceFrontEndTypes as FrontendType]
