@@ -22,7 +22,7 @@ export default auth(async (req) => {
 		),
 	]);
 
-	const redirect = redirects.find((r) => nextUrl.pathname === r.FromUrl);
+	const redirect = redirects.data?.find((r) => nextUrl.pathname === r.FromUrl);
 
 	const isAdminRoute = PROTECTED_ROUTES_ADMIN.includes(nextUrl.pathname);
 	const isPrivateRoute = PROTECTED_ROUTES.includes(nextUrl.pathname);

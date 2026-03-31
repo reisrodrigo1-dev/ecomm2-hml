@@ -1,10 +1,13 @@
-import { loginSchema, type LoginSchemaType } from "@/lib/form-validation";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { toast } from "sonner";
+import {
+	type LoginSchemaType,
+	loginSchema,
+} from "@/lib/validation/form-validation";
 import { login } from "@/services/service-auth";
 import { useModal } from "@/store/modal-store";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 
 const useLogin = () => {
 	const clientQuery = useQueryClient();

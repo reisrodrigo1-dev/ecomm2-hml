@@ -1,4 +1,5 @@
-import { API_URL } from "@/env";
+"use server";
+import { API_URL } from "@/env/server";
 import { responseValidationClient } from "@/lib/validation/api-validation-client";
 
 export const fetchCartItems = async ({

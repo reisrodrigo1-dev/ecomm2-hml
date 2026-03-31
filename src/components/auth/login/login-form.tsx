@@ -1,7 +1,7 @@
 "use client";
-import { zodResolver, zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useForm, useForm } from "react-hook-form";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import {
 	Form,
@@ -14,13 +14,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useLogin } from "@/hooks/handle-login";
-import { type LoginSchemaType, loginSchema } from "@/lib/form-validation";
 import {
 	type LoginSchemaType,
 	loginSchema,
 } from "@/lib/validation/form-validation";
-import { useLogin } from "@/services/client/service-auth-client";
-import { useModal } from "@/store/modal-store";
 
 const LoginForm = () => {
 	const form = useForm<LoginSchemaType>({
@@ -36,7 +33,7 @@ const LoginForm = () => {
 		<Form {...form}>
 			<form
 				onSubmit={form.handleSubmit((e) => login(e))}
-				className="col gap-6 "
+				className="col gap-6"
 			>
 				<FormField
 					control={form.control}

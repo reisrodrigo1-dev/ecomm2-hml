@@ -1,6 +1,6 @@
-import { sendGTMEvent, sendGTMEvent } from "@next/third-parties/google";
-import { useMutation, useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast, toast } from "sonner";
+import { sendGTMEvent } from "@next/third-parties/google";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { FrontendType } from "@/constants/categories-data";
 import { toastData } from "@/constants/toast-data";
 import { useCartData } from "@/hooks/handle-fetch-cart";
