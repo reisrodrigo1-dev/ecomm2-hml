@@ -1,7 +1,7 @@
 "use server";
 import { addressTypeId } from "@/constants/address-data";
 import { api } from "@/lib/api";
-import type { TRegisterAddressValidation } from "@/lib/register-address-validation";
+import type { TRegisterAddressValidation } from "@/lib/validation/register-address-validation";
 import serviceSession from "@/services/service-session";
 
 const fetchAddresses = async ({ CustomerId }: { CustomerId: string }) =>
@@ -10,9 +10,14 @@ const fetchAddresses = async ({ CustomerId }: { CustomerId: string }) =>
 		cacheable: "no-cache",
 	})) ?? [];
 
-const getAddress = async (): Promise<Address[] | []> => {
+const getAddress = async (): Promise<ApiResponse<Address[] | []>> => {
 	const session = await serviceSession();
-	if (!session) return [];
+	if (!session)
+		return {
+			message: "Faça login.",
+			data: null,
+			ok: false,
+		};
 
 	return await fetchAddresses({ ...session.user });
 };
@@ -21,25 +26,36 @@ const getAddressId = async () => {
 	const session = await serviceSession();
 	if (!session) return null;
 
-	const addresses = await fetchAddresses({ ...session.user });
+	const res = await fetchAddresses({ ...session.user });
 
-	const addressId = addresses.find(
+	if (!res.ok) return res;
+
+	const addressId = res.data.find(
 		(item) => item.StudentAddressId,
 	)?.StudentAddressId;
 
-	return addressId ?? null;
+	return { ...res, data: addressId ?? null };
 };
-const getAddressDetails = async (
-	postalCode: string,
-): Promise<AddressDetailsResponse> =>
-	await api.get(`/StudentAddresses/SearchCEP/${postalCode}`, {
-		auth: "session",
-	});
 
-const registerNewAddress = async (data: TRegisterAddressValidation) => {
+const getAddressDetails = async (postalCode: string) =>
+	await api.get<AddressDetailsResponse>(
+		`/StudentAddresses/SearchCEP/${postalCode}`,
+		{
+			auth: "session",
+		},
+	);
+
+const registerNewAddress = async (
+	data: TRegisterAddressValidation,
+): Promise<ApiResponse<AddressRegisterRequest>> => {
 	const session = await serviceSession();
 
-	if (!session) throw new Error("Unauthorized");
+	if (!session)
+		return {
+			data: null,
+			message: "Faça login primeiro.",
+			ok: false,
+		};
 
 	const fullName = data.name.split(" ");
 
@@ -67,4 +83,4 @@ const registerNewAddress = async (data: TRegisterAddressValidation) => {
 	);
 };
 
-export { getAddressId, getAddressDetails, registerNewAddress, getAddress };
+export { getAddress, getAddressDetails, getAddressId, registerNewAddress };

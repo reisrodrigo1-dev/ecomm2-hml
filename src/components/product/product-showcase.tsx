@@ -1,4 +1,5 @@
-import { type ReactNode, Suspense } from "react";
+import { Suspense } from "react";
+import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
 import {
 	Tabs,
 	TabsContent,
@@ -7,26 +8,18 @@ import {
 } from "@/components/ui/animated-tabs";
 import { cn } from "@/lib/utils";
 
-interface ICategoryTabs {
+interface ProductShowcaseProps {
 	mapItems: InternalCategory[];
 	defaultValue: string | number;
-	children: ({
-		id,
-		urlkey,
-	}: {
-		id: number;
-		urlkey: string;
-		itemsPerView?: number;
-	}) => ReactNode;
+
 	textColor?: string;
 }
 
-const CategoryTabs = ({
+const ProductShowcase = ({
 	textColor,
 	mapItems,
 	defaultValue,
-	children,
-}: ICategoryTabs) => {
+}: ProductShowcaseProps) => {
 	return (
 		<Tabs
 			defaultValue={defaultValue.toString()}
@@ -65,11 +58,11 @@ const CategoryTabs = ({
 							</h2>
 						)}
 						<Suspense fallback={"Carregando..."}>
-							{children({
-								id: item.id,
-								urlkey: item.categoryUrlKey,
-								itemsPerView: item.itemsPerView,
-							})}
+							<ProductCarouselRender
+								itemsPerView={4}
+								categoryUrlKey={item.categoryUrlKey}
+								category={item.id}
+							/>
 						</Suspense>
 					</section>
 				</TabsContent>
@@ -78,4 +71,4 @@ const CategoryTabs = ({
 	);
 };
 
-export { CategoryTabs };
+export { ProductShowcase };

@@ -1,21 +1,19 @@
 "use client";
+import { HeartStraightIcon } from "@phosphor-icons/react/dist/ssr";
+import Image from "next/image";
+import Link from "next/link";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { buyButtonText } from "@/constants/products-data";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
-import { HeartStraight } from "@phosphor-icons/react/dist/ssr";
-import Image from "next/image";
-import Link from "next/link";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 
 interface FilterProductCardProps {
 	product: ProductList;
 }
 
 const FilterProductCard = ({ product }: FilterProductCardProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
-		URLKey: product.URLKey,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 	return (
 		<div className="col w-full max-w-72 overflow-hidden rounded-lg bg-background text-muted-foreground">
 			<Link
@@ -37,12 +35,12 @@ const FilterProductCard = ({ product }: FilterProductCardProps) => {
 				</div>
 				<div className="flex items-center justify-between">
 					<Button
-						onClick={handleAddToCart}
+						onClick={() => handleAddToCart({ URLKey: product.URLKey })}
 						className="w-max rounded-full bg-accent-primary p-3"
-						disabled={isLoading}
+						disabled={isPending}
 					>
-						{isLoading && <Spinner />}
-						{!isLoading && buyButtonText}
+						{isPending && <Spinner />}
+						{!isPending && buyButtonText}
 					</Button>
 
 					{false && (
@@ -50,7 +48,7 @@ const FilterProductCard = ({ product }: FilterProductCardProps) => {
 							variant={"ghost"}
 							className=""
 						>
-							<HeartStraight />
+							<HeartStraightIcon />
 						</Button>
 					)}
 				</div>

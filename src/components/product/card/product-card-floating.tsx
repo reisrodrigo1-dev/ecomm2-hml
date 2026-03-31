@@ -1,20 +1,17 @@
 "use client";
+import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
 import { Sku } from "@/components/SKU/sku";
 import { Button } from "@/components/ui/button";
 import { buyButtonText, colorMap } from "@/constants/products-data";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 import { priceBr } from "@/lib/utils";
-
-import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
 
 interface ProductCardFloatingProps {
 	product: Product;
 }
 
 const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
-		URLKey: product.URLKey,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 
 	const buttonColor =
 		colorMap[product.ApiEcommerceFrontEndTypes]?.color || null;
@@ -25,12 +22,16 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 				<div className="col items-center gap-5">
 					<span className="font-medium text-2xl">GRÁTIS!</span>
 					<Button
-						onClick={handleAddToCart}
-						disabled={isLoading}
+						onClick={() =>
+							handleAddToCart({
+								URLKey: product.URLKey,
+							})
+						}
+						disabled={isPending}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
-						{!isLoading && buyButtonText}
-						{isLoading && <SpinnerGapIcon className="animate-spin" />}
+						{!isPending && buyButtonText}
+						{isPending && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
 					<Sku SKU={product.SKU} />
 				</div>
@@ -41,16 +42,16 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						A partir de <s>{priceBr(product.Price)}</s> por{" "}
 						{priceBr(product.SpecialPrice)}
 					</span>
-					<h4 className="text-4xl ">
+					<h4 className="text-4xl">
 						12x de {priceBr(product.SpecialPrice / 12)}
 					</h4>
 					<Button
-						onClick={handleAddToCart}
-						disabled={isLoading}
+						onClick={() => handleAddToCart}
+						disabled={isPending}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
-						{!isLoading && buyButtonText}
-						{isLoading && <SpinnerGapIcon className="animate-spin" />}
+						{!isPending && buyButtonText}
+						{isPending && <SpinnerGapIcon className="animate-spin" />}
 					</Button>
 
 					<Sku SKU={product.SKU} />

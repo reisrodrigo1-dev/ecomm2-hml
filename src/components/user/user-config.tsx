@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 const UserConfig = () => {
 	const { data: details, isPending } = useQuery({
 		queryKey: ["user-details"],
-		queryFn: () => getUserDetails(),
+		queryFn: async () => (await getUserDetails()).data,
 	});
 
 	if (isPending) return <Spinner />;

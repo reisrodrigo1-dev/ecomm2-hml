@@ -1,15 +1,18 @@
+import { sendGTMEvent } from "@next/third-parties/google";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { FrontendType } from "@/constants/categories-data";
 import { toastData } from "@/constants/toast-data";
+import { useCartData } from "@/hooks/handle-fetch-cart";
 import { paymentService } from "@/services/service-checkout";
-import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
+import { loadingStore } from "@/store/loading-store";
 import { useSuccessCheckoutModal } from "@/store/success-payment-store";
-import { sendGTMEvent } from "@next/third-parties/google";
-import { useMutation } from "@tanstack/react-query";
-import { toast } from "sonner";
 
 const usePayment = () => {
-	const { products, setLoadingPayment, subtotal, resetCart } = useCart();
+	const queryClient = useQueryClient();
+	const { products, subtotal } = useCartData();
+	const { setIsLoadingPayment } = loadingStore();
 	const { handleIsModalOpen } = useSuccessCheckoutModal();
 
 	const { couponName } = useCoupon();
@@ -22,11 +25,11 @@ const usePayment = () => {
 
 	return useMutation({
 		mutationFn: async ({ data, type }: Payment) => {
-			setLoadingPayment();
+			setIsLoadingPayment();
 
 			const res = await paymentService({ type, data });
 
-			if (res?.error) throw new Error(res.error);
+			if (!res.ok) throw new Error(res.message);
 
 			return { type, data: res.data };
 		},
@@ -52,8 +55,8 @@ const usePayment = () => {
 			}
 
 			if (!data) return;
-			setLoadingPayment();
-			resetCart();
+			setIsLoadingPayment();
+			queryClient.invalidateQueries({ queryKey: ["cart"] });
 			return handleIsModalOpen({
 				req: { ...data, frontendType: FrontendType.DEFAULT },
 				type,
@@ -61,7 +64,7 @@ const usePayment = () => {
 		},
 
 		onError: (e) => {
-			setLoadingPayment();
+			setIsLoadingPayment();
 			if (e instanceof Error) return toast.error(e.message);
 			return toast.error(toastData.checkout.error);
 		},

@@ -3,6 +3,7 @@ import { ProfessorBanner } from "@/components/teacher/professor-page/professor-b
 import { getProfessorByUrl } from "@/services/service-professor";
 // import { ProfessorHeader } from "@/components/professor/professor-header";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import sanitize from "sanitize-html";
 
@@ -10,21 +11,26 @@ interface ProfessorDetailProps {
 	params: Promise<{ url: string }>;
 }
 
-const getProfessor = cache(async (url: string) => {
-	return await getProfessorByUrl({ url });
-});
+const getProfessor = cache(
+	async (url: string) => await getProfessorByUrl({ url }),
+);
 
 export async function generateMetadata({
 	params,
 }: ProfessorDetailProps): Promise<Metadata> {
 	const { url } = await params;
-	const professor = await getProfessor(url);
+	const { data, ok } = await getProfessor(url);
+
+	if (!ok)
+		return {
+			title: "Professor não encontrado",
+		};
 
 	return {
-		title: `${professor.Name} | MeuCurso`,
-		description: professor.Description,
+		title: `${data.Name} | MeuCurso`,
+		description: data.Description,
 		openGraph: {
-			images: [{ url: professor.BannerSmallURL }],
+			images: [{ url: data.BannerSmallURL }],
 		},
 	};
 }
@@ -35,7 +41,9 @@ export default async function ProfessorDetailsPage({
 	params: Promise<{ url: string }>;
 }) {
 	const { url } = await params;
-	const professor = await getProfessor(url);
+	const { data: professor, ok } = await getProfessor(url);
+
+	if (!ok) return redirect("/professor");
 
 	const marketplace = professor.MarketplaceLandingPageSections?.filter(
 		(nav) => nav?.MarketplaceLandingPageSectionTypeId === 1,
@@ -53,7 +61,7 @@ export default async function ProfessorDetailsPage({
 				}}
 			/>
 			<section className="contain border-b py-15">
-				<div className="col gap-2 ">
+				<div className="col gap-2">
 					<h1 className="col text-3xl">
 						{professor.Name}
 						<span
@@ -63,7 +71,6 @@ export default async function ProfessorDetailsPage({
 					</h1>
 					<h2
 						className="text-justify font-thin"
-						// biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
 						dangerouslySetInnerHTML={{ __html: sanitizedDescription }}
 					/>
 				</div>

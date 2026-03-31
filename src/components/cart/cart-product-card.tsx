@@ -1,17 +1,17 @@
 "use client";
-import { SheetClose } from "@/components/ui/sheet";
-import { productGroup } from "@/constants/products-data";
-import { isPmg, priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SheetClose } from "@/components/ui/sheet";
+import { productGroup } from "@/constants/products-data";
+import { useDeleteCartItem } from "@/hooks/mutation/handle-delete-from-cart";
+import { isPmg, priceBr } from "@/lib/utils";
 
 const CartProductCard = ({ product }: { product: Product }) => {
 	const { Name, SpecialPrice, SmallImageUrl: img, SKU, URLKey } = product;
-	const { deleteCartItems } = useCart();
+	const { mutate } = useDeleteCartItem();
 
-	const handleDeleteItem = async () => await deleteCartItems(SKU);
+	const handleDeleteItem = () => mutate({ sku: SKU });
 
 	const productPmg =
 		isPmg(product) &&
@@ -29,7 +29,7 @@ const CartProductCard = ({ product }: { product: Product }) => {
 					className="flex w-full items-start gap-5 first:pt-0 last:pb-0"
 				>
 					<Image
-						className=" rounded-lg"
+						className="rounded-lg"
 						alt={Name}
 						src={img}
 						height={66}

@@ -12,7 +12,13 @@ const BannerCarouselRender = async ({
 	id,
 	stripe = false,
 }: BannerCarouselRenderProps) => {
-	const banners = await getBanners(id);
+	const bannersRes = await getBanners(id);
+
+	if (!bannersRes.ok) return null;
+
+	const banners = bannersRes.data
+		.filter((item) => item.Active)
+		.sort((a, b) => a.Order - b.Order);
 
 	return (
 		<div>

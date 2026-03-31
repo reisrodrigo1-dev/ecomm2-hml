@@ -67,7 +67,10 @@ function getNovemberProgress() {
 		progressPercentage = (dayOfMonth / 30) * 100;
 	} else if (dayOfMonth >= 22 && dayOfMonth <= 30) {
 		// Semana BRONZE: Dias 22-27, 29-30 (22 à 30/11 exceto 28)
+		// Semana BRONZE: Dias 22-27, 29-30 (22 à 30/11 exceto 28)
 		weekNumber = 3;
+		dayInCurrentWeek = dayOfMonth <= 27 ? dayOfMonth - 21 : dayOfMonth - 22; // adjust for the missing day
+		weekDays = 9; // still 9 days total
 		dayInCurrentWeek = dayOfMonth <= 27 ? dayOfMonth - 21 : dayOfMonth - 22; // adjust for the missing day
 		weekDays = 9; // still 9 days total
 		progressPercentage = (dayOfMonth / 30) * 100;
@@ -106,6 +109,13 @@ function getNovemberProgress() {
 			color: "from-orange-400 to-red-600",
 			bgColor: "bg-orange-600",
 			icon: "🥉",
+			image: "/icons/bron.png",
+		},
+		{
+			name: "SUPER BLACK",
+			color: "from-red-600 to-black",
+			bgColor: "bg-red-600",
+			icon: "⭐",
 			image: "/icons/bron.png",
 		},
 		{
@@ -287,6 +297,35 @@ export default function BlackFridayPage() {
 								primeiro garante o melhor valor!
 							</p>
 						)}
+						{progressData.tierName === "SUPER BLACK" ? (
+							<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
+								<span className="text-red-500">DIA ÚNICO SUPER BLACK</span>
+								<br />
+								<span className="text-white">COM SUPER DESCONTOS!</span>
+								<br />
+								<span className="text-red-400">Aproveite agora!</span>
+							</h2>
+						) : (
+							<h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6 leading-tight">
+								<span className="text-red-500">Quem chega primeiro</span>
+								<br />
+								<span className="text-white">garante a melhor condição.</span>
+								<br />
+								<span className="text-red-400">Matricule-se!</span>
+							</h2>
+						)}
+
+						{progressData.tierName === "SUPER BLACK" ? (
+							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
+								Hoje, 28 de novembro, é o dia único de novembro com super
+								descontos. Não perca essa oportunidade exclusiva!
+							</p>
+						) : (
+							<p className="text-lg md:text-xl lg:text-2xl text-white mb-6 md:mb-8 font-medium leading-relaxed">
+								Durante o mês de novembro, os preços mudam — e só quem age
+								primeiro garante o melhor valor!
+							</p>
+						)}
 
 						{/* Informações das Semanas */}
 						<div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8">
@@ -334,7 +373,8 @@ export default function BlackFridayPage() {
 						<div className="bg-red-900/30 border border-red-500/50 rounded-lg p-4 md:p-6">
 							<p className="text-red-300 font-bold text-base md:text-lg">
 								No mês de dezembro, os preços voltam ao normal, não perca as
-								oportunidades!
+								oportunidades! No mês de dezembro, os preços voltam ao normal,
+								não perca as oportunidades!
 							</p>
 						</div>
 					</div>
@@ -384,107 +424,111 @@ export default function BlackFridayPage() {
 						</div>
 
 						<div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs md:text-sm text-gray-300 mb-4">
-							{progressData.allTiers?.map((tier, index) => (
-								<div
-									key={tier.name}
-									className={`text-center p-2 rounded transition-all duration-500 transform ${
-										index === progressData.tierIndex
-											? "bg-red-600/30 text-red-300 font-bold scale-105"
-											: index < progressData.tierIndex
-												? "bg-red-900/30 text-red-400"
-												: "text-gray-400"
-									}`}
-								>
-									<div className="flex justify-center mb-1">
-										<Image
-											src={tier.image || "/icons/diamante.png"}
-											alt={tier.name}
-											width={24}
-											height={24}
-											className="w-5 md:w-6 h-5 md:h-6"
-										/>
+							<div className="grid grid-cols-2 md:grid-cols-5 gap-2 text-xs md:text-sm text-gray-300 mb-4">
+								{progressData.allTiers?.map((tier, index) => (
+									<div
+										key={tier.name}
+										className={`text-center p-2 rounded transition-all duration-500 transform ${
+											index === progressData.tierIndex
+												? "bg-red-600/30 text-red-300 font-bold scale-105"
+												: index < progressData.tierIndex
+													? "bg-red-900/30 text-red-400"
+													: "text-gray-400"
+										}`}
+									>
+										<div className="flex justify-center mb-1">
+											<Image
+												src={tier.image || "/icons/diamante.png"}
+												alt={tier.name}
+												width={24}
+												height={24}
+												className="w-5 md:w-6 h-5 md:h-6"
+											/>
+										</div>
+										<div className="text-xs">{tier.name}</div>
 									</div>
-									<div className="text-xs">{tier.name}</div>
-								</div>
-							))}
-						</div>
+								))}
+							</div>
 
-						<div className="text-center">
-							<p className="text-white text-base md:text-lg font-semibold mb-2">
-								Dia {progressData.dayOfMonth} de {progressData.totalDays} -
-								Novembro
-							</p>
-							<p className="text-yellow-400 font-bold animate-pulse text-sm md:text-base">
-								⚡ Categoria {progressData.tierName} ativa - Descontos especiais
-								disponíveis!
-							</p>
-							<p className="text-gray-300 text-xs md:text-sm mt-2">
-								Os descontos diminuem semanalmente. Aproveite enquanto está na
-								categoria {progressData.tierName}!
-							</p>
+							<div className="text-center">
+								<p className="text-white text-base md:text-lg font-semibold mb-2">
+									Dia {progressData.dayOfMonth} de {progressData.totalDays} -
+									Novembro
+								</p>
+								<p className="text-yellow-400 font-bold animate-pulse text-sm md:text-base">
+									⚡ Categoria {progressData.tierName} ativa - Descontos
+									especiais disponíveis!
+								</p>
+								<p className="text-gray-300 text-xs md:text-sm mt-2">
+									Os descontos diminuem semanalmente. Aproveite enquanto está na
+									categoria {progressData.tierName}!
+								</p>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				{/* Seção de Benefícios Exclusivos */}
+					{/* Seção de Benefícios Exclusivos */}
 
-				{/* Carousels para cada categoria */}
-				<div
-					id="produtos"
-					className="w-full"
-				>
-					<h3 className="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8 text-center">
-						Comece a Estudar!
-					</h3>
-				</div>
-				{categories.map((cat) => (
+					{/* Carousels para cada categoria */}
 					<div
-						key={cat.urlKey}
+						id="produtos"
 						className="w-full"
 					>
-						<h2 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">
-							{cat.name}
-						</h2>
-						<ProductCarouselRender
-							categoryUrlKey={cat.urlKey}
-							category={cat.categoryId}
-						/>
+						<h3 className="text-2xl md:text-3xl font-bold text-white mb-6 md:mb-8 text-center">
+							Comece a Estudar!
+						</h3>
 					</div>
-				))}
-			</div>
-
-			{/* Fita da Campanha Black Friday - Após Produtos */}
-			<div className="w-full mb-8">
-				<Image
-					alt="Campanha Black Friday 2025"
-					src="/CAMPANHA BLACK FRIDAY - 2025.png"
-					width={1200}
-					height={200}
-					className="w-full h-auto"
-				/>
-			</div>
-
-			<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
-				<Blog isDarkBackground />
-				<FAQ
-					className="w-full text-white"
-					items={blackFridayData.accordion}
-				/>
-			</div>
-
-			{/* Floating Action Button removido do mobile */}
-
-			{/* Indicador de urgência flutuante no desktop */}
-			<div className="hidden md:block fixed top-30 right-4 z-40 bg-red-600 text-white px-4 py-3 rounded-full shadow-2xl border-2 border-yellow-500 animate-pulse">
-				<div className="text-center">
-					<div className="font-bold text-sm">
-						⏰ CATEGORIA {progressData.tierName.toUpperCase()}
-					</div>
-					<div className="text-xs">Ofertas limitadas!</div>
+					{categories.map((cat) => (
+						<div
+							key={cat.urlKey}
+							className="w-full"
+						>
+							<h2 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 text-center">
+								{cat.name}
+							</h2>
+							<ProductCarouselRender
+								categoryUrlKey={cat.urlKey}
+								category={cat.categoryId}
+							/>
+						</div>
+					))}
 				</div>
-			</div>
 
-			<WheelClient />
+				{/* Fita da Campanha Black Friday - Após Produtos */}
+				<div className="w-full mb-8">
+					<Image
+						alt="Campanha Black Friday 2025"
+						src="/CAMPANHA BLACK FRIDAY - 2025.png"
+						width={1200}
+						height={200}
+						className="w-full h-auto"
+					/>
+				</div>
+
+				<div className="wrapper col max-w-7xl items-center gap-12 md:gap-20 px-4 md:p-5">
+					<Blog isDarkBackground />
+					<FAQ
+						className="w-full text-white"
+						items={blackFridayData.accordion}
+					/>
+				</div>
+
+				{/* Floating Action Button removido do mobile */}
+
+				{/* Indicador de urgência flutuante no desktop */}
+				<div className="hidden md:block fixed top-30 right-4 z-40 bg-red-600 text-white px-4 py-3 rounded-full shadow-2xl border-2 border-yellow-500 animate-pulse">
+					<div className="text-center">
+						<div className="font-bold text-sm">
+							⏰ CATEGORIA {progressData.tierName.toUpperCase()}
+						</div>
+						<div className="text-xs">Ofertas limitadas!</div>
+					</div>
+				</div>
+
+				<WheelClient />
+
+				<WheelClient />
+			</div>
 		</div>
 	);
 }

@@ -35,7 +35,7 @@ const InputFormCustom = <T extends FieldValues>({
 			control={control}
 			name={name}
 			disabled={disabled}
-			render={({ field }) => (
+			render={({ field: { value, onChange, ...field } }) => (
 				<FormItem className={cn(className)}>
 					<div>
 						<FormLabel>{label}</FormLabel>
@@ -45,6 +45,9 @@ const InputFormCustom = <T extends FieldValues>({
 								placeholder={placeholder}
 								{...field}
 								{...rest}
+								{...(type === "file"
+									? { onChange: (e) => onChange(e.target.files?.[0]) }
+									: { value, onChange })}
 							/>
 						</FormControl>
 					</div>

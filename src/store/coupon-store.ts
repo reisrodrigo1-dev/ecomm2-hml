@@ -1,4 +1,3 @@
-import { useCart } from "@/store/cart-store";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -52,19 +51,16 @@ const useCoupon = create<CouponStore>()(
 			// Actions existentes
 			handlePixDiscount: () => {
 				set({ isPixSelected: !get().isPixSelected });
-				useCart.getState().updateSubtotal();
 			},
 
 			resetCoupon: () => {
 				const { resetTimer } = get();
 				resetTimer(); // Para e reseta o timer também
 				set({ DiscountAmount: 0, couponName: "" });
-				useCart.getState().updateSubtotal();
 			},
 
 			setCoupon: async ({ DiscountAmount, couponName }) => {
 				set({ DiscountAmount, couponName });
-				useCart.getState().updateSubtotal();
 			},
 
 			// Actions do timer

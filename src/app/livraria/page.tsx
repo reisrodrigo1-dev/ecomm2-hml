@@ -36,13 +36,13 @@ export default function LivrariaPage() {
 					>
 						R. Luis Coelho, 340 - Consolação, São Paulo
 					</Link>
-					<span className="mt-4 font-semibold text-orange-600 text-lg">
+					<span className="mt-4 font-semibold text-lg text-orange-600">
 						⚠️ Retirada dos livros e kits disponível apenas a partir de janeiro
 					</span>
 				</h1>
 				<div className="col gap-5">
 					<ProductCarouselRender
-						categoryName="Vade Mecum"
+						categoryName="Prática na Advocacia"
 						category={CategoryIds.BOOK_PRACT}
 					/>
 					<ProductCarouselRender

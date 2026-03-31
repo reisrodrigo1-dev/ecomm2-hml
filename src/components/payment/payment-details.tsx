@@ -1,21 +1,22 @@
 "use client";
 import { useEffect } from "react";
 import { Separator } from "../ui/separator";
+import { useFetchCart } from "@/hooks/handle-fetch-cart";
 import { priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { useCoupon } from "@/store/coupon-store";
 
 interface PaymentCardProps {}
 
 const PaymentDetails = (_props: PaymentCardProps) => {
 	const { DiscountAmount, resetCoupon } = useCoupon();
-	const { subtotal, total, products } = useCart();
+
+	const { data } = useFetchCart();
 
 	useEffect(() => {
 		resetCoupon();
 	}, [resetCoupon]);
 
-	if (!products) return null;
+	if (!data?.products) return null;
 
 	// Logic pix
 
@@ -23,6 +24,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 	// 	? DiscountAmount + (pixDiscountPercentage / 100) * total
 	// 	: DiscountAmount;
 
+	const total = data.value.total;
 	const discount = DiscountAmount;
 
 	return (
@@ -34,7 +36,11 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 			</div> */}
 			<div>
 				<p>Subtotal:</p>
-				<h3>{priceBr(subtotal)}</h3>
+				<h3>{priceBr(data.value.subtotal)}</h3>
+				{/* {DiscountAmount <= 0 && !isPixSelected && <h3>{priceBr(subtotal)}</h3>}
+				{(DiscountAmount > 0 || isPixSelected) && (
+					<s className="text-red-800">{priceBr(subtotal)}</s>
+				)} */}
 			</div>
 			<div>
 				<p>Cupom:</p>
@@ -46,7 +52,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 				<div className="col items-end">
 					<h3>{priceBr(total)}</h3>
 					{total > 0 && (
-						<span className="text-xs text-right text-muted-foreground">
+						<span className="text-right text-muted-foreground text-xs">
 							em até{" "}
 							<span className="font-semibold">
 								12x de {priceBr(total / 12)}
@@ -60,4 +66,4 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 	);
 };
 
-export { PaymentDetails, type PaymentCardProps };
+export { type PaymentCardProps, PaymentDetails };

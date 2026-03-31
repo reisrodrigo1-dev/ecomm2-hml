@@ -7,8 +7,8 @@ import { InputInstallments } from "@/components/form/input/input-installments";
 import { InputSelectAddress } from "@/components/form/input/input-select-address";
 import { Button } from "@/components/ui/button";
 import { useAddressId } from "@/hooks/handle-get-address";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { formatCardNumber, formatDate, formatDocument } from "@/lib/formatters";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 import { useModal } from "@/store/modal-store";
 
 interface CreditCardFieldsWrapperProps {

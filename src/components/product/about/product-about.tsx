@@ -1,8 +1,8 @@
 "use client";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { useState } from "react";
 import sanitize from "sanitize-html";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface ProductAboutProps {
 	description: string;
@@ -13,7 +13,7 @@ const ProductAbout = ({ description }: ProductAboutProps) => {
 	const [completeAbout, setCompleteAbout] = useState(false);
 
 	return (
-		<article className="col gap-10 text-wrap md:max-w-[650px]">
+		<article className="col gap-10 text-wrap md:max-w-162.5">
 			<h2 className="text-center font-extrabold text-3xl text-muted-foreground md:text-start">
 				Sobre o curso
 			</h2>

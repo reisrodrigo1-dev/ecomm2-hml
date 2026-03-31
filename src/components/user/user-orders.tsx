@@ -8,15 +8,11 @@ import {
 } from "@/components/ui/accordion";
 import { UserOrdersDetails } from "@/components/user/user-orders-details";
 import { orderStatusById } from "@/constants/orders-data";
+import { useOrderDetails } from "@/hooks/query/handle-orders-client";
 import { cn } from "@/lib/utils";
-import { getOrderDetail } from "@/services/service-orders";
-import { useQuery } from "@tanstack/react-query";
 
 const UserOrders = () => {
-	const { data, isLoading } = useQuery({
-		queryKey: ["order-history"],
-		queryFn: async () => await getOrderDetail(),
-	});
+	const { error, isError, data, isLoading } = useOrderDetails();
 
 	const statusColor = {
 		1: "before:text-blue-600",
@@ -24,6 +20,13 @@ const UserOrders = () => {
 		4: "before:text-green-600",
 		5: "before:text-red-600",
 	};
+
+	if (isError)
+		return (
+			<div>
+				<p className="text-red-700">{error.message}</p>
+			</div>
+		);
 
 	return (
 		<Accordion
@@ -42,6 +45,7 @@ const UserOrders = () => {
 						<h2 className="sr-only">Carregando...</h2>
 					</div>
 				)}
+
 				{data?.map((items, i) => (
 					<AccordionItem
 						className="w-full"

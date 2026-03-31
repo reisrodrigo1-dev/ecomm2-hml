@@ -1,8 +1,8 @@
+import type { HTMLAttributes } from "react";
 import { BreadcrumbsProduct } from "@/components/breadcrumbs/breadcrumbs-product";
 import { categoryCourseUrl, categoryTitle } from "@/constants/categories-data";
 import { colorMap } from "@/constants/products-data";
 import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
 
 interface ProductHeaderProps extends HTMLAttributes<HTMLDivElement> {
 	items: Pick<

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const ProductListError = ({ error }: { error: Error | unknown }) => {
+const ProductListError = ({ error }: { error: string }) => {
 	console.error(error);
 	return (
 		<div className="col items-center gap-5">
@@ -11,7 +11,7 @@ const ProductListError = ({ error }: { error: Error | unknown }) => {
 			<Link
 				prefetch
 				href={"/central-de-ajuda"}
-				className=" w-max rounded-lg bg-accent p-3 text-center font-bold text-accent-foreground transition-all duration-300 hover:bg-accent-foreground/10"
+				className="w-max rounded-lg bg-accent p-3 text-center font-bold text-accent-foreground transition-all duration-300 hover:bg-accent-foreground/10"
 			>
 				Ir para central de ajuda.
 			</Link>

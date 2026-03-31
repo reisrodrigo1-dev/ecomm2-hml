@@ -1,21 +1,17 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import { BannerId } from "@/constants/banners-data";
-import { getBanners } from "@/services/service-banners";
+import { useBanner } from "@/services/client/service-banner-client";
 
 interface EventButtonProps {
 	type?: "normal" | "mobile";
 }
 
 const EventButton = ({ type = "normal" }: EventButtonProps) => {
-	const { data } = useQuery({
-		queryKey: ["get-event-banners"],
-		queryFn: () => getBanners(BannerId.EVENT),
-	});
+	const { data, isError } = useBanner(BannerId.EVENT);
 
-	if (!data || data.length <= 0) return;
+	if (isError || !data || data.length <= 0) return;
 
 	const url = data?.[0]?.URL;
 
@@ -23,7 +19,7 @@ const EventButton = ({ type = "normal" }: EventButtonProps) => {
 		return (
 			<Link
 				href={url}
-				className="h-[50px] w-[150px]"
+				className="h-12.5 w-37.5"
 			>
 				<Image
 					alt="icon"

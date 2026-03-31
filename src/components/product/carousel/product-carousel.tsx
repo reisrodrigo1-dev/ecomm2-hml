@@ -56,16 +56,6 @@ const ProductCarousel = memo(
 					showItemsPerView === 1 && "items-center",
 				)}
 			>
-				<h2
-					className={cn(
-						"mb-2 text-center font-bold text-3xl",
-						background === "dark" && "text-white",
-						background === "bright" && "text-black",
-						background === "default" && "text-black",
-					)}
-				>
-					{categoryName}
-				</h2>
 				<CarouselContent className="md:flex md:justify-start">
 					{products.map((item) => (
 						<CarouselItem

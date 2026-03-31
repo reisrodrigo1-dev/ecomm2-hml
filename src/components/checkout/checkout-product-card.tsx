@@ -1,10 +1,10 @@
 "use client";
-import { productGroup } from "@/constants/products-data";
-import { isPmg, priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { Button } from "../ui/button";
+import { productGroup } from "@/constants/products-data";
+import { useDeleteCartItem } from "@/hooks/mutation/handle-delete-from-cart";
+import { isPmg, priceBr } from "@/lib/utils";
 
 interface CheckoutProductCardProps {
 	product: Product;
@@ -12,9 +12,9 @@ interface CheckoutProductCardProps {
 
 const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	const { SmallImageUrl, Name, SpecialPrice, SKU } = product;
-	const { deleteCartItems } = useCart();
+	const { mutate: deleteItem } = useDeleteCartItem();
 
-	const handleDeleteItem = async () => await deleteCartItems(SKU);
+	const handleDeleteItem = () => deleteItem({ sku: SKU });
 
 	const productPmg =
 		isPmg(product) &&
@@ -25,7 +25,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 	const price = productPmg ? productPmg.SpecialPrice : SpecialPrice;
 
 	return (
-		<div className="relative flex w-full max-w-[420px] flex-col gap-5 rounded-2xl border border-accent-foreground/10 shadow-lg md:max-w-none md:flex-row">
+		<div className="relative flex w-full max-w-105 flex-col gap-5 rounded-2xl border border-accent-foreground/10 shadow-lg md:max-w-none md:flex-row">
 			<Button
 				variant={"ghost"}
 				onClick={handleDeleteItem}
@@ -33,7 +33,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 			>
 				<X size={18} />
 			</Button>
-			<picture className="relative h-[150px] w-full md:max-w-[250px]">
+			<picture className="relative h-37.5 w-full md:max-w-62.5">
 				<Image
 					fill
 					className="object-fill md:object-fill"
@@ -46,7 +46,7 @@ const CheckoutProductCard = ({ product }: CheckoutProductCardProps) => {
 					<div className="col gap-1">
 						<h2 className="text-wrap">{Name}</h2>
 						{productPmg && (
-							<p className="text-xs font-semibold text-gray-700">
+							<p className="font-semibold text-gray-700 text-xs">
 								{productPmg.Name}
 							</p>
 						)}

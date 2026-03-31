@@ -13,7 +13,11 @@ import { getCourseInfos } from "@/services/service-categories";
 const CourseMenu = memo(() => {
 	const data = useQuery({
 		queryKey: ["course-info"],
-		queryFn: getCourseInfos,
+		queryFn: async () => {
+			const { data, ok } = await getCourseInfos();
+			if (!ok) return;
+			return data;
+		},
 		staleTime: Number.POSITIVE_INFINITY,
 	});
 

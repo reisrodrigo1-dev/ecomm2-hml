@@ -1,4 +1,7 @@
 "use client";
+import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
+import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import {
 	Accordion,
 	AccordionContent,
@@ -6,9 +9,6 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { getCourseInfos } from "@/services/service-categories";
-import { SpinnerGap } from "@phosphor-icons/react/dist/ssr";
-import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 
 interface MobileNavigationMenuRenderProps {
 	onNavigate?: () => void;
@@ -23,14 +23,14 @@ const MobileNavigationMenuRender = (props: MobileNavigationMenuRenderProps) => {
 		error,
 	} = useQuery({
 		queryKey: ["course-info"],
-		queryFn: async () => await getCourseInfos(),
+		queryFn: async () => (await getCourseInfos()).data,
 	});
 
 	return (
 		<div className="max-h-175 min-h-50 overflow-y-scroll">
 			{isError && error.message}
 			{isLoading && (
-				<SpinnerGap
+				<SpinnerGapIcon
 					className="animate-spin"
 					size={20}
 				/>

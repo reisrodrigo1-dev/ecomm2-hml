@@ -16,7 +16,7 @@ import {
 	colorMap,
 	productGroup,
 } from "@/constants/products-data";
-import { useHandleAddToCart } from "@/hooks/handle-add-to-cart";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 import { cn } from "@/lib/utils";
 
 interface ProductCardProps {
@@ -25,9 +25,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = memo(({ product, className }: ProductCardProps) => {
-	const { handleAddToCart, isLoading } = useHandleAddToCart({
-		URLKey: product.URLKey,
-	});
+	const { mutate: handleAddToCart, isPending } = useAddCartItem();
 
 	const route = `/produto/${product.URLKey}`;
 
@@ -86,13 +84,13 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 			</CardContent>
 			<CardFooter className="flex justify-between">
 				<Button
-					onClick={handleAddToCart}
+					onClick={() => handleAddToCart({ URLKey: product.URLKey })}
 					className={`w-full flex-1 rounded-full dark:text-foreground ${buttonColor}`}
 					variant={"mc"}
-					disabled={isLoading}
+					disabled={isPending}
 				>
-					{isLoading && <Spinner />}
-					{!isLoading && buyButtonText}
+					{isPending && <Spinner />}
+					{!isPending && buyButtonText}
 				</Button>
 				{false && (
 					<Button variant={"ghost"}>

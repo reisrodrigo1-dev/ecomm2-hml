@@ -1,7 +1,5 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { InputCheckboxCustom } from "@/components/form/input/input-checkbox-custom";
@@ -10,22 +8,15 @@ import { Spinner } from "@/components/special/spinner";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { toastData } from "@/constants/toast-data";
-import { useAddressId } from "@/hooks/handle-get-address";
+import { useRegisterAddress } from "@/hooks/mutation/handle-register-address";
+import { useAddressDetails } from "@/hooks/query/handle-address-details";
 import { formatCEP } from "@/lib/formatters";
 import {
 	type TRegisterAddressValidation,
 	registerAddressValidation,
-} from "@/lib/register-address-validation";
-import { translateApiError } from "@/lib/translate-api-error";
-import {
-	getAddressDetails,
-	registerNewAddress,
-} from "@/services/service-address";
-import { useModal } from "@/store/modal-store";
+} from "@/lib/validation/register-address-validation";
 
 const AddressForm = () => {
-	const { handleAddressModalOpen } = useModal();
-	const { refresh } = useRouter();
 	const form = useForm<TRegisterAddressValidation>({
 		resolver: zodResolver(registerAddressValidation),
 		defaultValues: {
@@ -47,65 +38,14 @@ const AddressForm = () => {
 	};
 
 	const postalCode = form.watch("postalCode").replace(/\D/g, "");
-	const { refetch } = useAddressId();
-	const queryClient = useQueryClient();
 
 	const {
-		isLoading,
 		data: addressDetails,
 		isSuccess,
-	} = useQuery({
-		queryKey: ["get-address-details", postalCode],
-		queryFn: async () => {
-			if (postalCode.length === 8) {
-				try {
-					const res = await getAddressDetails(postalCode);
+		isLoading,
+	} = useAddressDetails({ form, postalCode });
 
-					if (res) {
-						form.setValue("city", res.City.Name);
-						form.setValue("state", res.State.ShortName);
-						form.setValue("district", res.bairro);
-						form.setValue("street", res.logradouro);
-						return res;
-					}
-					return null;
-				} catch (e) {
-					if (e instanceof Error) toast.error(translateApiError(e.message));
-					return null;
-				}
-			}
-			return null;
-		},
-		enabled: postalCode.length === 8, // Só executa quando o CEP estiver completo
-		retry: false, // Não repete a requisição em caso de erro
-		staleTime: 60000, // Cache de 1 minuto para CEPs já consultados
-	});
-
-	const { mutate: registerAddress, isPending } = useMutation({
-		mutationKey: ["save-address"],
-		mutationFn: ({
-			data,
-			addressDetails,
-		}: {
-			data: TRegisterAddressValidation;
-			addressDetails: Pick<Address, "CityId" | "StateId">;
-		}) =>
-			registerNewAddress({
-				...data,
-				city: String(addressDetails.CityId),
-				state: String(addressDetails.StateId),
-			}),
-		onSettled: () =>
-			queryClient.fetchQuery({ queryKey: ["get-student-address"] }),
-
-		onSuccess: () => {
-			toast.success(toastData.address.success);
-			handleAddressModalOpen();
-			refetch();
-			refresh();
-		},
-		onError: (e) => toast.error(translateApiError(e.message)),
-	});
+	const { mutate: registerAddress, isPending } = useRegisterAddress();
 
 	const handleSubmit = async (data: TRegisterAddressValidation) => {
 		if (!addressDetails || !isSuccess)
@@ -189,7 +129,7 @@ const AddressForm = () => {
 					variant={"mc"}
 					className="col-span-1"
 					type="submit"
-					disabled={isPending}
+					disabled={isPending || isLoading}
 				>
 					{isPending && <Spinner />}
 					{!isPending && "Salvar"}

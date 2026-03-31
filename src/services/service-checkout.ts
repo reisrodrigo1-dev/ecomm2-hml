@@ -1,20 +1,16 @@
 "use server";
-import { auth } from "@/auth";
-import { API_URL } from "@/env/server";
+
+import { api } from "@/lib/api";
 import { getAddressId } from "@/services/service-address";
 
 const PAYMENT_BRAIN_TREE_ID = 2;
 
-interface IPaymentResponse {
-	error?: string | null;
-	data?: CheckoutResponse | null;
-}
-
 const paymentService = async ({
 	type,
 	data,
-}: Payment): Promise<IPaymentResponse> => {
-	if (!data?.OrderId) return { error: "A OrderId não existe", data: null };
+}: Payment): Promise<ApiResponse<CheckoutResponse>> => {
+	if (!data?.OrderId)
+		return { ok: false, message: "A OrderId não existe", data: null };
 
 	switch (type) {
 		case "free":
@@ -25,89 +21,72 @@ const paymentService = async ({
 				Coupon: data?.couponName,
 			});
 		case "card":
-			return await checkoutCreditCard({ ...data });
+			return await checkoutCreditCard(data);
 
 		default:
-			return { error: "Erro desconhecido", data: null };
+			return { ok: false, message: "Erro desconhecido", data: null };
 	}
 };
 
-const checkoutFree = async ({ OrderId }: { OrderId: number | null }) => {
-	const session = await auth();
+const checkoutFree = async ({
+	OrderId,
+}: {
+	OrderId: number | null;
+}): Promise<ApiResponse<CheckoutResponse>> =>
+	await api.post(
+		"/BIPEStore/ProcessPaymentFree",
+		{ body: { OrderId } },
+		"session",
+	);
 
-	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentFree`, {
-		method: "POST",
-		headers: {
-			Authorization: `Bearer ${session?.user.Token}`,
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({ OrderId }),
-	});
+const checkoutPix = async (
+	paymentRequest: PaymentPixRequest,
+): Promise<ApiResponse<CheckoutResponse>> => {
+	const res = await getAddressId();
 
-	return {
-		error: !res.ok ? `[${res.status}]: ${await res.text()}` : null,
-		data: res.ok ? await res.json() : null,
-	};
-};
-
-const checkoutPix = async (paymentRequest: PaymentPixRequest) => {
-	const addressId = await getAddressId();
-	const session = await auth();
+	if (!res?.ok) res;
 
 	if (!paymentRequest.OrderId)
-		return { error: "A OrderId não existe", data: null };
+		return { ok: false, message: "A OrderId não existe", data: null };
 
 	const payload = JSON.stringify({
 		...paymentRequest,
-		BillingAddressId: addressId ?? 0,
-		ShippingAddressId: addressId ?? 0,
+		BillingAddressId: res?.data ?? 0,
+		ShippingAddressId: res?.data ?? 0,
 		OrderShippingPackage: [],
 	});
 
-	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentPix`, {
-		method: "POST",
-		headers: {
-			Authorization: `Bearer ${session?.user.Token}`,
-			"Content-Type": "application/json",
-		},
-		body: payload,
-	});
-
-	return {
-		error: !res.ok ? `[${res.status}]: ${await res.text()}` : null,
-		data: res.ok ? await res.json() : null,
-	};
+	return await api.post<CheckoutResponse>(
+		`/BIPEStore/ProcessPaymentPix`,
+		{ body: payload, "Content-Type": "application/json" },
+		"session",
+	);
 };
 
-const checkoutCreditCard = async (data: PaymentCardRequest) => {
+const checkoutCreditCard = async (
+	data: PaymentCardRequest,
+): Promise<ApiResponse<CheckoutResponse>> => {
 	const { OrderId, AddressId, Card, couponName } = data;
-	const session = await auth();
 
-	const res = await fetch(`${API_URL}/BIPEStore/ProcessPaymentBrainTree`, {
-		method: "POST",
-		headers: {
-			Authorization: `Bearer ${session?.user.Token}`,
-			"Content-Type": "application/json",
-		},
-		body: JSON.stringify({
-			OrderId,
-			BillingAddressId: Number(AddressId),
-			Card: {
-				...Card,
-				ExpMonth: Card?.expireDate.substring(0, 2),
-				ExpYear: `20${Card?.expireDate.substring(3, 5)}`,
-				PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
+	return await api.post(
+		`/BIPEStore/ProcessPaymentBrainTree`,
+		{
+			body: {
+				OrderId,
+				BillingAddressId: Number(AddressId),
+				Card: {
+					...Card,
+					ExpMonth: Card?.expireDate.substring(0, 2),
+					ExpYear: `20${Card?.expireDate.substring(3, 5)}`,
+					PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
+				},
+				Coupon: couponName,
+				OrderShippingPackage: [],
+				ShippingAddressId: Number(AddressId),
 			},
-			Coupon: couponName,
-			OrderShippingPackage: [],
-			ShippingAddressId: Number(AddressId),
-		}),
-	});
-
-	return {
-		error: !res.ok ? `[${res.status}]: ${await res.text()}` : null,
-		data: res.ok ? await res.json() : null,
-	};
+		},
+		"session",
+	);
 };
 
 export { checkoutCreditCard, checkoutFree, checkoutPix, paymentService };

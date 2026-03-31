@@ -1,4 +1,7 @@
 "use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import {
 	Form,
@@ -10,20 +13,13 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
-import { type LoginSchemaType, loginSchema } from "@/lib/form-validation";
-import { useLogin } from "@/services/client/service-auth-client";
-import { useModal } from "@/store/modal-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useLogin } from "@/hooks/handle-login";
+import {
+	type LoginSchemaType,
+	loginSchema,
+} from "@/lib/validation/form-validation";
 
-const LoginForm = ({
-	onLoginStart,
-	onLoginEnd,
-}: {
-	onLoginStart?: () => void;
-	onLoginEnd?: () => void;
-}) => {
+const LoginForm = () => {
 	const form = useForm<LoginSchemaType>({
 		resolver: zodResolver(loginSchema),
 		defaultValues: {
@@ -33,33 +29,11 @@ const LoginForm = ({
 	});
 	const { mutateAsync: login, isPending } = useLogin();
 
-	const { handleLoginModalOpen } = useModal();
-	const { refresh } = useRouter();
-
-	const handleLogin = async (data: LoginSchemaType) => {
-		const { success, data: credentials } = loginSchema.safeParse(data);
-
-		if (success) {
-			try {
-				onLoginStart?.();
-				await login({
-					email: credentials.email,
-					password: credentials.password,
-				});
-
-				refresh();
-				handleLoginModalOpen();
-			} finally {
-				onLoginEnd?.();
-			}
-		}
-	};
-
 	return (
 		<Form {...form}>
 			<form
-				onSubmit={form.handleSubmit(handleLogin)}
-				className="col gap-6 "
+				onSubmit={form.handleSubmit((e) => login(e))}
+				className="col gap-6"
 			>
 				<FormField
 					control={form.control}

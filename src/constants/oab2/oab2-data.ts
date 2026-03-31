@@ -79,35 +79,6 @@ const oab2Slides = [
 	},
 ];
 
-const calendarOab2: Calendar[] = [
-	{
-		id: 1,
-		content:
-			"Divulgação do padrão de respostas definitivo e do resultado preliminar da 2ª fase (prova prático-profissional)",
-		day: "17",
-		month: "Mar",
-	},
-	{
-		id: 2,
-		content: "Prazo recursal acerca do resultado preliminar da 2ª fase",
-		day: "18 a 20",
-		month: "Mar",
-	},
-	{
-		id: 3,
-		content: "Início das Turmas de Repescagem da 2ª fase - Cronograma 90 dias",
-		day: "19",
-		month: "Mar",
-	},
-	{
-		id: 4,
-		content:
-			"Decisão dos recursos acerca do resultado preliminar e divulgação do resultado final do Exame",
-		day: "01",
-		month: "Abr",
-	},
-];
-
 const recommendedCards: RecomendationCard[] = [
 	{
 		id: 1,
@@ -233,9 +204,9 @@ const categoryEnumOAB2 = [
 ];
 
 export {
+	categoriesOab2,
 	categoryEnumOAB2,
 	oab2Slides,
-	categoriesOab2,
-	calendarOab2,
+	// calendarOab2,
 	recommendedCards,
 };

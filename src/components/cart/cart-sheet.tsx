@@ -1,7 +1,7 @@
 "use client";
 import { ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
 import { Button } from "../ui/button";
 import {
 	Sheet,
@@ -14,19 +14,17 @@ import {
 	SheetTrigger,
 } from "../ui/sheet";
 import { CartProductCard } from "./cart-product-card";
+import { Spinner } from "@/components/special/spinner";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useCartData } from "@/hooks/handle-fetch-cart";
 import { priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 
 interface CartSheetProps {
 	children: ReactNode;
 }
 
 const CartSheet = ({ children }: CartSheetProps) => {
-	const { products, subtotal, fetchCart } = useCart();
-
-	useEffect(() => {
-		fetchCart();
-	}, [fetchCart]);
+	const { products, subtotal, isLoading } = useCartData();
 
 	return (
 		<Sheet>
@@ -57,8 +55,18 @@ const CartSheet = ({ children }: CartSheetProps) => {
 						/>
 					))}
 
-					{products.length <= 0 && <div>Não há items no carrinho</div>}
+					{isLoading &&
+						[1, 2].map((item) => (
+							<Skeleton
+								className="h-24 w-90"
+								key={item}
+							/>
+						))}
+					{!isLoading && products.length <= 0 && (
+						<div>Não há items no carrinho</div>
+					)}
 				</div>
+
 				{products.length > 0 && (
 					<SheetFooter className="p-4 sm:justify-center">
 						<SheetClose asChild>
@@ -67,7 +75,10 @@ const CartSheet = ({ children }: CartSheetProps) => {
 								variant={"mc"}
 								className="flex w-full"
 							>
-								<Link href={"/carrinho"}>Carrinho ({priceBr(subtotal)})</Link>
+								<Link href={"/carrinho"}>
+									{isLoading && <Spinner />}
+									{!isLoading && `Carrinho ${priceBr(subtotal)}`}
+								</Link>
 							</Button>
 						</SheetClose>
 					</SheetFooter>

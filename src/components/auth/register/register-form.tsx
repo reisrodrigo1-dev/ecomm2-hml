@@ -19,12 +19,15 @@ import {
 } from "@/components/ui/form";
 import { PasswordInput } from "@/components/ui/password-input";
 import { handleSignUp } from "@/hooks/handle-signup";
-import { type RegisterSchemaType, registerSchema } from "@/lib/form-validation";
 import {
 	formatDateOfBirth,
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
+import {
+	type RegisterSchemaType,
+	registerSchema,
+} from "@/lib/validation/form-validation";
 
 const RegisterForm = () => {
 	const { refresh } = useRouter();

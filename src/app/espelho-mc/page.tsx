@@ -1,5 +1,5 @@
-﻿import { EspelhoMC } from "@/components/espelho-mc/EspelhoMC";
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
+import { EspelhoMC } from "@/components/espelho-mc/EspelhoMC";
 
 export const metadata: Metadata = {
 	title: "Espelho OAB - Calculadora 2ª Fase",

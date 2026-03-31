@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { Blog } from "@/components/blog/blog";
-import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
+import { ProductShowcase } from "@/components/product/product-showcase";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
 import { MotivesToBuyCard } from "@/components/special/motives-to-buy-card";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
 import { BannerId } from "@/constants/banners-data";
 import { categoriesHome } from "@/constants/home/home-data";
 import { motivesToBuy } from "@/constants/motives-to-buy-data";
@@ -22,18 +21,10 @@ export default async function Home() {
 			/>
 
 			<div className="contain col items-center justify-center gap-10 py-10">
-				<CategoryTabs
+				<ProductShowcase
 					mapItems={categoriesHome}
 					defaultValue={categoriesHome[0].id.toString()}
-				>
-					{({ id, urlkey }) => (
-						<ProductCarouselRender
-							itemsPerView={4}
-							categoryUrlKey={urlkey}
-							category={id}
-						/>
-					)}
-				</CategoryTabs>
+				/>
 
 				<div className="mb-6 text-center">
 					<h2 className="mb-2 font-bold text-2xl text-gray-800 sm:text-3xl lg:text-4xl">

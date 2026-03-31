@@ -29,7 +29,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { urlkey } = await params;
 
-	const product = await getProduct({ urlkey });
+	const { data: product, ok } = await getProduct({ urlkey });
+
+	if (!ok) throw redirect("/");
 
 	return {
 		title: product.MetaTitle ?? product.Name,
@@ -44,9 +46,9 @@ export default async function PageProduct({
 }) {
 	const { urlkey } = await params;
 
-	const product = await getProduct({ urlkey });
+	const { data: product, ok } = await getProduct({ urlkey });
 
-	if (!product) return redirect("/");
+	if (!ok) return redirect("/");
 
 	const pmg = isPmg(product);
 

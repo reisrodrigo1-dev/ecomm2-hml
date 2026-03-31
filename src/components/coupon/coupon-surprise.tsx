@@ -1,12 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
+import { useCartData } from "@/hooks/handle-fetch-cart";
+import { useAddCoupon } from "@/hooks/mutation/handle-set-coupon";
 import { cn } from "@/lib/utils";
-import { couponService } from "@/services/service-coupon";
-import { useCart } from "@/store/cart-store";
-import { useCoupon } from "@/store/coupon-store";
-import { useMutation } from "@tanstack/react-query";
 import { useTimer } from "react-timer-hook";
-import { toast } from "sonner";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
 
 interface CouponSurpriseProps {
 	maxMin?: number;
@@ -17,25 +14,12 @@ const PERCENTAGE = 100;
 const couponName = "MC3OFF";
 
 const CouponSurprise = ({ maxMin = 5 }: CouponSurpriseProps) => {
-	const { setCoupon, startTimer: startSharedTimer } = useCoupon();
-	const { orderId } = useCart();
+	const { orderId } = useCartData();
+	const { mutate } = useAddCoupon();
 	const seconds = maxMin * 60;
 	const minutes = seconds * MILLISECONDS;
 
-	const { mutateAsync: setCouponMutation } = useMutation({
-		mutationKey: ["set-coupon"],
-		mutationFn: async () => {
-			const discount = await couponService({
-				orderId: orderId ?? 0,
-				coupon: couponName,
-			});
-			setCoupon({ DiscountAmount: discount, couponName });
-		},
-		onSuccess: () => toast.success("Cupom aplicado!"),
-		onError: () => toast.error("Cupom indisponível"),
-	});
-
-	const expireAt = new Date(new Date().getTime() + minutes);
+	const expireAt = new Date(Date.now() + minutes);
 	const { totalSeconds, isRunning, pause } = useTimer({
 		expiryTimestamp: expireAt,
 		autoStart: true,
@@ -43,11 +27,9 @@ const CouponSurprise = ({ maxMin = 5 }: CouponSurpriseProps) => {
 
 	const percentage = Number(((totalSeconds / seconds) * PERCENTAGE).toFixed());
 
-	const handleAddCoupon = async () => {
-		await setCouponMutation();
-		// Inicia o timer compartilhado (1 minuto para usar o cupom)
-		startSharedTimer(1);
-		pause(); // Para este timer específico do popup
+	const handleAddCoupon = () => {
+		mutate({ couponName, orderId: orderId ?? 0 });
+		pause();
 	};
 
 	return (

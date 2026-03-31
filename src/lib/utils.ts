@@ -1,7 +1,7 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { ProductChildren } from "@/types/product-children";
 import { productGroup } from "@/constants/products-data";
+import type { ProductChildren } from "@/types/product-children";
 
 function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs));
@@ -34,11 +34,8 @@ const removeDuplicateProducts = (productArrays: ProductList[][]) => {
 
 		const uniqueProducts = productArray.filter((product) => {
 			// Se já vimos este produto, vamos filtrá-lo
-			if (seenProductIds.has(product.ProductId)) {
-				return false;
-			}
+			if (seenProductIds.has(product.ProductId)) return false;
 
-			// Caso contrário, adicionamos ao Set e mantemos o produto
 			seenProductIds.add(product.ProductId);
 			return true;
 		});

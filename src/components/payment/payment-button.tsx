@@ -1,17 +1,19 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/store/cart-store";
+import { useFetchCart } from "@/hooks/handle-fetch-cart";
+import { loadingStore } from "@/store/loading-store";
 import { usePathname } from "next/navigation";
 
 const PaymentButton = () => {
+	const { isLoadingPayment } = loadingStore();
 	const path = usePathname();
-	const { products, isLoadingPayment } = useCart();
+	const { data } = useFetchCart();
 
 	if (path === "/pagamento")
 		return (
 			<Button
-				disabled={isLoadingPayment || products.length <= 0}
+				disabled={isLoadingPayment || (data && data.products.length <= 0)}
 				className="bg-accent-primary"
 				type="submit"
 				form="checkout-form"

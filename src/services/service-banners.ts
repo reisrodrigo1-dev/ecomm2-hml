@@ -6,19 +6,11 @@ import { BLOB } from "@/env/server";
 import { api } from "@/lib/api";
 import type { AdminEditBannerStripe } from "@/lib/validation/admin-form-validation";
 
-const getBanners = async (id: BannerId): Promise<Banner[]> => {
-	const response = await api.get<Banner[]>(
-		`/Banners/List?bannerCategoryId=${id}`,
-		{
-			cacheable: "force-cache",
-			revalidate: 60 * 15, // 15 min
-		},
-	);
-
-	return response
-		.filter((item) => item.Active)
-		.sort((a, b) => a.Order - b.Order);
-};
+const getBanners = async (id: BannerId) =>
+	await api.get<Banner[]>(`/Banners/List?bannerCategoryId=${id}`, {
+		cacheable: "force-cache",
+		revalidate: 60 * 15, // 15 min
+	});
 
 const createStripeBanner = async (
 	data: AdminEditBannerStripe,

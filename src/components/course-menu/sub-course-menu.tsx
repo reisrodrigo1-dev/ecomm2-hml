@@ -1,6 +1,6 @@
 "use client";
-import { SubCourseCard } from "@/components/course-menu/sub-course-card";
 import { SpinnerGapIcon } from "@phosphor-icons/react/dist/ssr";
+import { SubCourseCard } from "@/components/course-menu/sub-course-card";
 
 const SubCourseMenu = ({
 	isError,

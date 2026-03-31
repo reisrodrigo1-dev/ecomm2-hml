@@ -5,7 +5,6 @@ import { LINKS } from "@/constants/config";
 import { useModal } from "@/store/modal-store";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useState } from "react";
 import {
 	Dialog,
 	DialogContent,
@@ -15,21 +14,23 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "../../ui/dialog";
+import { useMutationState } from "@tanstack/react-query";
 
 const LoginModal = ({ children }: { children?: ReactNode }) => {
 	const { isLoginModalOpen, handleLoginModalOpen, handleRegisterModalOpen } =
 		useModal();
-	const [isLoggingIn, setIsLoggingIn] = useState(false);
 
-	const handleOpenChange = (open: boolean) => {
-		if (!open && isLoggingIn) return;
-		handleLoginModalOpen();
-	};
+	const loginMutation = useMutationState({
+		filters: { mutationKey: ["login"] },
+		select: (mutation) => mutation.state,
+	});
+
+	const isPending = !!loginMutation.find((item) => item.status === "pending");
 
 	return (
 		<Dialog
-			open={isLoginModalOpen}
-			onOpenChange={handleOpenChange}
+			open={isLoginModalOpen || isPending}
+			onOpenChange={handleLoginModalOpen}
 		>
 			{children && <DialogTrigger asChild>{children}</DialogTrigger>}
 			<DialogPortal>
@@ -38,23 +39,20 @@ const LoginModal = ({ children }: { children?: ReactNode }) => {
 						<DialogTitle>Bem vindo ao MeuCurso</DialogTitle>
 						<DialogDescription>Entre com sua conta!</DialogDescription>
 					</DialogHeader>
-					<LoginForm
-						onLoginStart={() => setIsLoggingIn(true)}
-						onLoginEnd={() => setIsLoggingIn(false)}
-					/>
+					<LoginForm />
 					<div className="col">
 						<Button
 							variant={"ghost"}
 							onClick={handleRegisterModalOpen}
-							disabled={isLoggingIn}
+							disabled={isPending}
 						>
 							Não tem uma conta?{" "}
 							<strong className="underline">Crie uma agora!</strong>
 						</Button>
 						<Button
 							asChild
+							disabled={isPending}
 							variant={"ghost"}
-							disabled={isLoggingIn}
 						>
 							<Link href={LINKS.resetPassword}>
 								Esqueceu a senha?

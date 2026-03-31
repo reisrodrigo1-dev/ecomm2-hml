@@ -1,22 +1,22 @@
 "use client";
-import { CartSheet } from "@/components/cart/cart-sheet";
-import info from "@/constants/nav-constants.json";
-import { useCart } from "@/store/cart-store";
-import { useModal } from "@/store/modal-store";
 import {
 	House,
 	ShoppingCart,
 	Student,
 	User,
 } from "@phosphor-icons/react/dist/ssr";
-import { useSession } from "next-auth/react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { Button } from "../ui/button";
+import { CartSheet } from "@/components/cart/cart-sheet";
+import info from "@/constants/nav-constants.json";
+import { useCartData } from "@/hooks/handle-fetch-cart";
+import { useModal } from "@/store/modal-store";
 
 const MobileFooter = () => {
 	const { handleLoginModalOpen } = useModal();
 	const { data } = useSession();
-	const { products } = useCart();
+	const { products } = useCartData();
 	const { STUDENT_AREA } = info;
 
 	return (

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { CourseCarouselVideo } from "@/components/courses/course-carousel-video";
 import { CourseNav } from "@/components/courses/course-nav";
-import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
+import { ProductShowcase } from "@/components/product/product-showcase";
 import { BannerId } from "@/constants/banners-data";
 import {
 	categoryEnumCONT,
@@ -27,17 +26,10 @@ export default function ContestCoursePage() {
 					<CourseNav cards={contestCards} />
 				</section>
 				<section>
-					<CategoryTabs
+					<ProductShowcase
 						mapItems={categoryEnumCONT}
 						defaultValue={categoryEnumCONT[0].id}
-					>
-						{({ id, urlkey }) => (
-							<ProductCarouselRender
-								categoryUrlKey={urlkey}
-								category={id}
-							/>
-						)}
-					</CategoryTabs>
+					/>
 				</section>
 				<section>
 					<CourseCarouselVideo videos={contestVideos} />

@@ -1,14 +1,12 @@
 "use client";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import type { ProductChildren } from "@/types/product-children";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
 	Dialog,
 	DialogContent,
@@ -22,18 +20,17 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { productGroup } from "@/constants/products-data";
 import { toastData } from "@/constants/toast-data";
+import { useAddCartItem } from "@/hooks/mutation/handle-add-to-cart";
 import { cn, priceBr, selectPmg } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { useProductTree } from "@/store/product-tree-store";
+import type { ProductChildren } from "@/types/product-children";
 
 const ProductTree = () => {
-	const [loading, setLoading] = useState(false);
+	const { mutate: addCartItem, isPending } = useAddCartItem();
 	const [isDescriptionShow, setIsDescriptionShow] = useState(true);
-
-	const { addCartItem } = useCart();
+	const handleDescription = () => setIsDescriptionShow(!isDescriptionShow);
 
 	const { register, watch } = useForm();
-	const { push } = useRouter();
 
 	const { isOpen, product, handleTreeOpen } = useProductTree();
 
@@ -54,30 +51,17 @@ const ProductTree = () => {
 	const handleAddToCart = async (e: FormEvent) => {
 		e.preventDefault();
 
-		if (isOutOfStock) {
-			toast.error("Este produto está indisponível.");
-			return;
-		}
+		if (!product) return toast.error(toastData.generic.error);
 
-		if (product) {
-			const updatedProduct = selectPmg({
-				product,
-				selectedSku,
-			});
-			setLoading(true);
-			const result = await addCartItem({
-				URLKey: updatedProduct.URLKey,
-				childProduct: updatedProduct,
-			});
+		const updatedProduct = selectPmg({
+			product,
+			selectedSku,
+		});
 
-			setLoading(false);
-			handleTreeOpen();
-			if (result?.redirect) return push(result.redirect);
-
-			return;
-		}
-
-		return toast.error(toastData.generic.error);
+		addCartItem({
+			childProduct: updatedProduct,
+			URLKey: updatedProduct.URLKey,
+		});
 	};
 
 	return (
@@ -124,11 +108,11 @@ const ProductTree = () => {
 								<div className="mt-2 flex flex-col items-start gap-2.5 rounded-lg border border-red-200 bg-white p-3 shadow-sm dark:border-red-900/50 dark:bg-black/20">
 									<Badge
 										variant="destructive"
-										className="animate-pulse px-3 py-1 text-sm font-bold uppercase text-white bg-red-600"
+										className="animate-pulse bg-red-600 px-3 py-1 font-bold text-sm text-white uppercase"
 									>
 										TURMA LOTADA
 									</Badge>
-									<p className="text-red-700 dark:text-red-400 text-[11px] font-semibold leading-tight">
+									<p className="font-semibold text-[11px] text-red-700 leading-tight dark:text-red-400">
 										Deseja ser avisado na abertura de novas vagas?
 									</p>
 									<a
@@ -173,7 +157,7 @@ const ProductTree = () => {
 											>
 												{item.Name}
 												{outOfStockSkus.includes(item.ProductChildSku) && (
-													<span className="ml-1 text-[10px] font-bold text-red-600">
+													<span className="ml-1 font-bold text-[10px] text-red-600">
 														(LOTADA)
 													</span>
 												)}
@@ -204,7 +188,7 @@ const ProductTree = () => {
 											>
 												{item.Name}
 												{outOfStockSkus.includes(item.ProductChildSku) && (
-													<span className="ml-1 text-[10px] font-bold text-red-600">
+													<span className="ml-1 font-bold text-[10px] text-red-600">
 														(LOTADA)
 													</span>
 												)}
@@ -226,7 +210,7 @@ const ProductTree = () => {
 						{selectedProduct?.Description && (
 							<>
 								<Button
-									onClick={() => setIsDescriptionShow(!isDescriptionShow)}
+									onClick={handleDescription}
 									variant={"link"}
 									className="p-0"
 								>
@@ -240,10 +224,10 @@ const ProductTree = () => {
 							form="tree-form"
 							variant={"mc"}
 							type="submit"
-							disabled={loading || isOutOfStock}
+							disabled={isPending}
 						>
-							{loading && <Spinner />}
-							{!loading && isOutOfStock ? "INDISPONÍVEL" : "Selecionar item"}
+							{isPending && <Spinner />}
+							{!isPending && "Selecionar item"}
 						</Button>
 					</div>
 					{isDescriptionShow && (

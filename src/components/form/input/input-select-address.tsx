@@ -10,7 +10,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 } from "@/components/ui/select";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 import { getAddress } from "@/services/service-address";
 
 interface InputSelectAddressProps {
@@ -31,7 +31,11 @@ const InputSelectAddress = ({
 		isPending,
 	} = useQuery<Address[]>({
 		queryKey: ["get-student-address"],
-		queryFn: getAddress,
+		queryFn: async () => {
+			const res = await getAddress();
+			if (!res.ok) throw new Error(res.message);
+			return res.data;
+		},
 	});
 
 	if (isError) return;
@@ -48,7 +52,7 @@ const InputSelectAddress = ({
 						disabled={isPending || addresses?.length <= 0}
 					>
 						<SelectTrigger>
-							{isPending && <Spinner />}
+							{isPending && <i>Carregando endereço...</i>}
 							{!isPending && (
 								<SelectValue
 									placeholder={
@@ -67,7 +71,7 @@ const InputSelectAddress = ({
 											value={item.StudentAddressId.toString()}
 											key={item.StudentAddressId.toString()}
 										>
-											<p className="max-w-[160px] truncate text-ellipsis md:w-max">
+											<p className="max-w-40 truncate text-ellipsis md:w-max">
 												{item.AddressLine1}, {item.Number} - {item.CityName},{" "}
 												{item.State.ShortName}
 											</p>

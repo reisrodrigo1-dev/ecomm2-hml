@@ -71,8 +71,8 @@ type RegisterSchemaType = z.infer<typeof registerSchema>;
 type LoginSchemaType = z.infer<typeof loginSchema>;
 
 export {
-	registerSchema,
-	loginSchema,
-	type RegisterSchemaType,
 	type LoginSchemaType,
+	type RegisterSchemaType,
+	loginSchema,
+	registerSchema,
 };

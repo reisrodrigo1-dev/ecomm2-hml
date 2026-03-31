@@ -1,7 +1,6 @@
 import { BannerCarouselRender } from "@/components/banner/banner-carousel-render";
 import { CoursePosCta } from "@/components/courses/course-pos-cta";
-import { ProductCarouselRender } from "@/components/product/carousel/product-carousel-render";
-import { CategoryTabs } from "@/components/tabs/category-tabs";
+import { ProductShowcase } from "@/components/product/product-showcase";
 import { BannerId } from "@/constants/banners-data";
 import { categoryEnumPOS } from "@/constants/pos/pos-data";
 
@@ -12,18 +11,11 @@ export default function PosGraduacaoCoursePage() {
 
 			<div className="wrapper grow pt-5">
 				<section>
-					<CategoryTabs
+					<ProductShowcase
 						mapItems={categoryEnumPOS}
 						defaultValue={categoryEnumPOS[0].id}
 						textColor="text-white"
-					>
-						{({ id, urlkey }) => (
-							<ProductCarouselRender
-								categoryUrlKey={urlkey}
-								category={id}
-							/>
-						)}
-					</CategoryTabs>
+					/>
 				</section>
 				<section>
 					<CoursePosCta />

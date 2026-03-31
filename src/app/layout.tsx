@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Serif, Poppins, Sora } from "next/font/google";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { ThemeProvider } from "next-themes";
 import { Header } from "../components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";

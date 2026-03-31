@@ -1,5 +1,4 @@
 "use client";
-
 import type { Control, Path } from "react-hook-form";
 import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
@@ -10,9 +9,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { useInstallment } from "@/hooks/handle-installments";
-import type { TCheckoutSchema } from "@/lib/checkout-validation";
+import { useInstallment } from "@/hooks/query/handle-installment";
 import { priceBr } from "@/lib/utils";
+import type { TCheckoutSchema } from "@/lib/validation/checkout-validation";
 
 interface InputInstallmentsProps {
 	control: Control<TCheckoutSchema>;
@@ -29,7 +28,7 @@ const InputInstallments = ({
 	className,
 	addressId,
 }: InputInstallmentsProps) => {
-	const { data, isError, isLoading, error } = useInstallment(addressId);
+	const { isError, isLoading, data, error } = useInstallment(addressId);
 
 	return (
 		<FormField

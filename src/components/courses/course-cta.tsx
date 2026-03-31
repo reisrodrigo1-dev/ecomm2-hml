@@ -19,9 +19,9 @@ const CourseCta = ({ description, title, button, video }: CourseCtaProps) => {
 			<div className="col max-w-150 flex-1 justify-evenly gap-5">
 				<div className="col gap-2">
 					<h1 className="font-bold text-3xl">{title}</h1>
-					<p className="text-justify">
+					<span className="text-justify">
 						<MarkdownCta content={description} />
-					</p>
+					</span>
 				</div>
 				{button && (
 					<Button
