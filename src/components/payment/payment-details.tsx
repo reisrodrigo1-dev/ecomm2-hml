@@ -16,7 +16,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 		resetCoupon();
 	}, [resetCoupon]);
 
-	if (!data || !data.products) return null;
+	if (!data?.products) return null;
 
 	// Logic pix
 
