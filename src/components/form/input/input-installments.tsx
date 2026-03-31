@@ -1,6 +1,5 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
+
 import type { Control, Path } from "react-hook-form";
 import { Spinner } from "@/components/special/spinner";
 import { FormField, FormItem } from "@/components/ui/form";
@@ -11,11 +10,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { API_URL } from "@/env/server";
+import { useInstallment } from "@/hooks/handle-installments";
 import type { TCheckoutSchema } from "@/lib/checkout-validation";
 import { priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
-import { useCoupon } from "@/store/coupon-store";
 
 interface InputInstallmentsProps {
 	control: Control<TCheckoutSchema>;
@@ -32,29 +29,7 @@ const InputInstallments = ({
 	className,
 	addressId,
 }: InputInstallmentsProps) => {
-	const { data: session } = useSession();
-	const { couponName } = useCoupon();
-	const { orderId } = useCart();
-
-	const { data, isLoading, isError, error } = useQuery<InstallmentFetch[]>({
-		queryKey: ["installments", addressId],
-		queryFn: async () => {
-			const encoded = encodeURIComponent(couponName);
-
-			const res = await fetch(
-				`${API_URL}/BIPEStore/ListInstallments?OrderId=${orderId}&Coupon=${encoded}&PaymentOperatorId=9&PaymentMethodId=2&StudentAddressId=${addressId}`,
-				{
-					headers: {
-						Authorization: `Bearer ${session?.user.Token}`,
-						"Content-Type": "application/json",
-					},
-				},
-			);
-
-			return await res.json();
-		},
-		enabled: !!addressId,
-	});
+	const { data, isError, isLoading, error } = useInstallment(addressId);
 
 	return (
 		<FormField
