@@ -1,4 +1,3 @@
-"use client";
 import type { Ref } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { CAPTCHA_KEY } from "@/env/client";

@@ -1,40 +1,39 @@
 "use client";
-import { Button } from "@/components/ui/button";
-import { logout } from "@/services/service-auth";
-import { useCart } from "@/store/cart-store";
 import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
+import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { signOut } from "next-auth/react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useCart } from "@/store/cart-store";
 
 const ButtonLogout = () => {
-	const [isLoading, setIsLoading] = useState(false);
 	const { resetCart } = useCart();
 	const { refresh } = useRouter();
 
-	const logoutHandle = async () => {
-		setIsLoading(true);
-		try {
-			await logout();
+	const { mutate: logoutHandle, isPending } = useMutation({
+		mutationKey: ["logout"],
+		mutationFn: async () => await signOut(),
+		onError: ({ message }) => {
+			toast.error(message);
+			console.log(message);
+			console.log("teste");
+		},
+		onSuccess: () => {
+			console.log("teste");
+
 			resetCart();
 			refresh();
-		} catch (e) {
-			if (e instanceof Error) {
-				if (e.message === "NEXT_REDIRECT") return;
-				toast.error(e.message);
-			}
-		} finally {
-			setIsLoading(false);
-		}
-	};
+		},
+	});
 
 	return (
 		<Button
 			type="submit"
 			variant={"ghost"}
 			className="w-full p-0"
-			onClick={logoutHandle}
-			disabled={isLoading}
+			onClick={() => logoutHandle()}
+			disabled={isPending}
 		>
 			<div className="mx-2 flex w-full items-center justify-between gap-5">
 				<SignOutIcon size={24} />

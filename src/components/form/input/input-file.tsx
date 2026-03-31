@@ -1,0 +1,61 @@
+import type { HTMLInputTypeAttribute, InputHTMLAttributes } from "react";
+import type { Control, FieldValues, Path } from "react-hook-form";
+import {
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+
+interface InputFileProps<T extends FieldValues>
+	extends InputHTMLAttributes<HTMLInputElement> {
+	control: Control<T>;
+	name: Path<T>;
+	label?: string;
+	placeholder?: string;
+	type?: HTMLInputTypeAttribute;
+	className?: string;
+}
+
+const InputFile = <T extends FieldValues>({
+	control,
+	name,
+	label,
+	placeholder,
+	className,
+	type = "text",
+	disabled,
+	...rest
+}: InputFileProps<T>) => {
+	return (
+		<FormField
+			control={control}
+			name={name}
+			disabled={disabled}
+			render={({ field: { onChange, ...field } }) => (
+				<FormItem className={cn(className)}>
+					<div>
+						<FormLabel>{label}</FormLabel>
+						<FormControl>
+							<Input
+								type={type}
+								placeholder={placeholder}
+								{...field}
+								{...rest}
+								{...(type === "file" && {
+									onChange: (e) => onChange(e.target.files?.[0]),
+								})}
+							/>
+						</FormControl>
+					</div>
+					<FormMessage className="text-[9px] text-red-800" />
+				</FormItem>
+			)}
+		/>
+	);
+};
+
+export { InputFile, type InputFileProps };

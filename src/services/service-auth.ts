@@ -56,8 +56,6 @@ const login = async (value: APISignInSchema) => {
 	}
 };
 
-const logout = async () => {
-	await signOut({ redirectTo: "https://meucurso.com.br", redirect: true });
-};
+const logout = async () => await signOut();
 
-export { signInService, login, logout };
+export { login, logout, signInService };

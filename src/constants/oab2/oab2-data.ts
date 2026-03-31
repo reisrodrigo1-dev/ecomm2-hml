@@ -1,15 +1,6 @@
 import { CategoryIds, FrontendType } from "@/constants/categories-data";
 
 const categoriesOab2: Categories = {
-	RETA: {
-		id: CategoryIds.RETA_FINAL,
-		name: "Reta Final",
-		categoryUrlKey: "oab-2-fase-reta-final",
-		frontendType: FrontendType.OAB_2,
-		urlKey: "OAB2",
-		colors: { primary: "bg-course-oab-primary" },
-		title: "COMECE SEUS ESTUDOS AGORA!",
-	},
 	CURSOS: {
 		id: CategoryIds.OAB_2_PAGE,
 		name: "CURSOS",
@@ -253,7 +244,6 @@ const recommendedCards: RecomendationCard[] = [
 ];
 
 const categoryEnumOAB2 = [
-	categoriesOab2.RETA,
 	categoriesOab2.CURSOS,
 
 	// categoriesOab2.RESOL_QUEST,

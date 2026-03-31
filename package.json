@@ -22,6 +22,7 @@
 		"@emotion/styled": "^11.14.1",
 		"@hookform/resolvers": "^5.2.2",
 		"@next/third-parties": "^16.2.1",
+		"@next/third-parties": "^16.2.1",
 		"@paralleldrive/cuid2": "^3.3.0",
 		"@phosphor-icons/react": "^2.1.10",
 		"@radix-ui/react-accordion": "^1.2.12",
@@ -64,16 +65,20 @@
 		"react-dom": "^19.2.4",
 		"react-google-recaptcha": "^3.1.0",
 		"react-hook-form": "^7.72.0",
+		"react-hook-form": "^7.72.0",
 		"react-markdown": "^10.1.0",
 		"react-timer-hook": "^4.0.5",
 		"react-type-animation": "^3.2.0",
 		"remark-gfm": "^4.0.1",
 		"sanitize-html": "^2.17.2",
+		"sanitize-html": "^2.17.2",
 		"sharp": "^0.34.5",
 		"sonner": "^2.0.7",
 		"tailwind-merge": "^3.5.0",
+		"tailwind-merge": "^3.5.0",
 		"tailwindcss-animate": "^1.0.7",
 		"zod": "^4.3.6",
+		"zustand": "^5.0.12"
 		"zustand": "^5.0.12"
 	},
 	"devDependencies": {
@@ -90,8 +95,10 @@
 		"postcss": "^8.5.8",
 		"tailwindcss": "4.2.2",
 		"typescript": "^6.0.2"
+		"postcss": "^8.5.8",
+		"tailwindcss": "4.2.2",
+		"typescript": "^6.0.2"
 	},
-	"packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0",
 	"trustedDependencies": [
 		"@biomejs/biome",
 		"@tailwindcss/oxide",

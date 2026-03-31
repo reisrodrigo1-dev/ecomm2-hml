@@ -24,12 +24,6 @@ import {
 	formatDocument,
 	formatPhone,
 } from "@/lib/formatters";
-import {
-	type RegisterSchemaType,
-	registerSchema,
-} from "@/lib/validation/form-validation";
-
-interface RegisterFormProps {}
 
 const RegisterForm = () => {
 	const { refresh } = useRouter();
@@ -93,27 +87,16 @@ const RegisterForm = () => {
 		form.setValue("MainPhone", formatted);
 	};
 
-	async function handleCaptchaSubmission(token: string | null) {
-		try {
-			if (token) {
-				setIsVerified({ ok: true, token });
-			}
-		} catch {
-			setIsVerified({ ok: false, token: "" });
-		}
-	}
+	const handleCaptchaSubmission = (token: string | null) =>
+		setIsVerified({ ok: !!token, token: token ?? "" });
 
-	const handleChangeCaptcha = (token: string | null) => {
+	const handleChangeCaptcha = (token: string | null) =>
 		handleCaptchaSubmission(token);
-	};
 
-	function handleExpired() {
-		setIsVerified({ ok: false, token: "" });
-	}
+	const handleExpired = () => setIsVerified({ ok: false, token: "" });
 
 	const registerAccount = async (data: RegisterSchemaType) => {
 		await signUp({ data, token: isVerified.token });
-
 		refresh();
 	};
 
@@ -232,4 +215,4 @@ const RegisterForm = () => {
 	);
 };
 
-export { RegisterForm, type RegisterFormProps };
+export { RegisterForm };

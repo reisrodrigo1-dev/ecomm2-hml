@@ -14,8 +14,7 @@ const getProducts = async (id: CategoryIds): Promise<ProductList[]> => {
 	);
 
 	// Retorna array vazio se não há produtos, permitindo que o componente trate adequadamente
-	if (response.length <= 0)
-		return [];
+	if (response.length <= 0) return [];
 
 	return response;
 };
@@ -89,7 +88,10 @@ const getProductsAdvDoFuturo = async ({
 	);
 
 	const uniqueProducts = removeDuplicateProducts([first, second, third]);
-	console.log('Produtos únicos:', uniqueProducts.map(arr => arr.length));
+	console.log(
+		"Produtos únicos:",
+		uniqueProducts.map((arr) => arr.length),
+	);
 
 	return uniqueProducts;
 };

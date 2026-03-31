@@ -1,15 +1,15 @@
+/** biome-ignore-all lint/a11y/useSemanticElements: <explanation> */
 "use client";
 
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import useEmblaCarousel, {
 	type UseEmblaCarouselType,
 } from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import * as React from "react";
-
+import { Skeleton } from "./skeleton";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { Skeleton } from "./skeleton";
 
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
@@ -163,7 +163,6 @@ const Carousel = React.forwardRef<
 					ref={ref}
 					onKeyDownCapture={handleKeyDown}
 					className={cn("relative", className)}
-					// biome-ignore lint/a11y/useSemanticElements: <explanation>
 					role="region"
 					aria-roledescription="carousel"
 					{...props}
@@ -232,6 +231,7 @@ const CarouselPrevious = React.forwardRef<
 	return (
 		<Button
 			ref={ref}
+			suppressHydrationWarning
 			variant={variant}
 			size={size}
 			className={cn(
@@ -263,6 +263,7 @@ const CarouselNext = React.forwardRef<
 			ref={ref}
 			variant={variant}
 			size={size}
+			suppressHydrationWarning
 			className={cn(
 				"absolute size-8 rounded-full md:size-10",
 				orientation === "horizontal"
@@ -404,13 +405,13 @@ const CarouselDotsButtons = React.forwardRef<
 CarouselDotsButtons.displayName = "CarouselDotsButtons";
 
 export {
-	type CarouselApi,
 	Carousel,
+	type CarouselApi,
 	CarouselContent,
-	CarouselItem,
-	CarouselPrevious,
-	CarouselNext,
+	CarouselDotsButtons,
 	CarouselFixedNext,
 	CarouselFixedPrev,
-	CarouselDotsButtons,
+	CarouselItem,
+	CarouselNext,
+	CarouselPrevious,
 };

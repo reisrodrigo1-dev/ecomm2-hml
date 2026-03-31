@@ -18,7 +18,6 @@ const BannerCarouselRender = async ({
 		<div>
 			<BannerCarousel banners={banners} />
 			{stripe && <BannerStripe />}
-			{/* {isAccessible.ok && stripe && <BannerStripeModal />} */}
 		</div>
 	);
 };

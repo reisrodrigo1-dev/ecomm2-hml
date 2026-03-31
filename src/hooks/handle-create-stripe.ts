@@ -6,7 +6,7 @@ const useStripe = () =>
 	useMutation({
 		mutationKey: ["create-stripe"],
 		mutationFn: createStripeBanner,
-		onSuccess: () => toast.success("Tripa nova salva com sucesso!"),
+		onSuccess: () => toast.success("Nova tripa salva com sucesso!"),
 		onError: () => toast.error("Erro ao salvar a nova tripa"),
 	});
 

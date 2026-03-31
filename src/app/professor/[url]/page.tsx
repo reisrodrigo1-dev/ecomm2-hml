@@ -31,7 +31,9 @@ export async function generateMetadata({
 
 export default async function ProfessorDetailsPage({
 	params,
-}: { params: Promise<{ url: string }> }) {
+}: {
+	params: Promise<{ url: string }>;
+}) {
 	const { url } = await params;
 	const professor = await getProfessor(url);
 

@@ -6,6 +6,7 @@ const attendants = {
 	online: {
 		whatsapp: {
 			contact: "https://api.whatsapp.com/send?phone=5511991884370",
+
 			text: "Atendimento via Whatsapp",
 			underline: false,
 		},
@@ -56,7 +57,7 @@ const aboutHelp: InfoChild[] = [
 		openNewTab: true,
 	},
 	{ infoTitle: "Depoimentos", infoLink: "/" },
-	{ infoTitle: "Embaixadores", infoLink: "/Ambassors" },
+	{ infoTitle: "Embaixadores", infoLink: "/embaixadores" },
 	{ infoTitle: "Livraria", infoLink: "/livraria" },
 	{ infoTitle: "Parceiros", infoLink: "/" },
 	{
@@ -64,7 +65,7 @@ const aboutHelp: InfoChild[] = [
 		infoLink: "https://meucurso.vagas.solides.com.br/",
 		openNewTab: true,
 	},
-	{ infoTitle: "/Professor", infoLink: "/Professor" },
+	{ infoTitle: "Professores", infoLink: "/professor" },
 ];
 
 const presencialAttendantArray: InfoChild[] = [
@@ -97,7 +98,6 @@ const onlineAttendantArray: InfoChild[] = [
 const contacstArray: InfoChild[] = [
 	{ infoTitle: `Email: ${contacts.email}` },
 	{ infoTitle: `Ouvidoria: ${contacts.ouvidoria}` },
-	{ infoTitle: `Telefone: ${contacts.tel.displayed}` },
 ];
 
 const help: InfoChild[] = [

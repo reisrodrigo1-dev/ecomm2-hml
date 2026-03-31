@@ -1,5 +1,5 @@
 interface Error {
 	message: string;
 	name?: string;
-    code?: number
+	code?: number;
 }

@@ -1,9 +1,7 @@
 "use client";
-import { priceBr } from "@/lib/utils";
-import { useCart } from "@/store/cart-store";
 import { ShoppingCartIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { Button } from "../ui/button";
 import {
 	Sheet,
@@ -16,6 +14,8 @@ import {
 	SheetTrigger,
 } from "../ui/sheet";
 import { CartProductCard } from "./cart-product-card";
+import { priceBr } from "@/lib/utils";
+import { useCart } from "@/store/cart-store";
 
 interface CartSheetProps {
 	children: ReactNode;

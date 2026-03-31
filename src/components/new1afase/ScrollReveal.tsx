@@ -1,55 +1,55 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef, ReactNode } from 'react';
+import React, { useEffect, useRef, ReactNode } from "react";
 
 interface ScrollRevealProps {
-  children: ReactNode;
-  delay?: number;
-  duration?: number;
-  direction?: 'up' | 'down' | 'left' | 'right' | 'zoom';
+	children: ReactNode;
+	delay?: number;
+	duration?: number;
+	direction?: "up" | "down" | "left" | "right" | "zoom";
 }
 
 const ScrollReveal: React.FC<ScrollRevealProps> = ({
-  children,
-  delay = 0,
-  duration = 0.8,
-  direction = 'up'
+	children,
+	delay = 0,
+	duration = 0.8,
+	direction = "up",
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
+	const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const element = entry.target as HTMLElement;
-            element.style.animation = `reveal-${direction} ${duration}s ease-out ${delay}s both`;
-            observer.unobserve(element);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      }
-    );
+	useEffect(() => {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						const element = entry.target as HTMLElement;
+						element.style.animation = `reveal-${direction} ${duration}s ease-out ${delay}s both`;
+						observer.unobserve(element);
+					}
+				});
+			},
+			{
+				threshold: 0.1,
+				rootMargin: "0px 0px -50px 0px",
+			},
+		);
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+		if (ref.current) {
+			observer.observe(ref.current);
+		}
 
-    return () => observer.disconnect();
-  }, [delay, duration, direction]);
+		return () => observer.disconnect();
+	}, [delay, duration, direction]);
 
-  return (
-    <div
-      ref={ref}
-      style={{
-        opacity: 0,
-        willChange: 'opacity, transform'
-      }}
-    >
-      <style>{`
+	return (
+		<div
+			ref={ref}
+			style={{
+				opacity: 0,
+				willChange: "opacity, transform",
+			}}
+		>
+			<style>{`
         @keyframes reveal-up {
           from {
             opacity: 0;
@@ -105,9 +105,9 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
           }
         }
       `}</style>
-      {children}
-    </div>
-  );
+			{children}
+		</div>
+	);
 };
 
 export default ScrollReveal;

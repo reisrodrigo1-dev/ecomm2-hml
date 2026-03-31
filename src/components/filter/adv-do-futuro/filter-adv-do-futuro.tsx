@@ -1,13 +1,7 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
-
-import {
-	categoriesFilter,
-	subCategoriesFilter,
-} from "@/constants/adv-do-futuro-data";
-
 import { FilterProductCard } from "@/components/filter/adv-do-futuro/filter-product-card";
 import { PaginationProduct } from "@/components/pagination/pagination-product";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -20,6 +14,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import {
+	categoriesFilter,
+	subCategoriesFilter,
+} from "@/constants/adv-do-futuro-data";
+import {
 	type FilterSchema,
 	filterValidation,
 } from "@/lib/validation/filter-validation";
@@ -30,7 +28,7 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 	const [posProducts, attProducts, stepProducts] = items;
 	const [currentPage, setCurrentPage] = useState(1);
 
-	const [products] = useState([
+	const products = [
 		{ ...categoriesFilter[0], qty: posProducts.length, products: posProducts },
 		{ ...categoriesFilter[1], qty: attProducts.length, products: attProducts },
 		{
@@ -38,9 +36,7 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 			qty: stepProducts.length,
 			products: stepProducts,
 		},
-	]);
-
-	console.log('Produtos recebidos:', { pos: posProducts.length, att: attProducts.length, steps: stepProducts.length });
+	];
 
 	const form = useForm<FilterSchema>({
 		resolver: zodResolver(filterValidation),
@@ -92,41 +88,35 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 
 	const searchTerm = form.watch("search") || "";
 
-	const filteredProducts = useMemo(() => {
-		const result = (
-			products
-				// Filtra pelas categorias selecionadas ou mostra todas se nenhuma estiver selecionada
-				.filter(
-					(item) =>
-						selectedCategories.length === 0 ||
-						selectedCategories.some((cat) => cat.value === item.value),
-				)
-				.flatMap((productCategory) => {
-					return (
-						productCategory.products
-							// Filtra pelas subcategorias selecionadas ou mostra todas se nenhuma estiver selecionada
-							.filter((product) => {
-								// Se não há subcategorias selecionadas, mostre todos os produtos
-								if (selectedSubcategories.length === 0) {
-									return true;
-								}
+	const filteredProducts = products
+		// Filtra pelas categorias selecionadas ou mostra todas se nenhuma estiver selecionada
+		.filter(
+			(item) =>
+				selectedCategories.length === 0 ||
+				selectedCategories.some((cat) => cat.value === item.value),
+		)
+		.flatMap((productCategory) => {
+			return (
+				productCategory.products
+					// Filtra pelas subcategorias selecionadas ou mostra todas se nenhuma estiver selecionada
+					.filter((product) => {
+						// Se não há subcategorias selecionadas, mostre todos os produtos
+						if (selectedSubcategories.length === 0) return true;
 
-								// Verifica se o nome do produto inclui qualquer subcategoria selecionada
-								return selectedSubcategories.some((sub) =>
-									product.Name.toLowerCase().includes(sub.value.toLowerCase()),
-								);
-							})
-							// Filtra pelo termo de busca no nome do produto
-							.filter((product) => {
-								if (!searchTerm) return true;
-								return product.Name.toLowerCase().includes(searchTerm.toLowerCase());
-							})
-					);
-				})
-		);
-		console.log('filteredProducts length:', result.length, 'selectedCategories:', selectedCategories.map(c => c.value), 'selectedSubcategories:', selectedSubcategories.map(s => s.value), 'searchTerm:', searchTerm);
-		return result;
-	}, [products, selectedCategories, selectedSubcategories, searchTerm]);
+						// Verifica se o nome do produto inclui qualquer subcategoria selecionada
+						return selectedSubcategories.some((sub) =>
+							product.Name.toLowerCase().includes(sub.value.toLowerCase()),
+						);
+					})
+					// Filtra pelo termo de busca no nome do produto
+					.filter((product) => {
+						if (!searchTerm) return true;
+						return product.Name.toLowerCase().includes(
+							searchTerm.toLowerCase(),
+						);
+					})
+			);
+		});
 
 	// Calculando o total de páginas
 	const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
@@ -151,11 +141,13 @@ export const AdvDoFuturoFilter = ({ items }: { items: ProductList[][] }) => {
 								name="search"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="text-white">Buscar por nome</FormLabel>
+										<FormLabel className="text-white">
+											Buscar por nome
+										</FormLabel>
 										<FormControl>
 											<Input
 												placeholder="Digite o nome do produto..."
-												className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+												className="border-white/20 bg-white/10 text-white placeholder:text-white/50"
 												{...field}
 												onChange={(e) => {
 													field.onChange(e);

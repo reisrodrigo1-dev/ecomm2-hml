@@ -47,7 +47,11 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 					<h3>{priceBr(total)}</h3>
 					{total > 0 && (
 						<span className="text-xs text-right text-muted-foreground">
-							em até <span className="font-semibold">12x de {priceBr(total / 12)}</span> no cartão de crédito
+							em até{" "}
+							<span className="font-semibold">
+								12x de {priceBr(total / 12)}
+							</span>{" "}
+							no cartão de crédito
 						</span>
 					)}
 				</div>

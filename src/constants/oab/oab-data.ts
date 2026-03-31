@@ -156,11 +156,4 @@ const oabVideos = [
 	},
 ];
 
-export {
-	categoriesOab,
-	// calendarOab,
-	categoryEnumEvents,
-	categoryEnumOAB,
-	events,
-	oabVideos,
-};
+export { categoryEnumOAB, events, oabVideos };

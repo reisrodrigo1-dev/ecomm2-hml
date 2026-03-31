@@ -1,3 +1,4 @@
+import { ListBulletsIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -9,8 +10,6 @@ import {
 } from "@/components/ui/dialog";
 import { UserOrders } from "@/components/user/user-orders";
 
-import { ListBullets } from "@phosphor-icons/react/dist/ssr";
-
 const ButtonOrders = () => {
 	return (
 		<Dialog>
@@ -20,12 +19,12 @@ const ButtonOrders = () => {
 					className="w-full p-0"
 				>
 					<div className="mx-2 flex w-full items-center justify-between gap-5">
-						<ListBullets size={24} />
-						<span className="text-xs ">Meus Pedidos</span>
+						<ListBulletsIcon size={24} />
+						<span className="text-xs">Meus Pedidos</span>
 					</div>
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="max-h-[800px] w-full overflow-hidden sm:max-w-[900px]">
+			<DialogContent className="max-h-200 w-full overflow-hidden sm:max-w-225">
 				<DialogHeader>
 					<DialogTitle>Pedidos</DialogTitle>
 					<DialogDescription>

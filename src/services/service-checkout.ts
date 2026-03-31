@@ -110,4 +110,4 @@ const checkoutCreditCard = async (data: PaymentCardRequest) => {
 	};
 };
 
-export { checkoutPix, checkoutCreditCard, paymentService, checkoutFree };
+export { checkoutCreditCard, checkoutFree, checkoutPix, paymentService };
