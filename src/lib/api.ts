@@ -1,4 +1,5 @@
-import { API_URL } from "@/env";
+import { cache } from "react";
+import { API_URL } from "@/env/server";
 import { responseValidation } from "@/lib/validation/api-validation";
 import serviceSession from "@/services/service-session";
 
