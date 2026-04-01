@@ -41,15 +41,14 @@ const registerSearch = async ({ search }: { search: string }) => {
 
 	if (!CookieId) return;
 
-	await api.post<null, RegisterSearchRequest>(
-		"/RegisterSearch",
-		{
+	await api.post<null, RegisterSearchRequest>("/RegisterSearch", {
+		body: {
 			CookieId,
 			Search: search,
 			StudentId: session?.user.StudentId ?? null,
 		},
-		"server",
-	);
+		auth: "server",
+	});
 };
 
 const getSearchProductList = async ({

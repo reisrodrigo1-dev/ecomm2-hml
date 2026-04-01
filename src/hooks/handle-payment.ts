@@ -24,9 +24,9 @@ const usePayment = () => {
 	};
 
 	return useMutation({
+		onSettled: () => setIsLoadingPayment(),
+		onMutate: () => setIsLoadingPayment(),
 		mutationFn: async ({ data, type }: Payment) => {
-			setIsLoadingPayment();
-
 			const res = await paymentService({ type, data });
 
 			if (!res.ok) throw new Error(res.message);
@@ -55,7 +55,6 @@ const usePayment = () => {
 			}
 
 			if (!data) return;
-			setIsLoadingPayment();
 			queryClient.invalidateQueries({ queryKey: ["cart"] });
 			return handleIsModalOpen({
 				req: { ...data, frontendType: FrontendType.DEFAULT },
@@ -64,7 +63,6 @@ const usePayment = () => {
 		},
 
 		onError: (e) => {
-			setIsLoadingPayment();
 			if (e instanceof Error) return toast.error(e.message);
 			return toast.error(toastData.checkout.error);
 		},

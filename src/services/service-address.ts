@@ -40,9 +40,7 @@ const getAddressId = async () => {
 const getAddressDetails = async (postalCode: string) =>
 	await api.get<AddressDetailsResponse>(
 		`/StudentAddresses/SearchCEP/${postalCode}`,
-		{
-			auth: "session",
-		},
+		{ auth: "session" },
 	);
 
 const registerNewAddress = async (
@@ -63,9 +61,8 @@ const registerNewAddress = async (
 	// Gambiarra monstruosa pra pegar o ultimo nome sem colocar mais campos
 	const LastName = (fullName.length > 1 && fullName.at(-1)) || "";
 
-	return await api.post<AddressRegisterRequest>(
-		"/StudentAddresses",
-		{
+	return await api.post<AddressRegisterRequest>("/StudentAddresses", {
+		body: {
 			Active: true,
 			AddressLine1: data.street,
 			AddressTypeId: addressTypeId.BILLING,
@@ -79,8 +76,8 @@ const registerNewAddress = async (
 			FirstName,
 			LastName,
 		},
-		"session",
-	);
+		auth: "session",
+	});
 };
 
 export { getAddress, getAddressDetails, getAddressId, registerNewAddress };

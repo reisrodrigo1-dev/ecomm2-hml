@@ -33,11 +33,10 @@ const checkoutFree = async ({
 }: {
 	OrderId: number | null;
 }): Promise<ApiResponse<CheckoutResponse>> =>
-	await api.post(
-		"/BIPEStore/ProcessPaymentFree",
-		{ body: { OrderId } },
-		"session",
-	);
+	await api.post("/BIPEStore/ProcessPaymentFree", {
+		body: { OrderId },
+		auth: "session",
+	});
 
 const checkoutPix = async (
 	paymentRequest: PaymentPixRequest,
@@ -49,18 +48,15 @@ const checkoutPix = async (
 	if (!paymentRequest.OrderId)
 		return { ok: false, message: "A OrderId não existe", data: null };
 
-	const payload = JSON.stringify({
-		...paymentRequest,
-		BillingAddressId: res?.data ?? 0,
-		ShippingAddressId: res?.data ?? 0,
-		OrderShippingPackage: [],
+	return await api.post<CheckoutResponse>(`/BIPEStore/ProcessPaymentPix`, {
+		body: {
+			...paymentRequest,
+			BillingAddressId: res?.data ?? 0,
+			ShippingAddressId: res?.data ?? 0,
+			OrderShippingPackage: [],
+		},
+		auth: "session",
 	});
-
-	return await api.post<CheckoutResponse>(
-		`/BIPEStore/ProcessPaymentPix`,
-		{ body: payload, "Content-Type": "application/json" },
-		"session",
-	);
 };
 
 const checkoutCreditCard = async (
@@ -68,25 +64,22 @@ const checkoutCreditCard = async (
 ): Promise<ApiResponse<CheckoutResponse>> => {
 	const { OrderId, AddressId, Card, couponName } = data;
 
-	return await api.post(
-		`/BIPEStore/ProcessPaymentBrainTree`,
-		{
-			body: {
-				OrderId,
-				BillingAddressId: Number(AddressId),
-				Card: {
-					...Card,
-					ExpMonth: Card?.expireDate.substring(0, 2),
-					ExpYear: `20${Card?.expireDate.substring(3, 5)}`,
-					PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
-				},
-				Coupon: couponName,
-				OrderShippingPackage: [],
-				ShippingAddressId: Number(AddressId),
+	return await api.post(`/BIPEStore/ProcessPaymentBrainTree`, {
+		auth: "session",
+		body: {
+			OrderId,
+			BillingAddressId: Number(AddressId),
+			Card: {
+				...Card,
+				ExpMonth: Card?.expireDate.substring(0, 2),
+				ExpYear: `20${Card?.expireDate.substring(3, 5)}`,
+				PaymentMethodId: PAYMENT_BRAIN_TREE_ID,
 			},
+			Coupon: couponName,
+			OrderShippingPackage: [],
+			ShippingAddressId: Number(AddressId),
 		},
-		"session",
-	);
+	});
 };
 
 export { checkoutCreditCard, checkoutFree, checkoutPix, paymentService };

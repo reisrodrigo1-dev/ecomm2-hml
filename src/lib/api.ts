@@ -121,17 +121,19 @@ const makeRequest =
 	(method: RequestInit["method"]) =>
 	<TResponse = unknown, TBody = Record<string, unknown>>(
 		url: RequestInfo | URL,
-		body?: TBody | null,
-		auth: "session" | "server" = "session",
+		options: {
+			body?: TBody | null;
+			auth?: "session" | "server";
+		} = {},
 	) =>
 		query<TResponse>(url, {
 			init: {
 				method,
-				body: body && JSON.stringify(body),
+				body: options.body ? JSON.stringify(options.body) : undefined,
 			},
 			cacheable: "default",
 			revalidate: 2,
-			auth,
+			auth: options.auth ?? "session",
 		});
 
 export const api = {
