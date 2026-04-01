@@ -23,15 +23,13 @@ const TeacherAccordion = ({ teachers }: TeacherAccordionProps) => {
 					value={teacher.Name}
 					className="p-4"
 				>
-					<AccordionTrigger className="w-[600px]">
+					<AccordionTrigger className="w-150">
 						<TeacherCard
 							openOverView
 							teacher={teacher}
 						/>
 					</AccordionTrigger>
-					<AccordionContent className="w-[600px]">
-						{teacher.About}
-					</AccordionContent>
+					<AccordionContent className="w-150">{teacher.About}</AccordionContent>
 				</AccordionItem>
 			))}
 		</Accordion>

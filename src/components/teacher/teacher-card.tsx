@@ -22,7 +22,7 @@ const TeacherCard = ({ teacher, IsCoordinator, color }: TeacherCardProps) => {
 			)}
 		>
 			<div className="absolute inset-0 z-20 flex flex-col gap-2 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-				<p className="line-clamp-4 text-ellipsis">{teacher.About}</p>
+				<p className="line-clamp-6 text-ellipsis">{teacher.ResumeOverview}</p>
 				{instagram && (
 					<Link
 						target="_blank"
