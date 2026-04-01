@@ -27,16 +27,19 @@ const about = {
 
 	slide: {
 		mission: {
+			id: 1,
 			title: "Nossa missão",
 			text: "Proporcionar uma rota de sucesso com aprendizagem personalizada, disruptiva e criativa",
 			image: "/ico_missao.webp",
 		},
 		vision: {
+			id: 2,
 			title: "Visão",
 			text: "Ter 1.000.000 de fãs, alunos, embaixadores e colaboradores",
 			image: "/ico_visao.webp",
 		},
 		values: {
+			id: 3,
 			title: "Valores",
 			text: "Somos parte do Meu, do Seu e do Nosso Curso. Proporcionar uma experiência incrível ao aluno, superando expectativas. Comunicação transparente e comportamento ético. Onde há confianca, há tolerância. Tecnologia, inovação e inteligência em educação estão no nosso DNA.",
 			image: "/ico_valores.webp",

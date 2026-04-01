@@ -1,8 +1,8 @@
+import Image from "next/image";
 import { AboutCard } from "@/components/about/about-card";
 import { PhotosModal } from "@/components/special/photos-modal";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { about } from "@/constants/sobre";
-import Image from "next/image";
 
 export const dynamic = "force-static";
 
@@ -71,9 +71,9 @@ export default function SobrePage() {
 					</p>
 				</section>
 				<section className="col justify-evenly gap-20 border-y py-20 md:flex-row">
-					{Object.values(about.slide).map((item, i) => (
+					{Object.values(about.slide).map((item) => (
 						<AboutCard
-							key={`${i}-${item.title}`}
+							key={`${item.id}`}
 							title={item.title}
 							image={item.image}
 							text={item.text}
