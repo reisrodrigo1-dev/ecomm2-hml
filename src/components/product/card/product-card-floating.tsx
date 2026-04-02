@@ -46,7 +46,11 @@ const ProductCardFloating = ({ product }: ProductCardFloatingProps) => {
 						12x de {priceBr(product.SpecialPrice / 12)}
 					</h4>
 					<Button
-						onClick={() => handleAddToCart}
+						onClick={() =>
+							handleAddToCart({
+								URLKey: product.URLKey,
+							})
+						}
 						disabled={isPending}
 						className={`text-xl hover:${buttonColor} transition-all duration-200 hover:brightness-75 ${buttonColor} text-white`}
 					>
