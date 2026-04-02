@@ -1,17 +1,24 @@
 import { z } from "zod";
 
-const DateOfBirth = z.string().refine(
-	(date) => {
-		const [day, month, year] = date.split("/").map(Number);
-		const dateObj = new Date(year, month - 1, day);
-		return (
-			dateObj.getDate() === day &&
-			dateObj.getMonth() === month - 1 &&
-			dateObj.getFullYear() === year
-		);
-	},
-	{ message: "Data inválida" },
-);
+const DateOfBirth = z
+	.string()
+	.min(1, { message: "Data de nascimento é obrigatória" })
+	.regex(/^\d{2}\/\d{2}\/\d{4}$/, {
+		message: "Data deve estar no formato dd/mm/aaaa",
+	})
+	.refine(
+		(date) => {
+			const [day, month, year] = date.split("/").map(Number);
+			const dateObj = new Date(year, month - 1, day);
+
+			return (
+				dateObj.getDate() === day &&
+				dateObj.getMonth() === month - 1 &&
+				dateObj.getFullYear() === year
+			);
+		},
+		{ message: "Data inválida" },
+	);
 
 const MainPhone = z
 	.string()

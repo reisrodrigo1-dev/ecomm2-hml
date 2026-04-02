@@ -34,7 +34,7 @@ const AddressForm = () => {
 
 	const handleCepChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatCEP(e.target.value);
-		form.setValue("postalCode", formatted);
+		e.target.value = formatted;
 	};
 
 	const postalCode = form.watch("postalCode").replace(/\D/g, "");

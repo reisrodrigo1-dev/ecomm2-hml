@@ -78,17 +78,17 @@ const RegisterForm = () => {
 		e: React.ChangeEvent<HTMLInputElement>,
 	) => {
 		const formatted = formatDateOfBirth(e.target.value);
-		form.setValue("DateOfBirth", formatted);
+		e.target.value = formatted;
 	};
 
 	const handleDocumentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatDocument(e.target.value);
-		form.setValue("CPF", formatted);
+		e.target.value = formatted;
 	};
 
 	const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatPhone(e.target.value);
-		form.setValue("MainPhone", formatted);
+		e.target.value = formatted;
 	};
 
 	const handleCaptchaSubmission = (token: string | null) =>

@@ -23,17 +23,17 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 
 	const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatCardNumber(e.target.value);
-		form.setValue("Number", formatted);
+		e.target.value = formatted;
 	};
 
 	const handleDateNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatDate(e.target.value);
-		form.setValue("expireDate", formatted);
+		e.target.value = formatted;
 	};
 
 	const handleDocumentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const formatted = formatDocument(e.target.value);
-		form.setValue("CPF", formatted);
+		e.target.value = formatted;
 	};
 
 	const selectedAddressId = form.watch("AddressId");

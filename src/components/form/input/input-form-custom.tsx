@@ -28,6 +28,7 @@ const InputFormCustom = <T extends FieldValues>({
 	className,
 	type = "text",
 	disabled,
+	onChange: customOnChange,
 	...rest
 }: InputFormCustomProps<T>) => {
 	return (
@@ -47,7 +48,13 @@ const InputFormCustom = <T extends FieldValues>({
 								{...rest}
 								{...(type === "file"
 									? { onChange: (e) => onChange(e.target.files?.[0]) }
-									: { value, onChange })}
+									: {
+											value: value ?? "",
+											onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+												customOnChange?.(e);
+												onChange(e);
+											},
+									  })}
 							/>
 						</FormControl>
 					</div>
