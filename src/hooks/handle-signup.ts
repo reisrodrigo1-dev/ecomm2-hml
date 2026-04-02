@@ -77,7 +77,7 @@ const handleSignUp = (captchaRef: RefObject<ReCAPTCHA | null>) => {
 			handleRegisterModalOpen();
 
 			if (pendingItem?.redirectToCart) {
-				router.push("/carrinho");
+				router.push("/checkout");
 			}
 		},
 

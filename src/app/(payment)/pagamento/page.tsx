@@ -95,8 +95,8 @@ export default function CheckoutPage() {
 					/>
 				</div>
 				{form.watch("paymentMethod") === "pix" && (
-					<div className="mt-20 w-max rounded-lg border border-red-500/60 bg-accent-primary/20 p-2 font-poppins">
-						<p>
+					<div className="mt-4 w-full rounded-lg border border-red-500/60 bg-accent-primary/20 p-2 font-poppins md:mt-20 md:w-max">
+						<p className="break-words text-sm leading-snug">
 							Clique em{" "}
 							<i className="animate-pulse font-bold text-accent-primary">
 								Finalizar Compra

@@ -75,7 +75,7 @@ const CartSheet = ({ children }: CartSheetProps) => {
 								variant={"mc"}
 								className="flex w-full"
 							>
-								<Link href={"/carrinho"}>
+								<Link href={"/checkout"}>
 									{isLoading && <Spinner />}
 									{!isLoading && `Carrinho ${priceBr(subtotal)}`}
 								</Link>

@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { CheckoutHeader } from "@/components/checkout/checkout-header";
-import { CheckoutSteps } from "@/components/checkout/checkout-steps";
+// import { CheckoutSteps } from "@/components/checkout/checkout-steps";
 import { PaymentCard } from "@/components/payment/payment-card";
 import { PaymentSuccessModal } from "@/components/payment/payment-success/payment-success-modal";
 import { fetchCartItems } from "@/services/service-cart";
@@ -30,7 +30,7 @@ export default async function Layout({ children }: LayoutProps) {
 				<div>{children}</div>
 			</div>
 			<div className="col sticky top-30 w-full flex-1 items-center md:w-auto md:items-end">
-				{!isMobile && <CheckoutSteps />}
+				{/* {!isMobile && <CheckoutSteps />} */}
 				<PaymentCard />
 			</div>
 			<PaymentSuccessModal />

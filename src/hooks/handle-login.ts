@@ -56,7 +56,7 @@ const useLogin = () => {
 			handleLoginModalOpen();
 
 			if (pendingItem?.redirectToCart) {
-				router.push("/carrinho");
+				router.push("/checkout");
 			}
 
 			toast.success("Você entrou");

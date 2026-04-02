@@ -53,7 +53,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 					key="credit-card"
 					className="overflow-hidden"
 				>
-					<div className="items-center gap-3 p-1 py-4 md:grid-cols-5 lg:grid">
+					<div className="flex flex-col gap-3 p-1 py-4 lg:grid lg:grid-cols-5 lg:items-center">
 						{false && (
 							<TypeSelector<TCheckoutSchema>
 								register={form.register}
@@ -109,7 +109,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							className="col-span-2"
 						/>
 
-						<h3 className="col-span-full mt-5 font-poppins font-semibold uppercase">
+						<h3 className="col-span-full mt-4 font-poppins font-semibold uppercase lg:mt-5">
 							Selecione um endereço
 						</h3>
 						<InputSelectAddress
@@ -120,7 +120,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 						<Button
 							type="button"
 							onClick={handleAddressModalOpen}
-							className="col-span-2 bg-accent-primary"
+							className="col-span-2 w-full bg-accent-primary lg:w-auto"
 						>
 							Adicionar outro endereço
 						</Button>
@@ -131,7 +131,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 							</p>
 						)}
 
-						<h3 className="col-span-full mt-5 font-poppins font-semibold uppercase">
+						<h3 className="col-span-full mt-4 font-poppins font-semibold uppercase lg:mt-5">
 							Selecione o número de parcelas
 						</h3>
 						<InputInstallments

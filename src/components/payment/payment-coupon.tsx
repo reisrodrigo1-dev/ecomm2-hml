@@ -9,12 +9,17 @@ import { useAddCoupon } from "@/hooks/mutation/handle-set-coupon";
 import { useCoupon } from "@/store/coupon-store";
 import { sendGTMEvent } from "@next/third-parties/google";
 import { useSession } from "next-auth/react";
-import { redirect, usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { memo } from "react";
 import { toast } from "sonner";
 
-const PaymentCoupon = memo(() => {
+interface PaymentCouponProps {
+	renderInCheckout?: boolean;
+}
+
+const PaymentCoupon = memo(({ renderInCheckout = false }: PaymentCouponProps) => {
 	const path = usePathname();
+	const router = useRouter();
 	const session = useSession();
 
 	const { data } = useFetchCart();
@@ -55,7 +60,7 @@ const PaymentCoupon = memo(() => {
 		if (data && data?.products.length > 0) {
 			pauseTimer();
 			handleEvent();
-			return redirect("/pagamento");
+			return router.push("/checkout");
 		}
 		if (session.status === "unauthenticated") {
 			return toast.error("Faça login para continuar a compra!");
@@ -63,7 +68,9 @@ const PaymentCoupon = memo(() => {
 		return toast.error("Não há produtos no carrinho.");
 	};
 
-	if (path === "/carrinho")
+	const shouldRender = path === "/carrinho" || (renderInCheckout && path === "/checkout");
+
+	if (shouldRender)
 		return (
 			<div className="col gap-4">
 				<Input
@@ -94,7 +101,7 @@ const PaymentCoupon = memo(() => {
 						Finalizar compra
 					</Button>
 				)}
-				{data && data.value.subtotal > 0 && (
+				{path === "/carrinho" && data && data.value.subtotal > 0 && (
 					<Button
 						className="w-full bg-accent-primary hover:bg-accent-primary/85"
 						onClick={handleNextStep}

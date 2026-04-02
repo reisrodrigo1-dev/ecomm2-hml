@@ -112,7 +112,7 @@ const useAddCartItem = () => {
 			});
 
 			toast.success("Item adicionado ao carrinho!");
-			router.push("/carrinho");
+			router.push("/checkout");
 		},
 
 		onError: (error, variables) => {

@@ -10,7 +10,7 @@ const PaymentButton = () => {
 	const path = usePathname();
 	const { data } = useFetchCart();
 
-	if (path === "/pagamento")
+	if (path === "/pagamento" || path === "/checkout")
 		return (
 			<Button
 				disabled={isLoadingPayment || (data && data.products.length <= 0)}

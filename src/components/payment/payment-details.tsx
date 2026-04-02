@@ -12,6 +12,21 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 
 	const { data } = useFetchCart();
 
+	const getHigherRelatedPrice = (product: Product) => {
+		const selectedChild = product.Children?.find((item) => item.Selected);
+
+		const priceCandidates = [
+			product.Price,
+			product.SpecialPrice,
+			selectedChild?.Price,
+			selectedChild?.SpecialPrice,
+		].filter((value): value is number => typeof value === "number" && value > 0);
+
+		if (priceCandidates.length <= 0) return 0;
+
+		return Math.max(...priceCandidates);
+	};
+
 	useEffect(() => {
 		resetCoupon();
 	}, [resetCoupon]);
@@ -26,6 +41,9 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 
 	const total = data.value.total;
 	const discount = DiscountAmount;
+	const orderPrice = data.products
+		.filter((item) => !item.Selected)
+		.reduce((acc, product) => acc + getHigherRelatedPrice(product), 0);
 
 	return (
 		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
@@ -34,6 +52,10 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 					Pagando no pix você ganha 3% de desconto!
 				</h3>
 			</div> */}
+			<div>
+				<p>Preço do Pedido:</p>
+				<s className="text-muted-foreground">{priceBr(orderPrice)}</s>
+			</div>
 			<div>
 				<p>Subtotal:</p>
 				<h3>{priceBr(data.value.subtotal)}</h3>
@@ -47,10 +69,12 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 				<h3>{priceBr(discount)}</h3>
 			</div>
 			<Separator />
-			<div>
-				<p>Total:</p>
+			<div className="rounded-md bg-accent-primary/10 px-2 py-2">
+				<p className="font-semibold text-accent-primary">Total:</p>
 				<div className="col items-end">
-					<h3>{priceBr(total)}</h3>
+					<h3 className="font-bold text-2xl text-accent-primary">
+						{priceBr(total)}
+					</h3>
 					{total > 0 && (
 						<span className="text-right text-muted-foreground text-xs">
 							em até{" "}
