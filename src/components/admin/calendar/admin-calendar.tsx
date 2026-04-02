@@ -1,5 +1,6 @@
 "use client";
-import { Edit2Icon } from "lucide-react";
+
+import { NotePencilIcon } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { DeleteCalendar } from "@/components/admin/calendar/delete-calendar";
 import { EditCalendarForm } from "@/components/admin/calendar/edit-calendar-form";
@@ -40,7 +41,7 @@ const AdminCalendar = ({
 			/>
 			<div className="flex gap-2 self-end">
 				<Button onClick={() => setEdit(true)}>
-					<Edit2Icon />
+					<NotePencilIcon />
 				</Button>
 				<DeleteCalendar
 					calendarId={calendarId}

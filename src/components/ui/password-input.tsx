@@ -1,7 +1,7 @@
+import { EyeClosedIcon, EyeIcon } from "@phosphor-icons/react/dist/ssr";
+import React, { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { Eye, EyeClosed } from "@phosphor-icons/react/dist/ssr";
-import React, { useState } from "react";
 
 const PasswordInput = React.forwardRef<
 	HTMLInputElement,
@@ -9,7 +9,7 @@ const PasswordInput = React.forwardRef<
 >(({ className, ...props }, ref) => {
 	const [isView, setIsView] = useState(false);
 	return (
-		<div className="flex items-center rounded-md border border-input bg-background ring-offset-background focus-within:ring-1 focus-within:ring-accent-primary focus-within:ring-offset-2 focus-visible:ring-offset-2 focus-within:focus-visible:outline-hidden">
+		<div className="flex items-center rounded-md border border-input bg-background ring-offset-background focus-within:ring-1 focus-within:ring-ring focus-within:ring-offset-2 focus-visible:ring-offset-2 focus-within:focus-visible:outline-hidden">
 			<Input
 				ref={ref}
 				{...props}
@@ -20,13 +20,13 @@ const PasswordInput = React.forwardRef<
 				type={isView ? "text" : "password"}
 			/>
 			{isView && (
-				<Eye
+				<EyeIcon
 					className="mx-2 cursor-pointer"
 					onClick={() => setIsView(!isView)}
 				/>
 			)}
 			{!isView && (
-				<EyeClosed
+				<EyeClosedIcon
 					className="mx-2 cursor-pointer"
 					onClick={() => setIsView(!isView)}
 				/>

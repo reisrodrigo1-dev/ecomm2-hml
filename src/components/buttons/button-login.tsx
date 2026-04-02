@@ -1,5 +1,6 @@
 "use client";
-import { User } from "lucide-react";
+
+import { UserIcon } from "@phosphor-icons/react/dist/ssr";
 import DATA from "../../constants/nav-constants.json";
 import { CustomTooltip } from "@/components/tooltip/custom-tooltip";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,7 @@ const ButtonLogin = () => {
 				onClick={handleLoginModalOpen}
 				className="aspect-square w-max rounded-full"
 			>
-				<User size={20} />
+				<UserIcon size={20} />
 			</Button>
 		</CustomTooltip>
 	);

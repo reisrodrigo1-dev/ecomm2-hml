@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Serif, Poppins, Sora } from "next/font/google";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider } from "@wrksz/themes/next";
 import { Header } from "../components/header/header";
 import { Footer } from "@/components/footer/footer";
 import { MobileFooter } from "@/components/mobile/mobile-footer";
@@ -104,29 +104,34 @@ export default function RootLayout({
 			<body
 				className={`${notoSerif.variable} ${openSans.variable} ${sora.variable} ${poppins.variable} font-open-sans antialiased transition-all`}
 			>
-				<ContextWrapper>
-					<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
-						<SemanaConsumidorBanner />
-						<Header />
-						<main className="col relative min-h-screen flex-1 items-center">
-							{children}
-							<Analytics />
-							<Clarity />
-							<SpeedInsights />
-							<div className="pointer-events-none sticky bottom-10 z-9999 flex h-0 flex-col items-end gap-2 self-end px-5">
-								<div className="pointer-events-auto flex -translate-y-full flex-col items-end gap-2 pb-5">
-									<EventButton type="mobile" />
-									<ToggleSwitcher />
-									<WhatsappButton />
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="light"
+				>
+					<ContextWrapper>
+						<div className="col pointer-events-auto relative bg-background transition-colors duration-300">
+							<SemanaConsumidorBanner />
+							<Header />
+							<main className="col relative min-h-screen flex-1 items-center">
+								{children}
+								<Analytics />
+								<Clarity />
+								<SpeedInsights />
+								<div className="pointer-events-none sticky bottom-10 z-9999 flex h-0 flex-col items-end gap-2 self-end px-5">
+									<div className="pointer-events-auto flex -translate-y-full flex-col items-end gap-2 pb-5">
+										<EventButton type="mobile" />
+										<ToggleSwitcher />
+										<WhatsappButton />
+									</div>
 								</div>
-							</div>
-						</main>
-						<Footer />
-						<MobileFooter />
+							</main>
+							<Footer />
+							<MobileFooter />
 
-						<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />
-					</div>
-				</ContextWrapper>
+							<GoogleTagManager gtmId={"GTM-5FH2PFTH"} />
+						</div>
+					</ContextWrapper>
+				</ThemeProvider>
 			</body>
 		</html>
 	);

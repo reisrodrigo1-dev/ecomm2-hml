@@ -53,7 +53,7 @@ const CreditCardFieldsWrapper = ({ form }: CreditCardFieldsWrapperProps) => {
 					key="credit-card"
 					className="overflow-hidden"
 				>
-					<div className="items-center gap-2 gap-y-3 p-1 py-4 md:grid-cols-5 lg:grid">
+					<div className="items-center gap-3 p-1 py-4 md:grid-cols-5 lg:grid">
 						{false && (
 							<TypeSelector<TCheckoutSchema>
 								register={form.register}

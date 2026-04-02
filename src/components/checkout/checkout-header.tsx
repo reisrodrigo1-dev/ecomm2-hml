@@ -6,7 +6,7 @@ const CheckoutHeader = () => {
 		<div className="flex flex-1 justify-center md:justify-between">
 			<Link
 				href={"/"}
-				className="flex items-baseline gap-2 font-semibold text-accent-primary "
+				className="flex items-baseline gap-2 font-semibold text-accent-primary"
 			>
 				<ShoppingCart />
 				<p>Continuar comprando</p>

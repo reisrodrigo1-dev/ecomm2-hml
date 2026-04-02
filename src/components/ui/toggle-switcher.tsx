@@ -1,7 +1,7 @@
 "use client";
 
 import { MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
-import { useTheme } from "next-themes";
+import { useTheme } from "@wrksz/themes/client";
 import { Button } from "./button";
 
 const ToggleSwitcher = () => {

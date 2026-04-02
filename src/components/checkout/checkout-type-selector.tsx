@@ -26,7 +26,6 @@ const TypeSelector = <T extends FieldValues>({
 	label,
 	value,
 	className,
-	...rest
 }: TypeSelectorProps<T>) => {
 	return (
 		<label
