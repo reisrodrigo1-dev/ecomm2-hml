@@ -9,6 +9,7 @@ import { isPmg } from "@/lib/utils";
 import { addCartItemService } from "@/services/service-cart";
 import { getSingleProductBySlug } from "@/services/service-products";
 import { useModal } from "@/store/modal-store";
+import { usePendingCart } from "@/store/pending-cart-store";
 import { useProductTree } from "@/store/product-tree-store";
 
 interface AddToCartParams {
@@ -19,6 +20,7 @@ interface AddToCartParams {
 const useAddCartItem = () => {
 	const { addProduct, handleTreeOpen } = useProductTree();
 	const { handleLoginModalOpen } = useModal();
+	const { setPendingItem } = usePendingCart();
 	const { products } = useCartData();
 	const queryClient = useQueryClient();
 	const router = useRouter();
@@ -49,14 +51,18 @@ const useAddCartItem = () => {
 			SKU: product.SKU,
 		});
 
-	const validation = (URLKey: Product["URLKey"]) => {
+	const validateBase = (URLKey: Product["URLKey"]) => {
 		if (session.status === "loading") throw new CartError("LOADING");
 
+		if (!URLKey) throw new CartError("NO_URL_KEY");
+	};
+
+	const validateAuthenticated = () => {
 		if (session.status === "unauthenticated")
 			throw new CartError("UNAUTHORIZED");
+	};
 
-		if (!URLKey) throw new CartError("NO_URL_KEY");
-
+	const validateDuplicated = (URLKey: Product["URLKey"]) => {
 		if (products.find((item) => item.URLKey === URLKey))
 			throw new CartError("DUPLICATED");
 	};
@@ -64,9 +70,11 @@ const useAddCartItem = () => {
 	return useMutation({
 		mutationKey: ["add-to-cart"],
 		mutationFn: async ({ URLKey, childProduct }: AddToCartParams) => {
-			validation(URLKey);
+			validateBase(URLKey);
+			validateDuplicated(URLKey);
 
 			if (childProduct) {
+				validateAuthenticated();
 				await addToCart(childProduct);
 				return { modal: false, isPmg: true, product: childProduct };
 			}
@@ -84,7 +92,9 @@ const useAddCartItem = () => {
 				return { modal: true, isPmg: false, product: null };
 			}
 
-			addToCart(product);
+			validateAuthenticated();
+
+			await addToCart(product);
 
 			await new Promise((resolve) => setTimeout(resolve, 1000)); // TODO <- Solução temporária
 			return { modal: false, isPmg: false, product };
@@ -105,12 +115,23 @@ const useAddCartItem = () => {
 			router.push("/carrinho");
 		},
 
-		onError: (error) => {
+		onError: (error, variables) => {
 			if (error instanceof CartError) {
 				switch (error.errorCode) {
 					case "DUPLICATED":
 						break;
 					case "UNAUTHORIZED":
+						setPendingItem({
+							URLKey: variables.URLKey,
+							quantity: 1,
+							childProduct: variables.childProduct,
+							redirectToCart: true,
+						});
+
+						if (variables.childProduct) {
+							handleTreeOpen();
+						}
+
 						handleLoginModalOpen();
 						break;
 					case "NO_ITEM_TODELETE":

@@ -1,15 +1,21 @@
 import { useMutation } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import type { RefObject } from "react";
 import type ReCAPTCHA from "react-google-recaptcha";
 import { toast } from "sonner";
 import { RegisterError } from "@/errors/register-error";
+import { replayPendingCart } from "@/lib/replay-pending-cart";
 import type { RegisterSchemaType } from "@/lib/validation/form-validation";
 import { login } from "@/services/service-auth";
 import { signUp } from "@/services/service-register";
 import { useModal } from "@/store/modal-store";
+import { usePendingCart } from "@/store/pending-cart-store";
 
 const handleSignUp = (captchaRef: RefObject<ReCAPTCHA | null>) => {
 	const { handleRegisterModalOpen } = useModal();
+	const router = useRouter();
+	const queryClient = useQueryClient();
 
 	const formatRequest = (data: RegisterSchemaType): RegisterSchemaType => {
 		const { DateOfBirth, MainPhone, CPF } = data;
@@ -49,8 +55,30 @@ const handleSignUp = (captchaRef: RefObject<ReCAPTCHA | null>) => {
 		},
 
 		onSuccess: async (data) => {
+			const { pendingItem, clearPendingItem } = usePendingCart.getState();
+
+			if (pendingItem) {
+				try {
+					await replayPendingCart(pendingItem);
+					clearPendingItem();
+					toast.success("Item adicionado ao carrinho após login!");
+				} catch (error) {
+					clearPendingItem();
+					toast.error(
+						error instanceof Error
+							? error.message
+							: "Erro ao adicionar item pendente ao carrinho.",
+					);
+				}
+			}
+
+			await queryClient.invalidateQueries({ queryKey: ["cart"] });
 			toast.success("Conta criada com sucesso!");
 			handleRegisterModalOpen();
+
+			if (pendingItem?.redirectToCart) {
+				router.push("/carrinho");
+			}
 		},
 
 		onError: ({ message }) => {

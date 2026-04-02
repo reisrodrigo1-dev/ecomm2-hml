@@ -1,8 +1,10 @@
 "use client";
+import { useSession } from "next-auth/react";
 import { LoginForm } from "@/components/auth/login/login-form";
 import { Button } from "@/components/ui/button";
 import { LINKS } from "@/constants/config";
 import { useModal } from "@/store/modal-store";
+import { usePendingCart } from "@/store/pending-cart-store";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
@@ -17,8 +19,14 @@ import {
 import { useMutationState } from "@tanstack/react-query";
 
 const LoginModal = ({ children }: { children?: ReactNode }) => {
-	const { isLoginModalOpen, handleLoginModalOpen, handleRegisterModalOpen } =
-		useModal();
+	const {
+		isLoginModalOpen,
+		isRegisterModalOpen,
+		handleLoginModalOpen,
+		handleRegisterModalOpen,
+	} = useModal();
+	const { status } = useSession();
+	const { clearPendingItem, pendingItem } = usePendingCart();
 
 	const loginMutation = useMutationState({
 		filters: { mutationKey: ["login"] },
@@ -27,10 +35,23 @@ const LoginModal = ({ children }: { children?: ReactNode }) => {
 
 	const isPending = !!loginMutation.find((item) => item.status === "pending");
 
+	const handleOpenChange = (open: boolean) => {
+		if (
+			!open &&
+			status !== "authenticated" &&
+			pendingItem &&
+			!isRegisterModalOpen
+		) {
+			clearPendingItem();
+		}
+
+		handleLoginModalOpen();
+	};
+
 	return (
 		<Dialog
 			open={isLoginModalOpen || isPending}
-			onOpenChange={handleLoginModalOpen}
+			onOpenChange={handleOpenChange}
 		>
 			{children && <DialogTrigger asChild>{children}</DialogTrigger>}
 			<DialogPortal>

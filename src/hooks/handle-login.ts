@@ -6,8 +6,10 @@ import {
 	type LoginSchemaType,
 	loginSchema,
 } from "@/lib/validation/form-validation";
+import { replayPendingCart } from "@/lib/replay-pending-cart";
 import { login } from "@/services/service-auth";
 import { useModal } from "@/store/modal-store";
+import { usePendingCart } from "@/store/pending-cart-store";
 
 const useLogin = () => {
 	const clientQuery = useQueryClient();
@@ -29,11 +31,34 @@ const useLogin = () => {
 			if (!ok && message) throw new Error(message);
 		},
 
-		onSuccess: () => {
-			session.update();
+		onSuccess: async () => {
+			await session.update();
+
+			const { pendingItem, clearPendingItem } = usePendingCart.getState();
+
+			if (pendingItem) {
+				try {
+					await replayPendingCart(pendingItem);
+					clearPendingItem();
+					toast.success("Item adicionado ao carrinho após login!");
+				} catch (error) {
+					clearPendingItem();
+					toast.error(
+						error instanceof Error
+							? error.message
+							: "Erro ao adicionar item pendente ao carrinho.",
+					);
+				}
+			}
+
 			router.refresh();
-			clientQuery.invalidateQueries({ queryKey: ["cart"] });
+			await clientQuery.invalidateQueries({ queryKey: ["cart"] });
 			handleLoginModalOpen();
+
+			if (pendingItem?.redirectToCart) {
+				router.push("/carrinho");
+			}
+
 			toast.success("Você entrou");
 		},
 		onError: ({ message }) => toast.error(message),
