@@ -15,6 +15,7 @@ import { useProductTree } from "@/store/product-tree-store";
 interface AddToCartParams {
 	URLKey: string;
 	childProduct?: Product;
+	closeTreeOnSuccess?: boolean;
 }
 
 const useAddCartItem = () => {
@@ -100,9 +101,12 @@ const useAddCartItem = () => {
 			return { modal: false, isPmg: false, product };
 		},
 
-		onSuccess: async (data) => {
+		onSuccess: async (data, variables) => {
 			if (data.modal && !data.isPmg) return;
-			if (!data.modal && data.isPmg) handleTreeOpen();
+
+			if (variables.closeTreeOnSuccess) {
+				handleTreeOpen();
+			}
 
 			if (data.product) gtm(data.product);
 
@@ -128,7 +132,7 @@ const useAddCartItem = () => {
 							redirectToCart: true,
 						});
 
-						if (variables.childProduct) {
+						if (variables.closeTreeOnSuccess) {
 							handleTreeOpen();
 						}
 

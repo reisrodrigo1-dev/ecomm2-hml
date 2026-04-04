@@ -61,6 +61,7 @@ const ProductTree = () => {
 		addCartItem({
 			childProduct: updatedProduct,
 			URLKey: updatedProduct.URLKey,
+			closeTreeOnSuccess: true,
 		});
 	};
 

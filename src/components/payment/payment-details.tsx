@@ -44,6 +44,7 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 	const orderPrice = data.products
 		.filter((item) => !item.Selected)
 		.reduce((acc, product) => acc + getHigherRelatedPrice(product), 0);
+	const savings = Math.max(0, orderPrice - total);
 
 	return (
 		<div className="col gap-4 [&>div]:flex [&>div]:gap-4 [&_div_p]:flex-1 [&_div_p]:text-gray-400">
@@ -68,6 +69,12 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 				<p>Cupom:</p>
 				<h3>{priceBr(discount)}</h3>
 			</div>
+			{savings > 0 && (
+				<div className="rounded-md bg-emerald-50 px-2 py-2">
+					<p className="font-semibold text-emerald-700">Você economizou:</p>
+					<h3 className="font-bold text-emerald-700">{priceBr(savings)}</h3>
+				</div>
+			)}
 			<Separator />
 			<div className="rounded-md bg-accent-primary/10 px-2 py-2">
 				<p className="font-semibold text-accent-primary">Total:</p>

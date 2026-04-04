@@ -10,6 +10,7 @@ import { ProductHeader } from "@/components/product/header/product-header";
 import { ProductPmgOptions } from "@/components/product/pmg-options/product-pmg-options";
 import { RecomendationCard } from "@/components/recomendation/recomendation-card";
 import { GtmTrigger } from "@/components/special/gtm-trigger";
+import { ProductExitIntentTrigger } from "@/components/special/product-exit-intent-trigger";
 import { TeacherCarousel } from "@/components/teacher/teacher-carousel";
 import { FrontendType } from "@/constants/categories-data";
 import { productsInfo } from "@/constants/common/faq-data";
@@ -54,6 +55,7 @@ export default async function PageProduct({
 
 	return (
 		<div className="col w-full items-center">
+			<ProductExitIntentTrigger />
 			<ProductHeader items={product} />
 			<div className="col contain gap-20 p-10 px-4 md:flex-row-reverse md:gap-0 md:px-20">
 				<div className="flex flex-1 justify-center pl-3">
@@ -68,7 +70,9 @@ export default async function PageProduct({
 					)}
 					<section className="col center justify-start gap-10 md:items-start">
 						<CourseAttributes attributes={product.ProductEcommerceAttributes} />
-						{pmg && <ProductPmgOptions>{product.Children}</ProductPmgOptions>}
+						{pmg && (
+							<ProductPmgOptions product={product}>{product.Children}</ProductPmgOptions>
+						)}
 						<ProductAbout description={product.ShortDescription} />
 						{product.DescriptionFileUrl && (
 							<ButtonLead

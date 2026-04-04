@@ -8,6 +8,7 @@ import { AddressModal } from "@/components/address/address-modal";
 import { LoginModal } from "@/components/auth/login/login-modal";
 import { RegisterModal } from "@/components/auth/register/register-modal";
 import { ProductTree } from "@/components/product/tree/product-tree";
+import { ExitIntentModal } from "@/components/special/exit-intent-modal";
 
 const ContextWrapper = ({ children }: { children: ReactNode }) => {
 	const queryClient = useMemo(() => new QueryClient(), []);
@@ -24,6 +25,7 @@ const ContextWrapper = ({ children }: { children: ReactNode }) => {
 				<ProductTree />
 				<AddressModal />
 				<RegisterModal />
+				<ExitIntentModal />
 				<Toaster richColors />
 			</QueryClientProvider>
 		</SessionProvider>

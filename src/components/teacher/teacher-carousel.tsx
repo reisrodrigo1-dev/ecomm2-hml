@@ -42,8 +42,6 @@ const TeacherCarousel = ({
 		return a.Name.localeCompare(b.Name);
 	});
 
-	console.log(data.Teachers);
-
 	return (
 		<div className="flex max-w-290 flex-wrap gap-5">
 			{formattedTeachers.map((item) => (
