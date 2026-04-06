@@ -48,8 +48,8 @@ const ExitIntentModal = () => {
 							Vai deixar essa oportunidade passar?
 						</DialogTitle>
 						<DialogDescription className="text-pretty text-[15px] leading-relaxed text-foreground/80">
-							Nosso time está pronto pra te ajudar a escolher o melhor caminho na
-							sua aprovação.
+							Nosso time está pronto para te ajudar a escolher o 
+							curso ideal para você
 						</DialogDescription>
 				</DialogHeader>
 
