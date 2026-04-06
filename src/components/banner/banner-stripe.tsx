@@ -11,6 +11,14 @@ const BannerStripe = async () => {
 
 	if (!res?.imageUrl) return null;
 
+	const imageSrc = res.imageUrl.startsWith("http")
+		? res.imageUrl
+		: BLOB_URL
+			? `${BLOB_URL}/${res.imageUrl}`
+			: null;
+
+	if (!imageSrc) return null;
+
 	return (
 		<Link
 			href={res?.url ?? "/"}
@@ -20,7 +28,7 @@ const BannerStripe = async () => {
 			<AspectRatio ratio={11.22}>
 				<Image
 					alt={res.campaignName ?? "Mini Banner"}
-					src={`${BLOB_URL}/${res?.imageUrl}`}
+					src={imageSrc}
 					fill
 					unoptimized
 				/>

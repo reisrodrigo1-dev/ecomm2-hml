@@ -9,7 +9,7 @@ export const {
 	client: {
 		NEXT_PUBLIC_CAPTCHA_KEY: z.string().nonempty(),
 		NEXT_PUBLIC_NEXTAUTH_URL: z.string().nonempty(),
-		NEXT_PUBLIC_BLOB_LINK: z.url().nonempty(),
+		NEXT_PUBLIC_BLOB_LINK: z.url().optional(),
 	},
 	experimental__runtimeEnv: {
 		NEXT_PUBLIC_CAPTCHA_KEY: process.env.NEXT_PUBLIC_CAPTCHA_KEY,

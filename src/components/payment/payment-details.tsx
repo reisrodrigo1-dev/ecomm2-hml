@@ -76,10 +76,10 @@ const PaymentDetails = (_props: PaymentCardProps) => {
 				</div>
 			)}
 			<Separator />
-			<div className="rounded-md bg-accent-primary/10 px-2 py-2">
-				<p className="font-semibold text-accent-primary">Total:</p>
+			<div className="rounded-md bg-emerald-50 px-2 py-2">
+				<p className="font-semibold text-emerald-700">Total:</p>
 				<div className="col items-end">
-					<h3 className="font-bold text-2xl text-accent-primary">
+					<h3 className="font-bold text-2xl text-emerald-700">
 						{priceBr(total)}
 					</h3>
 					{total > 0 && (
