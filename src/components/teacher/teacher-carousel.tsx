@@ -1,5 +1,7 @@
 "use client";
+import { motion, type Variants } from "motion/react";
 import { TeacherCard } from "@/components/teacher/teacher-card";
+import { FrontendType } from "@/constants/categories-data";
 import { colorMap } from "@/constants/products-data";
 
 interface TeacherCarouselProps {
@@ -11,8 +13,37 @@ const TeacherCarousel = ({
 	data,
 	ApiEcommerceFrontEndTypes,
 }: TeacherCarouselProps) => {
+	const listVariants: Variants = {
+		hidden: { opacity: 0 },
+		show: {
+			opacity: 1,
+			transition: {
+				staggerChildren: 0.08,
+				delayChildren: 0.08,
+			},
+		},
+	};
+
+	const cardVariants: Variants = {
+		hidden: { opacity: 0, y: 16, filter: "blur(6px)" },
+		show: {
+			opacity: 1,
+			y: 0,
+			filter: "blur(0px)",
+			transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
+		},
+	};
+
 	const color =
-		colorMap[ApiEcommerceFrontEndTypes].teacher ?? colorMap[0].teacher;
+		colorMap[ApiEcommerceFrontEndTypes]?.teacher ??
+		colorMap[ApiEcommerceFrontEndTypes]?.gradient ??
+		colorMap[0].teacher;
+
+	const frontendType = Number(ApiEcommerceFrontEndTypes);
+
+	const isPosContext =
+		frontendType === FrontendType.POS ||
+		frontendType === FrontendType.NEW_POS;
 
 	const coordinator = data.CoordinatorName?.split(" ") || [];
 
@@ -43,17 +74,28 @@ const TeacherCarousel = ({
 	});
 
 	return (
-		<div className="flex max-w-290 flex-wrap gap-5">
+		<motion.div
+			className="grid w-full max-w-290 grid-cols-1 gap-4 lg:grid-cols-2"
+			variants={listVariants}
+			initial="hidden"
+			whileInView="show"
+			viewport={{ once: true, amount: 0.2 }}
+		>
 			{formattedTeachers.map((item) => (
-				<TeacherCard
+				<motion.div
 					key={item.TeacherId}
-					openOverView={false}
-					teacher={item}
-					color={color}
-					IsCoordinator={item.IsCoordinator}
-				/>
+					variants={cardVariants}
+				>
+					<TeacherCard
+						openOverView={false}
+						teacher={item}
+						color={color}
+						className={isPosContext ? "!border-0" : undefined}
+						IsCoordinator={item.IsCoordinator}
+					/>
+				</motion.div>
 			))}
-		</div>
+		</motion.div>
 	);
 };
 

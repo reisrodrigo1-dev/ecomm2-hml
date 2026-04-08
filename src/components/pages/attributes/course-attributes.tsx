@@ -11,16 +11,16 @@ const CourseAttributes = ({ attributes }: CourseAttributesProps) => {
 	if (!parsedAttributes.length) return null;
 
 	return (
-		<div className="col h-full w-full items-center gap-5 divide-y-2 divide-foreground/50 rounded-2xl border-3 border-foreground/50 p-5 text-justify md:flex-row md:items-start md:gap-2 md:divide-x-3 md:divide-y-0">
+		<div className="grid w-full gap-3 rounded-2xl border border-slate-200 bg-slate-50/40 p-4 md:grid-cols-2 lg:grid-cols-3">
 			{parsedAttributes.map((item, i) => (
 				<div
 					key={i + item.title}
-					className="col h-full w-32 flex-1 items-center gap-5 font-medium"
+					className="col h-full min-h-32 items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-center"
 				>
 					<VerifiedIcon className="text-accent-primary" />
 					<div className="col items-center">
-						<p className="text-center font-black text-xl">{item.title}</p>
-						<p className="max-w-36 text-center">{item.value}</p>
+						<p className="font-black text-slate-900 text-xl">{item.title}</p>
+						<p className="max-w-40 text-slate-600 text-sm">{item.value}</p>
 					</div>
 				</div>
 			))}

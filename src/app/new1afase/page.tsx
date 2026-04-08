@@ -22,18 +22,21 @@ export const metadata: Metadata = {
 };
 
 export default async function New1aFasePage() {
-	const [res46, res47] = await Promise.all([
+	const [res46, res47, res48, resAnnual] = await Promise.all([
 		getProducts(CategoryIds.OAB_EXAME_46),
-		getProducts(346 as CategoryIds),
+		getProducts(CategoryIds.OAB_EXAME_47),
+		getProducts(CategoryIds.OAB_EXAME_48),
+		getProducts(CategoryIds.OAB_ASS),
 	]);
 
 	const products46 = unwrap(res46, []);
 	const products47 = unwrap(res47, []);
+	const products48 = unwrap(res48, []);
+	const productsAnnual = unwrap(resAnnual, []);
 
-	const [detailedProducts46, detailedProducts47] = await Promise.all([
+	const [detailedProducts46, detailedProducts47, detailedProducts48, detailedProductsAnnual] = await Promise.all([
 		Promise.all(
 			products46
-				.filter((p) => p.Name.toLowerCase().includes("cronograma"))
 				.map((p) =>
 					getSingleProductBySlug(p.URLKey).then((res) =>
 						unwrap(res, p as unknown as Product),
@@ -42,7 +45,22 @@ export default async function New1aFasePage() {
 		),
 		Promise.all(
 			products47
-				.filter((p) => p.Name.toLowerCase().includes("cronograma"))
+				.map((p) =>
+					getSingleProductBySlug(p.URLKey).then((res) =>
+						unwrap(res, p as unknown as Product),
+					),
+				),
+		),
+		Promise.all(
+			products48
+				.map((p) =>
+					getSingleProductBySlug(p.URLKey).then((res) =>
+						unwrap(res, p as unknown as Product),
+					),
+				),
+		),
+		Promise.all(
+			productsAnnual
 				.map((p) =>
 					getSingleProductBySlug(p.URLKey).then((res) =>
 						unwrap(res, p as unknown as Product),
@@ -63,6 +81,8 @@ export default async function New1aFasePage() {
 				<ProductSelector
 					products46={detailedProducts46}
 					products47={detailedProducts47}
+					products48={detailedProducts48}
+					productsAnnual={detailedProductsAnnual}
 				/>
 			</div>
 

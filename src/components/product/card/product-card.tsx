@@ -11,6 +11,7 @@ import { Price } from "@/components/price/price";
 import { Spinner } from "@/components/special/spinner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FrontendType } from "@/constants/categories-data";
 import {
 	buyButtonText,
 	colorMap,
@@ -31,6 +32,11 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 
 	const buttonColor =
 		colorMap[product.ApiEcommerceFrontEndTypes]?.color ?? "bg-green-500";
+	const useAteOff =
+		product.ApiEcommerceFrontEndTypes === FrontendType.OAB ||
+		product.ApiEcommerceFrontEndTypes === FrontendType.OAB_2 ||
+		product.ApiEcommerceFrontEndTypes === FrontendType.POS ||
+		product.ApiEcommerceFrontEndTypes === FrontendType.NEW_POS;
 
 	return (
 		<Card
@@ -43,6 +49,7 @@ const ProductCard = memo(({ product, className }: ProductCardProps) => {
 				isPmg={product.ProductGroupId === productGroup.PMG}
 				price={product.Price}
 				specialPrice={product.SpecialPrice}
+				useAteOff={useAteOff}
 				className="absolute top-2 left-2 z-10 m-1 shadow-md"
 			/>
 			<CardHeader className="group relative h-full max-h-45 p-2 duration-200 hover:p-0">

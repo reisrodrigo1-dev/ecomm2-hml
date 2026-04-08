@@ -9,14 +9,22 @@ import {
 	CarouselPrevious,
 } from "../../ui/carousel";
 import { ProductCard } from "../card/product-card";
+import { ProductCardShowcaseLayout } from "../card/product-card-showcase-layout";
 import { cn } from "@/lib/utils";
 
 interface ProductProductProps {
-	products: ProductList[];
+	products: Array<
+		ProductList & {
+			ProductEcommerceAttributes?: string | JSON;
+			Description?: string | null;
+			ShortDescription?: string | null;
+		}
+	>;
 	categoryUrl?: string;
 	categoryName?: string;
 	itemsPerView?: number;
 	background?: "bright" | "dark" | "default";
+	cardVariant?: "default" | "showcase-layout";
 }
 
 const ProductCarousel = memo(
@@ -26,6 +34,7 @@ const ProductCarousel = memo(
 		categoryName,
 		itemsPerView = 3,
 		background = "default",
+		cardVariant = "default",
 	}: ProductProductProps) => {
 		const howManyItems = () => {
 			switch (true) {
@@ -68,7 +77,11 @@ const ProductCarousel = memo(
 							key={item.ProductId}
 						>
 							<div className="h-full w-full max-w-75 py-2 pl-4 md:pl-7">
-								<ProductCard product={item} />
+								{cardVariant === "showcase-layout" ? (
+									<ProductCardShowcaseLayout product={item} />
+								) : (
+									<ProductCard product={item} />
+								)}
 							</div>
 						</CarouselItem>
 					))}

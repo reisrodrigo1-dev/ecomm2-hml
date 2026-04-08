@@ -273,7 +273,7 @@
 }
 
 @utility gradient-pos {
-	@apply bg-linear-to-r/srgb from-course-pos-gradient-primary from-5% to-course-pos-gradient-secondary to-95%;
+	@apply bg-linear-to-r/srgb from-course-pos-gradient-primary from-0% via-[#4f5f78] via-68% to-course-pos-gradient-secondary to-100%;
 }
 
 @utility gradient-pos-exclusive {

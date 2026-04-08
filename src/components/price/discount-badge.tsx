@@ -5,6 +5,7 @@ interface DiscountBadgeProps {
 	specialPrice: number;
 	price: number;
 	isPmg: boolean;
+	useAteOff?: boolean;
 	className?: string;
 }
 
@@ -13,6 +14,7 @@ const DiscountBadge = ({
 	price,
 	className,
 	specialPrice,
+	useAteOff = false,
 }: DiscountBadgeProps) => {
 	const discount = (((specialPrice - price) / price) * 100 * -1).toFixed();
 
@@ -20,12 +22,13 @@ const DiscountBadge = ({
 
 	return (
 		<Badge className={cn(className, "bg-accent-primary")}>
+			{useAteOff && `Até ${discount}% OFF`}
 			{isPmg && (
-				<span>
+				<span className={cn(useAteOff && "hidden")}>
 					<strong>A partir de</strong> {discount} OFF*{" "}
 				</span>
 			)}
-			{!isPmg && `${discount}% OFF`}
+			{!isPmg && !useAteOff && `${discount}% OFF`}
 		</Badge>
 	);
 };

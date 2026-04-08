@@ -129,7 +129,11 @@ const categories: Categories = {
 		urlKey: "pos",
 		frontendType: FrontendType.POS,
 		categoryUrlKey: "pos-graduacao",
-		colors: { primary: "bg-course-pos-primary", gradient: "gradient-pos" },
+		colors: {
+			primary: "bg-course-pos-primary",
+			gradient: "gradient-pos",
+			teacher: "gradient-pos",
+		},
 		courseUrl: "/adv-do-futuro",
 		title: "Pós-Graduação FADEG",
 	},
@@ -144,6 +148,7 @@ const categories: Categories = {
 		colors: {
 			primary: "bg-course-pos-exclusive-primary",
 			gradient: "gradient-pos-exclusive",
+			teacher: "gradient-pos-exclusive",
 		},
 	},
 	CONCURSOS: {
@@ -155,6 +160,7 @@ const categories: Categories = {
 		colors: {
 			primary: "bg-course-contests-primary",
 			gradient: "gradient-contests",
+			teacher: "gradient-contests",
 		},
 		courseUrl: "/cursos/concursos-publicos",
 		title: "Concursos Públicos",
@@ -168,6 +174,7 @@ const categories: Categories = {
 		colors: {
 			primary: "bg-course-practical-primary",
 			gradient: "gradient-practical",
+			teacher: "gradient-practical",
 		},
 		courseUrl: "/adv-do-futuro",
 		title: "Atualizações e Práticas",
@@ -191,6 +198,7 @@ const categories: Categories = {
 			primary: "bg-accent-primary",
 
 			gradient: "bg-linear-to-r from-black to-red-500",
+			teacher: "bg-linear-to-r from-black to-red-500",
 		},
 		courseUrl: "/cursos/cursos-oab-1fase",
 	},

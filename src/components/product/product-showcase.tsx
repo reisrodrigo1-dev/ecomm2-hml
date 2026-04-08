@@ -13,12 +13,14 @@ interface ProductShowcaseProps {
 	defaultValue: string | number;
 
 	textColor?: string;
+	cardVariant?: "default" | "showcase-layout";
 }
 
 const ProductShowcase = ({
 	textColor,
 	mapItems,
 	defaultValue,
+	cardVariant = "default",
 }: ProductShowcaseProps) => {
 	return (
 		<Tabs
@@ -62,6 +64,7 @@ const ProductShowcase = ({
 								itemsPerView={4}
 								categoryUrlKey={item.categoryUrlKey}
 								category={item.id}
+								cardVariant={cardVariant}
 							/>
 						</Suspense>
 					</section>
